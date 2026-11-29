@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T22:33:41.416374+00:00",
+  "generated_at": "2026-11-29T22:48:34.860701+00:00",
   "events": [
     {
       "date": "2026-11-27",
@@ -246,18 +246,6 @@
       "type": "merged_pr",
       "title": "deps: bump the npm-minor-patch group in /movie-ranker with 3 updates",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/326"
-    },
-    {
-      "date": "2026-10-30",
-      "type": "merged_pr",
-      "title": "Pin R to 4.6.1 to fix renv restore failures",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/322"
-    },
-    {
-      "date": "2026-10-30",
-      "type": "merged_pr",
-      "title": "Add Rental Desk live scoreboard",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/320"
     }
   ],
   "daily_summaries": [
