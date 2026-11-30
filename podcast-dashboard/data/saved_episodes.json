@@ -3,11 +3,11 @@
     "generated_at": "2026-09-27",
     "export_n_episodes": 322,
     "source": "Spotify Account Data export + Spotify Web API incremental refresh",
-    "n_episodes": 557,
+    "n_episodes": 562,
     "previous_only_count": 42,
-    "api_refreshed_at": "2026-11-29",
-    "api_saved_count": 54,
-    "n_removed": 454,
+    "api_refreshed_at": "2026-11-30",
+    "api_saved_count": 59,
+    "n_removed": 455,
     "n_unavailable": 28
   },
   "episodes": [
@@ -5270,7 +5270,7 @@
       "url": "https://open.spotify.com/episode/0lhhxLYaPtKc9S7xAXiB6z",
       "desc": "Midterm mania continues with competitive races turning deep-red states purple, or at least… burgundy red? Ronny Chieng breaks down the headlines, including Trump professing his love for Sen. Tim Scott and bragging about his favorite presidential side hustle: renaming bodies of water. Plus, Michael Kosta defends Maine Senate candidate Troy Jackson after Susan Collins points out that his family tree has some funky branches.  When a new Trump outrage hits the news cycle, Chief Deniability Officer Sheryl B. Bahama (Grace Kuhlenschmidt) steps in to provide GOP lawmakers with a protective layer of ignorance. Whether she's kidnapping Mike Johnson or brain-wiping Tommy Tuberville, Sheryl makes sure Republicans can respond to uncomfortable questions about Trump with a confident \"I don't know.\" Actor and comedian Jimmy O. Yang sits down with longtime friend Ronny to discuss his third comedy special, “Finally Home.” Yang chats about returning to Hong Kong to connect to his roots 25 years after moving to America, how finding his childhood diary inspired his new special, and the differences between the comment sections on Chinese and American social media. Plus, Yang and Ronny discuss sharing a trailer on the “Crazy Rich Asians” set and what it was like being co-stars in “Interior Chinatown.” -- To get simple, online access to personalized, affordable care for ED, Hair Loss, Weight Loss, and more, visit https://Hims.com/dailyshow  -- New customers can save 35% on your first month of subscription by going to https://dosedaily.co/TDS or entering TDS at checkout. -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-11-30"
     },
     {
       "id": "6glWsQjBItDuIKkBzDH7FF",
@@ -6997,6 +6997,66 @@
       "release": "2026-11-27",
       "url": "https://open.spotify.com/episode/43KgJC7uIOg4JFFyD9JYmu",
       "desc": "NPR launched NPR+ to give podcast listeners (a.k.a. you) a way to support public media. But how does the NPR+ business model actually work?On today’s show, we look under the hood of our subscriptions business: unpacking where the money goes, what it means to us at Planet Money, and how our little corner of the podcast economy works. We’ll also explain why NPR is winding down Planet Money+ and other single-show subscriptions.This was originally released as a Planet Money bonus episode. We’re sharing it now with everyone in the feed.You can learn more about NPR+ here.Read: - Our book: Planet Money: A Guide to the Economic Forces That Shape Your Life- Our weekly longform Planet Money newsletter- Our weekly Indicator round-up newsletterFollow: - Instagram- TikTok- YouTube- FacebookSupport public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include bonus episodes and sponsor-free listening. Learn more at plus.npr.org.This episode was produced by Brent Baughman with help from Viet Le. Alex Goldmark is Planet Money’s executive producer. He also edited this episode.See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
+      "api_seen": true
+    },
+    {
+      "id": "15Uc4AkXTDbZm5TtF2eIeo",
+      "added_at": "2026-11-30",
+      "show": "The Indicator from Planet Money",
+      "publisher": null,
+      "name": "The Killing of an Invasive Deer",
+      "dur_min": 9,
+      "release": "2026-11-30",
+      "url": "https://open.spotify.com/episode/15Uc4AkXTDbZm5TtF2eIeo",
+      "desc": "What happens when an ecological problem becomes big business? On today’s episode: Inside Maui’s booming venison biz, where invasive deer are becoming a hot commodity.Fact checking by Sierra Juarez.Your Next Listen –The cost of saving a species–Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org.See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
+      "api_seen": true
+    },
+    {
+      "id": "1dqwgJxUlz1xSbN34ctpG2",
+      "added_at": "2026-11-30",
+      "show": "The Daily Show: Ears Edition",
+      "publisher": null,
+      "name": "Thirty F#@king Years | Josh Johnson and Ronny Chieng Revisit 30 Years of Field Pieces and All Timers",
+      "dur_min": 40,
+      "release": "2026-11-30",
+      "url": "https://open.spotify.com/episode/1dqwgJxUlz1xSbN34ctpG2",
+      "desc": "What goes into making a great field piece? Ronny Chieng and Josh Johnson revisit 30 f#@king years of correspondent comedy, including Ed Helms’s encounter with a conservative punk rocker, Larry Wilmore and John Oliver’s tag-team investigation of a proposed N-word ban, and Dulcé Sloan’s take on cultural appropriation in the fashion industry (in her TDS debut!). Plus, Ronny takes some shots at his friend and former colleague Hasan Minhaj. -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
+      "api_seen": true
+    },
+    {
+      "id": "7GI443FejoHZy6Y04lgw4M",
+      "added_at": "2026-11-30",
+      "show": "Twenty Thousand Hertz",
+      "publisher": null,
+      "name": "Looney Tunes Legend: The Many Voices of Eric Bauza",
+      "dur_min": 30,
+      "release": "2026-11-30",
+      "url": "https://open.spotify.com/episode/7GI443FejoHZy6Y04lgw4M",
+      "desc": "Eric Bauza grew up obsessed with Looney Tunes, never imagining that he'd one day bring these iconic characters to life. So what does it take to become the voice of Bugs Bunny, Daffy Duck, Tweety Bird, Marvin the Martian, and more? In this hilarious, behind-the-scenes conversation, Eric reveals the twisting path that led to his dream job, breaks down the vocal tricks behind Bugs and Daffy, and explains why capturing a beloved cartoon’s personality is even more important than nailing their voice.Twenty Thousand Hertz is produced by Defacto Sound.Support the show and get ad-free episodes at ⁠⁠⁠⁠⁠⁠⁠⁠⁠20k.org/plus⁠⁠⁠⁠⁠⁠⁠⁠⁠.Subscribe on YouTube⁠⁠⁠⁠⁠⁠⁠⁠⁠ to see our video series.Follow Dallas on ⁠⁠⁠⁠⁠⁠⁠Instagram⁠⁠⁠⁠⁠⁠⁠, ⁠⁠⁠⁠⁠⁠⁠TikTok⁠⁠⁠⁠⁠⁠⁠, ⁠⁠Facebook⁠⁠, and ⁠⁠⁠⁠⁠⁠⁠LinkedIn⁠⁠⁠⁠⁠⁠⁠.If you know what this week's mystery sound is, tell us at ⁠⁠⁠⁠⁠⁠⁠⁠mystery.20k.org⁠⁠⁠⁠⁠⁠⁠⁠.Shop incredible speakers and soundbars from Sonos at sonos.com.To unlock an exclusive offer on Glean's enterprise AI, visit glean.com/20k.Save up to 30% on Blueland cleaning essentials at blueland.com/20k.",
+      "api_seen": true
+    },
+    {
+      "id": "76hsT98L9Jz0ibqZUlDV03",
+      "added_at": "2026-11-30",
+      "show": "Conan O’Brien Needs A Friend",
+      "publisher": null,
+      "name": "Adam Driver (2026)",
+      "dur_min": 66,
+      "release": "2026-11-30",
+      "url": "https://open.spotify.com/episode/76hsT98L9Jz0ibqZUlDV03",
+      "desc": "Actor Adam Driver feels great about being Conan O’Brien’s friend for the second time. Adam sits down with Conan to discuss working alongside Steven Soderbergh on the scrapped Kylo Ren film, unspoken etiquette at Cannes Film Festival, and approaching emotionally intense scenework against the backdrop of 1980s New York City in his latest film Paper Tiger.  Plus, Aaron Bleyaert takes Conan down the rabbit hole of his feed algorithm. For Conan videos, tour dates and more visit TeamCoco.com.Got a question for Conan? Call our voicemail: (323) 362-2295. Get access to all the podcasts you love, music channels and radio shows with the SiriusXM App! Get 3 months free using this show link: https://siriusxm.com/conan. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
+      "api_seen": true
+    },
+    {
+      "id": "5G0I1ZP5IXnqW8ezcbofu4",
+      "added_at": "2026-11-30",
+      "show": "The Economics of Everyday Things",
+      "publisher": null,
+      "name": "95. Airplane Food",
+      "dur_min": 20,
+      "release": "2026-11-30",
+      "url": "https://open.spotify.com/episode/5G0I1ZP5IXnqW8ezcbofu4",
+      "desc": "Everyone loves to complain about it — but preparing a meal that tastes good at 35,000 feet is harder than you might think. Zachary Crockett will have the fish.  This episode was originally published on June 8th, 2025. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
       "api_seen": true
     }
   ]
