@@ -19,7 +19,7 @@ base_sha <- args[[1]]
 out_dir <- args[[2]]
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-source(here::here("web_scraping", "imdb_season_episode_ratings_plot.R"))
+source(here::here("scripts", "web_scraping", "imdb_season_episode_ratings_plot.R"))
 source(here::here("scripts", "episode_plot.R"))
 
 # Manifest as of the base commit (the PR's merge base with main).
@@ -54,7 +54,7 @@ missing_ids <- setdiff(new_shows$slug, ids$slug)
 if (length(missing_ids) > 0) {
   stop(
     "New manifest slug(s) missing from the scraper's show list in ",
-    "web_scraping/imdb_season_episode_ratings_plot.R: ",
+    "scripts/web_scraping/imdb_season_episode_ratings_plot.R: ",
     paste(missing_ids, collapse = ", "),
     call. = FALSE
   )

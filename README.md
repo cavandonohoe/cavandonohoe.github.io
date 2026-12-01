@@ -258,13 +258,13 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,494 commits from Dec 2020 to Nov 2026 (706 by me, 788 by scheduled
-bots), touching 3,588,072 lines in total.*
+*1,502 commits from Dec 2020 to Dec 2026 (706 by me, 796 by scheduled
+bots), touching 3,662,169 lines in total.*
 
 ## Setup and Local Development
 
 Local development, prerequisites, build steps, lint/test commands, and
-PR conventions all live in [CONTRIBUTING.md](CONTRIBUTING.md).
+PR conventions all live in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Quick IMDb Rating Plot
 
@@ -358,18 +358,27 @@ Rscript tests/test_chase_parser.R
 
 ### Project Structure
 
-- `*.Rmd` files: Individual pages of the website
+- `*.Rmd` files: Individual pages of the website. These stay at the top
+  level because `rmarkdown::render_site()` only renders root Rmds and
+  each page’s URL comes from its file name.
 - `_site.yml`: Site configuration and navigation
 - `_common.R`: Common R code (Google auth setup for CI)
 - `header/header.html`: HTML header with meta tags and favicons
 - `include_footer.html`: Footer with contact links
-- `css/footer.css`: Footer styling
+- `css/`: Page styles (footer, home, Learn R, CV)
 - `.github/workflows/`: GitHub Actions workflows for CI/CD
 - `data/`: Data files used by various pages
-- `scripts/`: Utility scripts (e.g., ensuring gs4 guards)
-- `tests/`: R tests run by `test.yml`
-- `podcast-dashboard/`, `movie-ranker/`, `detour-finder/`,
-  `streaming-history/`: self-contained side apps
+- `scripts/`: Build, refresh, and utility scripts
+- `scripts/web_scraping/`: Scrapers behind the IMDb, box office, and
+  AVCA pages
+- `apps/`: Self-contained Shiny apps (`podcast-dashboard/`,
+  `streaming-history/`)
+- `movie-ranker/`, `detour-finder/`: side apps kept at the top level
+  (detour-finder is served at `/detour-finder/`; movie-ranker deploys
+  from its own root)
+- `analysis/`, `projects/`: one-off analyses and generators
+- `docs/`: Contributor guide, Actions schedule, and runbooks
+- `tests/`: R and Python tests run by `test.yml`
 - `tools/tohs-apps-script/`: Google Apps Script for the TOHS reunion
 
 ### Deployment

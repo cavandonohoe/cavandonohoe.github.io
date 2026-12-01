@@ -35,8 +35,8 @@ through October 21, 2026 (imported October 22, 2026).
 To refresh from an Account Data ZIP, then rebuild listening aggregates:
 
 ```sh
-python3 podcast-dashboard/tools/import_library.py "/path/to/my_spotify_data.zip" --as-of 2026-10-25
-python3 podcast-dashboard/tools/import_history.py "/path/to/Spotify Extended Streaming History"
+python3 apps/podcast-dashboard/tools/import_library.py "/path/to/my_spotify_data.zip" --as-of 2026-10-25
+python3 apps/podcast-dashboard/tools/import_history.py "/path/to/Spotify Extended Streaming History"
 ```
 
 The export is the source of truth as of `--as-of`, the day Spotify generated
@@ -56,9 +56,9 @@ session, record the oldest episode still in the queue; everything published
 strictly before its release date is treated as finished:
 
 ```sh
-python3 podcast-dashboard/tools/set_cutoff.py --show "Planet Money" \
+python3 apps/podcast-dashboard/tools/set_cutoff.py --show "Planet Money" \
   --title "Exact episode title" --released 2026-03-14
-python3 podcast-dashboard/tools/set_cutoff.py --clear
+python3 apps/podcast-dashboard/tools/set_cutoff.py --clear
 ```
 
 The tool matches the show and title (case and spacing don't matter) against
@@ -80,7 +80,7 @@ state the active cutoff and how many episodes it hides.
 ## Run locally
 
 ```r
-shiny::runApp("podcast-dashboard")
+shiny::runApp("apps/podcast-dashboard")
 ```
 
 ## Deploy
@@ -89,7 +89,7 @@ Deployed to shinyapps.io:
 
 ```r
 rsconnect::deployApp(
-  appDir = "podcast-dashboard",
+  appDir = "apps/podcast-dashboard",
   appName = "podcast-dashboard",
   account = "cavandonohoe",
   server = "shinyapps.io"
@@ -114,7 +114,7 @@ To regenerate the aggregate after replacing the saved snapshot or downloading
 another extended-history export (Python 3.9+):
 
 ```sh
-python3 podcast-dashboard/tools/import_history.py "/path/to/Spotify Extended Streaming History"
+python3 apps/podcast-dashboard/tools/import_history.py "/path/to/Spotify Extended Streaming History"
 ```
 
 The importer reads audio and video files at the top level of the export folder

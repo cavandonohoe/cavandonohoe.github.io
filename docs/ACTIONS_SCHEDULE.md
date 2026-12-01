@@ -25,7 +25,7 @@ The daily chart includes all four movie-ranking runs. The hourly reunion check i
 
 ## Daily rhythm
 
-![Daily scheduled starts in Pacific daylight time](images/actions-schedule/daily.svg)
+![Daily scheduled starts in Pacific daylight time](../images/actions-schedule/daily.svg)
 
 <details>
 <summary>Mermaid source</summary>
@@ -65,7 +65,7 @@ gantt
 
 These runs are in addition to the hourly and daily work above. Monday has the largest cluster of scheduled checks and data refreshes.
 
-![Weekly scheduled starts in Pacific daylight time](images/actions-schedule/weekly.svg)
+![Weekly scheduled starts in Pacific daylight time](../images/actions-schedule/weekly.svg)
 
 <details>
 <summary>Mermaid source</summary>
@@ -120,7 +120,7 @@ gantt
 
 ## Monthly rhythm
 
-![Monthly scheduled starts in Pacific daylight time](images/actions-schedule/monthly.svg)
+![Monthly scheduled starts in Pacific daylight time](../images/actions-schedule/monthly.svg)
 
 <details>
 <summary>Mermaid source</summary>
