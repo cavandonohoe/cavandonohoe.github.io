@@ -8,9 +8,9 @@ queue; the boundary episode and everything else released the same day stay.
 The cutoff lives in data/completion_cutoff.json, which neither the daily API
 refresh nor the export import writes, so it survives both.
 
-    python3 podcast-dashboard/tools/set_cutoff.py --show "Planet Money" \\
+    python3 apps/podcast-dashboard/tools/set_cutoff.py --show "Planet Money" \\
         --title "Some episode title" --released 2026-03-14
-    python3 podcast-dashboard/tools/set_cutoff.py --clear
+    python3 apps/podcast-dashboard/tools/set_cutoff.py --clear
 """
 import argparse
 import datetime

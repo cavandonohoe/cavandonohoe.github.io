@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # update_saved_episodes.R
 #
-# Refreshes podcast-dashboard/data/saved_episodes.json from the Spotify Web
+# Refreshes apps/podcast-dashboard/data/saved_episodes.json from the Spotify Web
 # API. Run unattended by the update_saved_episodes workflow on a daily cron.
 #
 # Auth: exchanges a stored refresh token (SPOTIFY_REFRESH_TOKEN) for a fresh
@@ -31,7 +31,7 @@ if (!ok) stop("This script needs the httr2 and jsonlite packages.")
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
-out_path <- "podcast-dashboard/data/saved_episodes.json"
+out_path <- "apps/podcast-dashboard/data/saved_episodes.json"
 
 client_id <- Sys.getenv("SPOTIFY_CLIENT_ID")
 client_secret <- Sys.getenv("SPOTIFY_CLIENT_SECRET")

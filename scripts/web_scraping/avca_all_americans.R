@@ -10,7 +10,7 @@
 #   3. If the Excel file doesn't include the latest year yet, add the players
 #      manually to `manual_additions` below. Once the Excel catches up, remove
 #      that year's manual block.
-#   4. Run this script: source("web_scraping/avca_all_americans.R")
+#   4. Run this script: source("scripts/web_scraping/avca_all_americans.R")
 #   5. Rebuild the site.
 # =============================================================================
 

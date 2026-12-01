@@ -15,7 +15,7 @@ Open a PR off `main` that adds two rows and nothing else:
    "Black Mirror", "black_mirror", NA, NA, NA, NA,
    ```
 
-2. `web_scraping/imdb_season_episode_ratings_plot.R`: add a row to the
+2. `scripts/web_scraping/imdb_season_episode_ratings_plot.R`: add a row to the
    `shows` tribble with the same slug and the show's IMDb id (`tt...`):
 
    ```r
@@ -41,6 +41,6 @@ away, then link the PR. Drop `--pr` for a preview only.
 ### Either way
 
 Both paths use `scripts/episode_plot.R` (the same `create_episode_plot()` the
-page uses) and the scraper in `web_scraping/imdb_season_episode_ratings_plot.R`,
+page uses) and the scraper in `scripts/web_scraping/imdb_season_episode_ratings_plot.R`,
 so the preview matches what the page publishes. Never fork the plotting code;
 edit `scripts/episode_plot.R` instead.

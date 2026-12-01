@@ -19,7 +19,7 @@ bp_result <- run_or_softfail_on_imdb_block(
   "Best Picture winners scrape",
   run_with_retry(
     "Best Picture winners scrape",
-    source(here::here("web_scraping", "best_picture_winners.R"))
+    source(here::here("scripts", "web_scraping", "best_picture_winners.R"))
   )
 )
 if (inherits(bp_result, "imdb_block_softfail")) {
