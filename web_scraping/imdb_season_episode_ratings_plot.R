@@ -18,7 +18,7 @@ extract_imdb_id <- function(input) {
 # Episode data comes from IMDb's official dataset dumps (see
 # imdb_datasets.R). IMDb's WAF 403s server-side requests to its GraphQL
 # endpoint, so we no longer query it.
-source(here::here("web_scraping", "imdb_datasets.R"))
+source(here::here("scripts", "web_scraping", "imdb_datasets.R"))
 
 get_imdb_all_episodes <- function(imdb_input) {
   get_imdb_dataset_episodes(extract_imdb_id(imdb_input))

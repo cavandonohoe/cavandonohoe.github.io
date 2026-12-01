@@ -454,8 +454,8 @@ else:</p>
 <li><p><code>scripts/shows_manifest.R</code>: add a row to the
 <code>tribble</code> (order doesn’t matter, the function sorts it):</p>
 <pre class="r"><code>&quot;Black Mirror&quot;, &quot;black_mirror&quot;, NA, NA, NA, NA,</code></pre></li>
-<li><p><code>web_scraping/imdb_season_episode_ratings_plot.R</code>: add
-a row to the <code>shows</code> tribble with the same slug and the
+<li><p><code>scripts/web_scraping/imdb_season_episode_ratings_plot.R</code>:
+add a row to the <code>shows</code> tribble with the same slug and the
 show’s IMDb id (<code>tt...</code>):</p>
 <pre class="r"><code>&quot;black mirror&quot;, &quot;tt2085059&quot;, &quot;black_mirror&quot;,</code></pre></li>
 </ol>
@@ -479,9 +479,9 @@ link the PR. Drop <code>--pr</code> for a preview only.</p>
 <h3>Either way</h3>
 <p>Both paths use <code>scripts/episode_plot.R</code> (the same
 <code>create_episode_plot()</code> the page uses) and the scraper in
-<code>web_scraping/imdb_season_episode_ratings_plot.R</code>, so the
-preview matches what the page publishes. Never fork the plotting code;
-edit <code>scripts/episode_plot.R</code> instead.</p>
+<code>scripts/web_scraping/imdb_season_episode_ratings_plot.R</code>, so
+the preview matches what the page publishes. Never fork the plotting
+code; edit <code>scripts/episode_plot.R</code> instead.</p>
 </div>
 </div>
 </div>

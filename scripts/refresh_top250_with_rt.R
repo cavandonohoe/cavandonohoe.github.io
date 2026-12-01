@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # refresh_top250_with_rt.R
 #
-# Wrapper for web_scraping/top250_movies_with_rt.R that disables the Gmail
+# Wrapper for scripts/web_scraping/top250_movies_with_rt.R that disables the Gmail
 # notification step (which requires user OAuth, not available in CI) and
 # preserves the CSV write.
 #
@@ -25,7 +25,7 @@ source <- function(file, ...) {
   orig_source(file, ...)
 }
 
-orig_top250 <- file.path("web_scraping", "top250_movies_with_rt.R")
+orig_top250 <- file.path("scripts", "web_scraping", "top250_movies_with_rt.R")
 if (!file.exists(orig_top250)) {
   stop("Cannot find ", orig_top250, " from working directory ", getwd())
 }

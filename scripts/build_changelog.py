@@ -54,7 +54,7 @@ for c in commits:
         try:
             detail = gh_api(f"/repos/{repo}/commits/{c['sha']}")
             for f in detail.get("files", []):
-                if f.get("filename") != "podcast-dashboard/data/saved_episodes.json":
+                if f.get("filename") != "apps/podcast-dashboard/data/saved_episodes.json":
                     continue
                 patch = f.get("patch") or ""
                 old = re.search(r'^-\s*"n_episodes":\s*(\d+)', patch, re.M)

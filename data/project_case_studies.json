@@ -30,7 +30,7 @@
     {
       "project": "analysis",
       "tracked_files": 12,
-      "commits_touching_project": 11,
+      "commits_touching_project": 13,
       "top_extensions": [
         [
           ".csv",
@@ -55,9 +55,36 @@
       ]
     },
     {
+      "project": "apps",
+      "tracked_files": 15,
+      "commits_touching_project": 1,
+      "top_extensions": [
+        [
+          ".json",
+          4
+        ],
+        [
+          ".csv",
+          4
+        ],
+        [
+          ".py",
+          3
+        ],
+        [
+          ".md",
+          2
+        ],
+        [
+          ".r",
+          2
+        ]
+      ]
+    },
+    {
       "project": "assets",
       "tracked_files": 1,
-      "commits_touching_project": 62,
+      "commits_touching_project": 63,
       "top_extensions": [
         [
           ".svg",
@@ -82,27 +109,12 @@
     },
     {
       "project": "css",
-      "tracked_files": 3,
-      "commits_touching_project": 5,
+      "tracked_files": 4,
+      "commits_touching_project": 6,
       "top_extensions": [
         [
           ".css",
-          3
-        ]
-      ]
-    },
-    {
-      "project": "cv_stuff",
-      "tracked_files": 2,
-      "commits_touching_project": 9,
-      "top_extensions": [
-        [
-          "[none]",
-          1
-        ],
-        [
-          ".css",
-          1
+          4
         ]
       ]
     },
@@ -123,12 +135,12 @@
     },
     {
       "project": "docs",
-      "tracked_files": 3,
-      "commits_touching_project": 8,
+      "tracked_files": 5,
+      "commits_touching_project": 9,
       "top_extensions": [
         [
           ".md",
-          3
+          5
         ]
       ]
     },
@@ -162,7 +174,7 @@
     {
       "project": "images",
       "tracked_files": 20,
-      "commits_touching_project": 177,
+      "commits_touching_project": 178,
       "top_extensions": [
         [
           ".jpg",
@@ -210,29 +222,6 @@
       ]
     },
     {
-      "project": "podcast-dashboard",
-      "tracked_files": 8,
-      "commits_touching_project": 107,
-      "top_extensions": [
-        [
-          ".json",
-          3
-        ],
-        [
-          ".py",
-          3
-        ],
-        [
-          ".md",
-          1
-        ],
-        [
-          ".r",
-          1
-        ]
-      ]
-    },
-    {
       "project": "projects",
       "tracked_files": 2,
       "commits_touching_project": 2,
@@ -267,32 +256,9 @@
       ]
     },
     {
-      "project": "streaming-history",
-      "tracked_files": 7,
-      "commits_touching_project": 2,
-      "top_extensions": [
-        [
-          ".csv",
-          4
-        ],
-        [
-          ".md",
-          1
-        ],
-        [
-          ".r",
-          1
-        ],
-        [
-          ".json",
-          1
-        ]
-      ]
-    },
-    {
       "project": "tests",
       "tracked_files": 18,
-      "commits_touching_project": 30,
+      "commits_touching_project": 31,
       "top_extensions": [
         [
           ".r",
@@ -332,17 +298,6 @@
         [
           ".md",
           1
-        ]
-      ]
-    },
-    {
-      "project": "web_scraping",
-      "tracked_files": 9,
-      "commits_touching_project": 63,
-      "top_extensions": [
-        [
-          ".r",
-          9
         ]
       ]
     }

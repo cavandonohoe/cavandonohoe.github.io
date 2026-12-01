@@ -11,7 +11,7 @@ imdb_user_agent <- paste(
   "Chrome/123.0.0.0 Safari/537.36"
 )
 
-cache_dir <- here::here("web_scraping", "cache")
+cache_dir <- here::here("scripts", "web_scraping", "cache")
 dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
 
 make_cache_key <- function(text) {

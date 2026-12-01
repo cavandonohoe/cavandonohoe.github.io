@@ -19,7 +19,7 @@
 # -----------------------------------------------------------------------------
 
 # Reuse the dataset-backed episode fetcher (get_imdb_all_episodes).
-source(here::here("web_scraping", "imdb_season_episode_ratings_plot.R"))
+source(here::here("scripts", "web_scraping", "imdb_season_episode_ratings_plot.R"))
 
 # Title types in the IMDb export that we treat as "watched in entirety".
 SERIES_TITLE_TYPES <- c("TV Series", "TV Mini Series")

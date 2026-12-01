@@ -48,7 +48,7 @@ run_with_retry <- function(label, expr, max_attempts = 3) {
       "[CI] %s attempt %d/%d failed: %s",
       label, attempt, max_attempts, msg
     ))
-    cache_dir <- here::here("web_scraping", "cache")
+    cache_dir <- here::here("scripts", "web_scraping", "cache")
     if (dir.exists(cache_dir)) {
       message("[CI] Clearing scraper cache at ", cache_dir)
       unlink(cache_dir, recursive = TRUE, force = TRUE)
