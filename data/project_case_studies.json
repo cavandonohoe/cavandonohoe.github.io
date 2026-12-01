@@ -57,7 +57,7 @@
     {
       "project": "apps",
       "tracked_files": 15,
-      "commits_touching_project": 1,
+      "commits_touching_project": 2,
       "top_extensions": [
         [
           ".json",
@@ -197,7 +197,7 @@
     {
       "project": "movie-ranker",
       "tracked_files": 36,
-      "commits_touching_project": 26,
+      "commits_touching_project": 27,
       "top_extensions": [
         [
           ".ts",
