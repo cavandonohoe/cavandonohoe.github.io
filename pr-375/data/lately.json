@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-11-29T22:54:21.713889+00:00",
+  "window_days": 30,
+  "commits": 35,
+  "excludes_bot_commits": true,
+  "active_areas": [
+    {
+      "name": "data",
+      "file_touches": 81
+    },
+    {
+      "name": "site",
+      "file_touches": 25
+    },
+    {
+      "name": "podcast-dashboard",
+      "file_touches": 14
+    },
+    {
+      "name": ".github",
+      "file_touches": 12
+    },
+    {
+      "name": "scripts",
+      "file_touches": 7
+    }
+  ]
+}
