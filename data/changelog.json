@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-11-29T22:48:34.860701+00:00",
+  "generated_at": "2026-12-01T07:11:34.783998+00:00",
   "events": [
+    {
+      "date": "2026-11-30",
+      "type": "merged_pr",
+      "title": "deps: bump the npm-minor-patch group in /movie-ranker with 3 updates",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/374"
+    },
     {
       "date": "2026-11-27",
       "type": "merged_pr",
@@ -250,6 +256,26 @@
   ],
   "daily_summaries": [
     {
+      "date": "2026-11-30",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "5 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/ec65d7d6a96356cb10da5bbcc1a5a6ebbac0952d"
+        },
+        {
+          "emoji": "\ud83c\udfac",
+          "text": "Movie & TV projects updated",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/374"
+        },
+        {
+          "emoji": "\ud83c\udfac",
+          "text": "Movie & TV data refreshed",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/b255e22029ac137ef1067c70d62eb3a13913fdc2"
+        }
+      ]
+    },
+    {
       "date": "2026-11-28",
       "items": [
         {
@@ -423,16 +449,6 @@
           "emoji": "\ud83c\udfac",
           "text": "Movie & TV data refreshed",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/13f2a2fe20b6b44e43e5b58036715a7b757db03e"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-15",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "3 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/1b38469b64d67de77c948cf465a98caeacc26f7d"
         }
       ]
     }
