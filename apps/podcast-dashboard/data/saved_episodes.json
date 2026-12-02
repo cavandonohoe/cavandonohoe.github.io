@@ -5,9 +5,9 @@
     "source": "Spotify Account Data export + Spotify Web API incremental refresh",
     "n_episodes": 567,
     "previous_only_count": 42,
-    "api_refreshed_at": "2026-12-01",
-    "api_saved_count": 62,
-    "n_removed": 455,
+    "api_refreshed_at": "2026-12-02",
+    "api_saved_count": 59,
+    "n_removed": 457,
     "n_unavailable": 28
   },
   "episodes": [
@@ -5283,7 +5283,7 @@
       "url": "https://open.spotify.com/episode/6glWsQjBItDuIKkBzDH7FF",
       "desc": "This week’s notable indicators: A distressing credit warning for CoreWeave, a Pokémon heist, and depleted maple syrup reserves in Canada.  Fact checking by Cooper Katz McKim. Correction:This episode mentions a report from research group Epoch AI that says the cost of achieving a basic level of AI performance is down 13-fold per year. We incorrectly say that a 13-fold reduction is equal to 1,300%. In fact, costs can go up to infinity percent, but down only 100%. The correct percentage is closer to 92%.Your Next Listen –Why Pokemon cards are growing faster than your retirement account –Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media by subscribing to NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org. See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-02"
     },
     {
       "id": "78UjmDnwKoXa2rQEbE8wrY",
@@ -5295,7 +5295,8 @@
       "release": "2026-10-23",
       "url": "https://open.spotify.com/episode/78UjmDnwKoXa2rQEbE8wrY",
       "desc": "Writers, designers, actors, coders, musicians, thinkers — they’re all worried about being replaced by machines. But what if the A.I.s are actually here to help? (Part one of a two-part series.) SOURCES:Sean Astin, actor, president of SAG-AFTRA.Kevin Kelly, co-founder of Wired.Ethan Mollick, associate professor of management at the Wharton School of the University of Pennsylvania.Eline Van der Velden, founder and C.E.O. of Particle6. RESOURCES:Co-Existence: The Next Phase of AI, by Ethan Mollick (2026).\"Apocalypse Now and Then,\" by Arundhati Roy (Equator, 2026).\"Artificial Intelligence and Its Impact on Creativity and Diversity: An Empirical Study of Large Language Model-Generated Product Ideas,\" by Christian Terwiesch, Lennart Meincke, Karan Girotra, Ethan Mollick, Gideon Nave, and Karl Ulrich (Production and Operations Management, 2026).\"Quiet, My Exoself,\" by Kevin Kelly (KK, 2026).Co-Intelligence: Living and Working With AI, by Ethan Mollick (2024).\"The O-Ring Theory of Economic Development,\" by Michael Kremer (Quarterly Journal of Economics, 1993). EXTRAS:\"How to Poison the A.I. Machine,\" by Freakonomics Radio (2025).\"The Curious, Brilliant, Vanishing Mr. Feynman,\" series by Freakonomics Radio (2024).\"How to Think About A.I.,\" series by Freakonomics Radio (2023).\"103 Pieces of Advice That May or May Not Work,\" by Freakonomics Radio (2022). Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "7eolgw8M7uAPNQHa0urtqV",
@@ -5437,7 +5438,8 @@
       "release": "2026-10-27",
       "url": "https://open.spotify.com/episode/68WDnyfi223VaAvLm7bUhj",
       "desc": "Meta’s new AI agent Muse is one of the fastest-growing apps ever. It’s a big bet from a company spending billions to win the AI race. But what is the real cost of using this powerful, free AI product? Fact checking by Sierra Juarez.Your Next Listen –SNAP strains, youth baseball's class divide, and Meta's bug bounty–Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media by subscribing to NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org.See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "6bsQ9khs7eioEGmyNAVRya",
@@ -5513,7 +5515,8 @@
       "release": "2026-10-28",
       "url": "https://open.spotify.com/episode/0RyBZCZhzdlmuFFEG8jSz4",
       "desc": "Does business school fix the world? Or does it just churn out consultants, bankers and tech workers? A professor and a dean debate the value of the modern-day MBA.Fact checking by Sierra Juarez.Your Next Listen ––Are small town colleges going extinct?––Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org.See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "4iLpRie5kKOhZXFxnD6KZH",
@@ -7047,7 +7050,7 @@
       "url": "https://open.spotify.com/episode/76hsT98L9Jz0ibqZUlDV03",
       "desc": "Actor Adam Driver feels great about being Conan O’Brien’s friend for the second time. Adam sits down with Conan to discuss working alongside Steven Soderbergh on the scrapped Kylo Ren film, unspoken etiquette at Cannes Film Festival, and approaching emotionally intense scenework against the backdrop of 1980s New York City in his latest film Paper Tiger.  Plus, Aaron Bleyaert takes Conan down the rabbit hole of his feed algorithm. For Conan videos, tour dates and more visit TeamCoco.com.Got a question for Conan? Call our voicemail: (323) 362-2295. Get access to all the podcasts you love, music channels and radio shows with the SiriusXM App! Get 3 months free using this show link: https://siriusxm.com/conan. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-02"
     },
     {
       "id": "5G0I1ZP5IXnqW8ezcbofu4",
