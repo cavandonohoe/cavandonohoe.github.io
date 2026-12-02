@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-29T22:54:21.713889+00:00",
+  "generated_at": "2026-12-02T14:09:06.608379+00:00",
   "window_days": 30,
-  "commits": 35,
+  "commits": 37,
   "excludes_bot_commits": true,
   "active_areas": [
     {
@@ -10,19 +10,19 @@
     },
     {
       "name": "site",
-      "file_touches": 25
-    },
-    {
-      "name": "podcast-dashboard",
-      "file_touches": 14
-    },
-    {
-      "name": ".github",
-      "file_touches": 12
+      "file_touches": 36
     },
     {
       "name": "scripts",
-      "file_touches": 7
+      "file_touches": 28
+    },
+    {
+      "name": ".github",
+      "file_touches": 17
+    },
+    {
+      "name": "apps",
+      "file_touches": 15
     }
   ]
 }
