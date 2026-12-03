@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T14:03:08.338278+00:00",
+  "generated_at": "2026-12-03T18:24:22.190659+00:00",
   "events": [
     {
       "date": "2026-12-01",
@@ -270,15 +270,19 @@
       "type": "merged_pr",
       "title": "Rebuild CV from latest Google Sheet",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/327"
-    },
-    {
-      "date": "2026-11-02",
-      "type": "merged_pr",
-      "title": "deps: bump the npm-minor-patch group in /movie-ranker with 3 updates",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/326"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-03",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "9 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/ae2d4f049c19a87413547a3a5416e25eb41cae78"
+        }
+      ]
+    },
     {
       "date": "2026-12-01",
       "items": [
@@ -459,16 +463,6 @@
           "emoji": "\ud83c\udfac",
           "text": "Movie & TV projects updated",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/345"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-10",
-      "items": [
-        {
-          "emoji": "\ud83d\ude80",
-          "text": "Rebuild the L.A. Times 101 data from the published lists",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/338"
         }
       ]
     }
