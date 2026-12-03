@@ -1,5 +1,5 @@
 # Quick IMDb season x episode heatmap for one show, using the exact same
-# fetch (scripts/web_scraping/imdb_season_episode_ratings_plot.R) and plot
+# fetch (web_scraping/imdb_season_episode_ratings_plot.R) and plot
 # (scripts/episode_plot.R) code as imdb_rating_plot.Rmd. Takes seconds instead
 # of waiting on CI + the full site build.
 #
@@ -30,7 +30,7 @@ if (length(args) < 2) {
   )
 }
 
-source(here::here("scripts", "web_scraping", "imdb_season_episode_ratings_plot.R"))
+source(here::here("web_scraping", "imdb_season_episode_ratings_plot.R"))
 source(here::here("scripts", "episode_plot.R"))
 source(here::here("scripts", "shows_manifest.R"))
 
@@ -92,7 +92,7 @@ insert_before_close <- function(path, anchor_regex, new_line) {
 
 title_r <- gsub("\"", "\\\\\"", show_title)
 insert_before_close(
-  here::here("scripts", "web_scraping", "imdb_season_episode_ratings_plot.R"),
+  here::here("web_scraping", "imdb_season_episode_ratings_plot.R"),
   "^shows <- tibble::tribble\\(",
   sprintf("  \"%s\", \"%s\", \"%s\"", tolower(title_r), imdb_id, slug)
 )
@@ -107,7 +107,7 @@ run("git", "fetch", "-q", "origin", "main")
 run("git", "switch", "-c", branch, "origin/main")
 run(
   "git", "add", shQuote(csv_path),
-  "scripts/web_scraping/imdb_season_episode_ratings_plot.R", "scripts/shows_manifest.R"
+  "web_scraping/imdb_season_episode_ratings_plot.R", "scripts/shows_manifest.R"
 )
 run("git", "commit", "-q", "-m", shQuote(paste("Add", show_title, "to IMDb rating plots")))
 run("git", "push", "-q", "-u", "origin", branch)

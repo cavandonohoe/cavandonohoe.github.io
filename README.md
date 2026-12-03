@@ -55,8 +55,6 @@ Check out my website at <https://cavandonohoe.github.io>
   Schedule](https://cavandonohoe.github.io/firefighter_schedule.html)
 - [Google Maps: Want To Go +
   Favorites](https://cavandonohoe.github.io/google_maps_saved_places.html)
-- [L.A. Times 101 Restaurant
-  Tracker](https://cavandonohoe.github.io/la_times_101.html)
 - [Get Bloggy With It (travel
   blog)](https://cavandonohoe.github.io/my_travels.html)
 - [TOHS Class of 2012
@@ -91,7 +89,6 @@ Check out my website at <https://cavandonohoe.github.io>
 - [Rent vs. Buy
   Calculator](https://cavandonohoe.shinyapps.io/rent-vs-buy/) (Shiny,
   [source](https://github.com/cavandonohoe/rent-vs-buy))
-- [Why I Own Google](https://cavandonohoe.github.io/why_google.html)
 
 ### Data Science & Clinical
 
@@ -151,8 +148,6 @@ manual is a click away on the Actions tab.
 - `update_director_filmographies.yml` – monthly TMDb director
   filmography refresh for the Director Box Office Trajectory page.
 - `update_sp500.yml` – weekly VOO price refresh.
-- `update_googl.yml` – weekly GOOGL and SPY price refresh for Why I Own
-  Google.
 - `update_us_rentals.yml` – monthly Zillow ZHVI/ZORI refresh.
 - `update_rental_desk.yml` – monthly copy of the private rental-desk
   repo’s live tracker for the Rental Desk scoreboard (needs the
@@ -189,7 +184,7 @@ manual is a click away on the Actions tab.
 - `refresh-commit-activity.yml` – weekly re-knit of this README’s
   commit-activity charts.
 
-The uniform ones (`update_sp500`, `update_googl`, `update_us_rentals`,
+The uniform ones (`update_sp500`, `update_us_rentals`,
 `update_rental_desk`, `update_top250_with_rt`,
 `update_watched_episodes`) are thin callers of `refresh-data.yml`, which
 owns the shared run/guard/commit/redeploy logic. The rest stay
@@ -222,9 +217,6 @@ run instead of landing on `main`.
 - `typos.yml` – on-PR spell check.
 - `pr-smoke.yml` – on-PR fast render of only the changed Rmds.
 - `test.yml` – R test suite (`scripts/run_tests.R`) on PRs and pushes.
-- `personalized-email-test.yml` – dry run of the personalized email
-  script on PRs that touch it; a manual dispatch with `send_email` on
-  sends one real test email.
 
 ### Side apps
 
@@ -239,8 +231,7 @@ run instead of landing on `main`.
 
 ### Repo hygiene
 
-- `.github/dependabot.yml` – weekly bump of pinned GitHub Actions and
-  the npm deps for movie-ranker and the TOHS Apps Script.
+- `.github/dependabot.yml` – weekly bump of pinned GitHub Actions.
 - `dependabot-automerge.yml` – squash-merges minor/patch Dependabot PRs
   once all other checks pass.
 - `labeler.yml` – auto-label PRs by changed paths.
@@ -258,13 +249,13 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,512 commits from Dec 2020 to Dec 2026 (708 by me, 804 by scheduled
-bots), touching 3,662,668 lines in total.*
+*1,204 commits from Dec 2020 to Nov 2026 (672 by me, 532 by scheduled
+bots), touching 3,192,258 lines in total.*
 
 ## Setup and Local Development
 
 Local development, prerequisites, build steps, lint/test commands, and
-PR conventions all live in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+PR conventions all live in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Quick IMDb Rating Plot
 
@@ -287,28 +278,6 @@ Without a local R setup (e.g. from a phone or a cloud coding agent),
 open a PR that only adds the show’s row to `scripts/shows_manifest.R`
 and to the scraper’s show list. `quick-rating-plot.yml` fetches the data
 on GitHub Actions and comments the plot on the PR.
-
-### L.A. Times 101 Data
-
-`data/la_times_101.json` (the data behind the [L.A. Times 101 Restaurant
-Tracker](https://cavandonohoe.github.io/la_times_101.html)) is rebuilt
-from the published lists in two steps:
-
-1.  `--scrape` reads the restaurant names from each edition’s page and
-    snapshots them in `data/la_times_101_source_names.json`.
-2.  The build derives first appearances, comebacks, and previous-edition
-    picks from that snapshot plus the hand-kept
-    `data/la_times_101_overrides.csv` (renames, shared slots, 2020
-    non-restaurant honorees).
-
-``` bash
-Rscript scripts/build_la_times_101.R           # derive from the snapshot
-Rscript scripts/build_la_times_101.R --scrape  # re-fetch the pages first
-```
-
-A new edition needs one row in `la101_editions()`, any overrides its
-names need, and neighborhoods in `data/la_times_101_geography.json`. The
-build stops with the missing names if either is incomplete.
 
 ### Chase Statement Parser
 
@@ -358,27 +327,18 @@ Rscript tests/test_chase_parser.R
 
 ### Project Structure
 
-- `*.Rmd` files: Individual pages of the website. These stay at the top
-  level because `rmarkdown::render_site()` only renders root Rmds and
-  each page’s URL comes from its file name.
+- `*.Rmd` files: Individual pages of the website
 - `_site.yml`: Site configuration and navigation
 - `_common.R`: Common R code (Google auth setup for CI)
 - `header/header.html`: HTML header with meta tags and favicons
 - `include_footer.html`: Footer with contact links
-- `css/`: Page styles (footer, home, Learn R, CV)
+- `css/footer.css`: Footer styling
 - `.github/workflows/`: GitHub Actions workflows for CI/CD
 - `data/`: Data files used by various pages
-- `scripts/`: Build, refresh, and utility scripts
-- `scripts/web_scraping/`: Scrapers behind the IMDb, box office, and
-  AVCA pages
-- `apps/`: Self-contained Shiny apps (`podcast-dashboard/`,
-  `streaming-history/`)
-- `movie-ranker/`, `detour-finder/`: side apps kept at the top level
-  (detour-finder is served at `/detour-finder/`; movie-ranker deploys
-  from its own root)
-- `analysis/`, `projects/`: one-off analyses and generators
-- `docs/`: Contributor guide, Actions schedule, and runbooks
-- `tests/`: R and Python tests run by `test.yml`
+- `scripts/`: Utility scripts (e.g., ensuring gs4 guards)
+- `tests/`: R tests run by `test.yml`
+- `podcast-dashboard/`, `movie-ranker/`, `detour-finder/`,
+  `streaming-history/`: self-contained side apps
 - `tools/tohs-apps-script/`: Google Apps Script for the TOHS reunion
 
 ### Deployment

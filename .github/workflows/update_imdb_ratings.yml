@@ -28,7 +28,7 @@ jobs:
       # wrapper; if any show fails the script exits non-zero and we stop here.
       # The no-shrink guard is enforced by the script itself (no env var set).
       - name: Scrape IMDb episode ratings
-        run: Rscript scripts/web_scraping/imdb_season_episode_ratings_plot.R
+        run: Rscript web_scraping/imdb_season_episode_ratings_plot.R
 
       # Sanity check: the only files the scraper is allowed to touch are
       # data/*_ep_ratings.csv. If anything else changed, the workflow aborts

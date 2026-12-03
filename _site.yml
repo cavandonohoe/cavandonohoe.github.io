@@ -9,8 +9,6 @@ exclude:
   - tools
   - private
   - _archive
-  - "*.dotx"
-  - "*.xlsx"
 navbar:
   title: "Cavan Donohoe"
   type: inverse
@@ -59,8 +57,6 @@ navbar:
         href: firefighter_schedule.html
       - text: "Google Maps: Want To Go + Favorites"
         href: google_maps_saved_places.html
-      - text: "L.A. Times 101 Restaurant Tracker"
-        href: la_times_101.html
       - text: "Get Bloggy With It"
         href: my_travels.html
       - text: "TOHS Class of 2012 Reunion"
@@ -89,8 +85,6 @@ navbar:
         href: la_housing_heatmap.html
       - text: "Rent vs. Buy Calculator"
         href: https://cavandonohoe.shinyapps.io/rent-vs-buy/
-      - text: "Why I Own Google"
-        href: why_google.html
       - text: "--- Data Science & Clinical ---"
       - text: "SDTM with R"
         href: sdtm_with_r.html

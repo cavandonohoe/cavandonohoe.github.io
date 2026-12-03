@@ -288,7 +288,7 @@ testthat::test_that("episode lookups go one ID at a time and collect 404s", {
 })
 
 load_before_cutoff <- function() {
-  expressions <- as.list(parse("../../apps/podcast-dashboard/app.R"))
+  expressions <- as.list(parse("../../podcast-dashboard/app.R"))
   defs <- Filter(function(x) {
     is.call(x) && identical(x[[1]], as.name("<-")) &&
       identical(as.character(x[[2]]), "before_cutoff")
@@ -317,8 +317,8 @@ testthat::test_that("no cutoff (null, NA or empty) hides nothing", {
 
 testthat::test_that("the refresh and import never write the cutoff file", {
   sources <- c("../../scripts/update_saved_episodes.R",
-               "../../apps/podcast-dashboard/tools/import_library.py",
-               "../../apps/podcast-dashboard/tools/import_history.py")
+               "../../podcast-dashboard/tools/import_library.py",
+               "../../podcast-dashboard/tools/import_history.py")
   for (path in sources) {
     testthat::expect_false(any(grepl("completion_cutoff", readLines(path))), info = path)
   }

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 import zipfile
 
-TOOL = pathlib.Path(__file__).resolve().parents[1] / 'apps/podcast-dashboard/tools/import_history.py'
+TOOL = pathlib.Path(__file__).resolve().parents[1] / 'podcast-dashboard/tools/import_history.py'
 spec = importlib.util.spec_from_file_location('import_history', TOOL)
 import_history = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(import_history)
@@ -125,7 +125,7 @@ class ImportLibraryTests(unittest.TestCase):
                 self.assertEqual(import_library.snapshot_date(archive), '2026-10-25')
 
 
-SET_CUTOFF = pathlib.Path(__file__).resolve().parents[1] / 'apps/podcast-dashboard/tools/set_cutoff.py'
+SET_CUTOFF = pathlib.Path(__file__).resolve().parents[1] / 'podcast-dashboard/tools/set_cutoff.py'
 cutoff_spec = importlib.util.spec_from_file_location('set_cutoff', SET_CUTOFF)
 set_cutoff = importlib.util.module_from_spec(cutoff_spec)
 cutoff_spec.loader.exec_module(set_cutoff)

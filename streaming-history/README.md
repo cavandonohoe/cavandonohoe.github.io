@@ -18,11 +18,11 @@ Then ingest into the tidy CSVs this app reads:
 
 ```bash
 Rscript scripts/ingest_streaming_history.R /path/to/unzipped_export \
-  apps/streaming-history/data
+  streaming-history/data
 ```
 
 That writes `plays.csv`, `monthly.csv`, `top_artists.csv`, `top_shows.csv`,
-and `meta.json` into `apps/streaming-history/data/`. That folder holds your full
+and `meta.json` into `streaming-history/data/`. That folder holds your full
 personal play log, so it is **gitignored**: it stays on your machine and is
 bundled only when you deploy the app yourself.
 
@@ -44,14 +44,14 @@ banner, so the public repo never contains real listening history.
 ## Run locally
 
 ```r
-shiny::runApp("apps/streaming-history")
+shiny::runApp("streaming-history")
 ```
 
 ## Deploy
 
 ```r
 rsconnect::deployApp(
-  appDir = "apps/streaming-history",
+  appDir = "streaming-history",
   appName = "streaming-history",
   account = "cavandonohoe",
   server = "shinyapps.io"

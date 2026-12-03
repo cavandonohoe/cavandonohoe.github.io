@@ -1,6 +1,6 @@
 name: Update saved podcast episodes
 
-# Refreshes apps/podcast-dashboard/data/saved_episodes.json from the Spotify Web
+# Refreshes podcast-dashboard/data/saved_episodes.json from the Spotify Web
 # API (current_user_saved_episodes) and redeploys the shinyapps.io app so the
 # live dashboard picks up the new data. The Shiny app bundles the JSON at
 # deploy time, so a repo commit alone would not update the live app; the
@@ -24,7 +24,7 @@ on:
     branches:
       - main
     paths:
-      - "apps/podcast-dashboard/**"
+      - "podcast-dashboard/**"
       - ".github/workflows/update_saved_episodes.yml"
   schedule:
     - cron: "23 8 * * *" # daily at 08:23 UTC
@@ -88,7 +88,7 @@ jobs:
         run: |
           set -euo pipefail
           unexpected="$(git diff --name-only HEAD \
-            | grep -Ev '^apps/podcast-dashboard/data/saved_episodes\.json$' || true)"
+            | grep -Ev '^podcast-dashboard/data/saved_episodes\.json$' || true)"
           if [ -n "$unexpected" ]; then
             echo "ERROR: script modified files outside the saved-episodes JSON:"
             echo "$unexpected"
@@ -104,7 +104,7 @@ jobs:
         run: |
           set -euo pipefail
           Rscript -e '
-            path <- "apps/podcast-dashboard/data/saved_episodes.json"
+            path <- "podcast-dashboard/data/saved_episodes.json"
             new <- jsonlite::fromJSON(path, simplifyDataFrame = FALSE)
             n_new <- length(new$episodes)
             if (n_new < 1) stop("refreshed JSON has 0 episodes")
@@ -132,7 +132,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add apps/podcast-dashboard/data/saved_episodes.json
+          git add podcast-dashboard/data/saved_episodes.json
 
           if git diff --cached --quiet; then
             echo "No changes."
@@ -141,7 +141,7 @@ jobs:
             exit 0
           fi
 
-          staged_other="$(git diff --cached --name-only             | grep -Ev '^apps/podcast-dashboard/data/saved_episodes\.json$' || true)"
+          staged_other="$(git diff --cached --name-only             | grep -Ev '^podcast-dashboard/data/saved_episodes\.json$' || true)"
           if [ -n "$staged_other" ]; then
             echo "ERROR: refusing to commit unexpected staged files:"
             echo "$staged_other"
@@ -263,7 +263,7 @@ jobs:
               RSPM = "https://packagemanager.posit.co/cran/latest",
               CRAN = "https://cloud.r-project.org"
             ))
-            deps <- rsconnect::appDependencies(appDir = "apps/podcast-dashboard")
+            deps <- rsconnect::appDependencies(appDir = "podcast-dashboard")
             bad <- deps[!is.na(deps$Repository) & !grepl("^https?://", deps$Repository), ]
             if (nrow(bad)) {
               print(bad[, c("Package", "Version", "Source", "Repository")])
@@ -286,7 +286,7 @@ jobs:
               secret = Sys.getenv("SHINYAPPS_SECRET")
             )
             rsconnect::deployApp(
-              appDir = "apps/podcast-dashboard",
+              appDir = "podcast-dashboard",
               appName = "podcast-dashboard",
               account = Sys.getenv("SHINYAPPS_NAME"),
               server = "shinyapps.io",

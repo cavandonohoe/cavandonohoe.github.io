@@ -6,7 +6,7 @@ output:
   pagedown::html_resume:
     self_contained: true
     css:
-      - ./css/cv.css
+      - ./cv_stuff/cv_css.css
       - resume
 knit: pagedown::chrome_print
 editor_options: 

@@ -20,6 +20,7 @@ data:
 scrapers:
   - changed-files:
       - any-glob-to-any-file:
+          - "web_scraping/**"
           - "scripts/**"
 
 cv:
@@ -29,7 +30,7 @@ cv:
           - "cv_doc.Rmd"
           - "cv*.pdf"
           - "cv*.docx"
-          - "css/cv.css"
+          - "cv_stuff/**"
 
 dependencies:
   - changed-files:

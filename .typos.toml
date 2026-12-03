@@ -60,7 +60,6 @@ extend-exclude = [
   "**/*.kml",
   "**/*.rds",
   "**/*.gif",
-  "**/*.webp",
   "**/*.ico",
   "**/*.png",
   "**/*.jpg",
@@ -68,7 +67,7 @@ extend-exclude = [
   "**/*.lock",
   "renv.lock",
   "data/**",
-  "css/cv.css",
+  "cv_stuff/**",
   "header/**",
   "detour-finder/preload_data.js",
   # Vendored Three.js library (third-party; contains identifiers like
@@ -79,7 +78,7 @@ extend-exclude = [
   # Spotify saved-episode snapshot: opaque track/episode IDs and
   # truncated episode descriptions (real-world proper nouns) trip the
   # checker; it's machine-generated data, not prose.
-  "apps/podcast-dashboard/data/**",
+  "podcast-dashboard/data/**",
   "scripts/parse_chase_statements.R",
   "scripts/parse_chase_statements.py",
   # Auto-generated from IMDb CSV; contains real-world proper nouns

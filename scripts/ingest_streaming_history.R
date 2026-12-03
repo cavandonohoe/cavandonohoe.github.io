@@ -14,7 +14,7 @@
 #
 #   <export_dir>  folder containing Streaming_History_*.json (top level only,
 #                 so a re-unzipped copy in a subfolder is not double counted)
-#   [out_dir]     where to write outputs (default: apps/streaming-history/data,
+#   [out_dir]     where to write outputs (default: streaming-history/data,
 #                 which is gitignored because it holds the real play log)
 #   --min-ms=N    drop streams shorter than N ms (e.g. 30000 to match
 #                 Spotify's own "counted stream" rule); default 0 keeps all
@@ -60,7 +60,7 @@ if (!length(args)) {
   ))
 }
 export_dir <- args[[1]]
-out_dir <- if (length(args) >= 2) args[[2]] else "apps/streaming-history/data"
+out_dir <- if (length(args) >= 2) args[[2]] else "streaming-history/data"
 
 if (!dir.exists(export_dir)) {
   stop("export_dir does not exist: ", export_dir)

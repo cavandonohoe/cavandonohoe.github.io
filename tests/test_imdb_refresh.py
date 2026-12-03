@@ -35,10 +35,10 @@ class RefreshTests(unittest.TestCase):
         self.results = self.root / 'results'
         repo = self.root / 'repo'
         (repo / 'data').mkdir(parents=True)
-        (repo / 'scripts' / 'web_scraping').mkdir(parents=True)
+        (repo / 'web_scraping').mkdir()
         (repo / 'data/top250_imdb_series.csv').write_text(
             'imdb_id,season,episode,rating,votes\na,1,1,9.7,5000\n')
-        (repo / 'scripts/web_scraping/imdb_season_episode_ratings_plot.R').write_text('')
+        (repo / 'web_scraping/imdb_season_episode_ratings_plot.R').write_text('')
         subprocess.run(['git', 'init', '-q', str(repo)], check=True)
         subprocess.run(['git', '-C', str(repo), 'add', '.'], check=True)
         subprocess.run(['git', '-C', str(repo), '-c', 'user.name=Test', '-c',

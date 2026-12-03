@@ -39,7 +39,7 @@ for r in rows('title.basics'):
         epnames[tid] = (r['primaryTitle'], r['startYear'])
 eligible = {k for k, v in series.items() if (v['series_votes'] or 0) >= 25000}
 print('Eligible series', len(eligible), flush=True)
-source = (REPO / 'scripts/web_scraping/imdb_season_episode_ratings_plot.R').read_text()
+source = (REPO / 'web_scraping/imdb_season_episode_ratings_plot.R').read_text()
 mapping = {slug: tid for tid, slug in re.findall('"(tt\\d+)"\\s*,\\s*"([a-z0-9_]+)"', source)}
 mapping['star_wars_visions'] = 'tt13622982'
 tracked = eligible | saved_ids | set(mapping.values())

@@ -31,7 +31,7 @@ site_libs/
 *.utf8.md
 .knit.md
 *.nb.html
-scripts/web_scraping/cache/
+web_scraping/cache/
 logs/
 data/chase_tx*.xlsx
 data/chase_tx*.csv
@@ -96,15 +96,15 @@ data/hud_fy26_safmr.xlsx
 
 # Local shinyapps.io deploy metadata (personal deploy artifact; adding it
 # would make renv treat rsconnect as a project dependency and break CI).
-apps/podcast-dashboard/rsconnect/
+podcast-dashboard/rsconnect/
 
 # Bytecode from running scripts/*.py locally.
 __pycache__/
 
 # Real Spotify streaming-history ingest output (full personal play log). The
-# committed synthetic sample lives in apps/streaming-history/sample-data/.
-apps/streaming-history/data/
-apps/streaming-history/rsconnect/
+# committed synthetic sample lives in streaming-history/sample-data/.
+streaming-history/data/
+streaming-history/rsconnect/
 
 # Apps Script authentication, local linking, and private comparison snapshots
 **/.clasprc*.json

@@ -49,7 +49,7 @@ cat(sprintf(
 The [American Volleyball Coaches Association (AVCA)](https://www.avca.org/) selects All-America teams for National Collegiate (Division I-II) men's volleyball each year. This page tracks every **first-team** selection from `r min(all_americans$year)` to `r max(all_americans$year)` --- `r nrow(all_americans)` players across `r length(unique(all_americans$year))` seasons.
 
 [Raw Data](data/avca_first_team_all_americans.csv)
-[(Data Update Script)](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/scripts/web_scraping/avca_all_americans.R)
+[(Data Update Script)](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/web_scraping/avca_all_americans.R)
 
 ## All First-Team Selections (`r min(all_americans$year)`--`r max(all_americans$year)`)
 

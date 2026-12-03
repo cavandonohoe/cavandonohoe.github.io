@@ -20,7 +20,7 @@ jobs:
   refresh:
     uses: ./.github/workflows/refresh-data.yml
     with:
-      refresh_command: Rscript scripts/web_scraping/imdb_watched_episodes.R
+      refresh_command: Rscript web_scraping/imdb_watched_episodes.R
       data_paths: data/watched_tv_episodes.csv
       commit_message: Auto-update watched TV episodes
       timeout_minutes: 40

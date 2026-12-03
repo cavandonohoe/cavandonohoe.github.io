@@ -38,7 +38,7 @@ bp_result <- run_or_softfail_on_imdb_block(
   run_with_retry(
     "Best Picture scrape",
     orig_source(
-      here::here("scripts", "web_scraping", "best_picture_winners.R"),
+      here::here("web_scraping", "best_picture_winners.R"),
       local = FALSE
     )
   )
@@ -59,7 +59,7 @@ bo_result <- run_or_softfail_on_imdb_block(
   run_with_retry(
     "Top 1000 Box Office scrape",
     orig_source(
-      here::here("scripts", "web_scraping", "top1000_box_office.R"),
+      here::here("web_scraping", "top1000_box_office.R"),
       local = FALSE
     )
   )
