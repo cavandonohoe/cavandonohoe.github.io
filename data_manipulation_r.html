@@ -147,6 +147,43 @@ body {
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
+
+  /* Hamburger icon morphs into an X while the menu is open.
+     Bootstrap drops .collapsed from the button when the menu opens. */
+  .navbar-toggle .icon-bar {
+    transition: transform 0.3s ease, opacity 0.2s ease;
+    transform-origin: center;
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Menu items fade and slide in as the menu opens. */
+  .navbar-collapse.collapsing .navbar-nav > li,
+  .navbar-collapse.in .navbar-nav > li {
+    animation: navItemIn 0.3s ease both;
+  }
+  .navbar-collapse .navbar-nav > li:nth-child(2) { animation-delay: 0.03s; }
+  .navbar-collapse .navbar-nav > li:nth-child(3) { animation-delay: 0.06s; }
+  .navbar-collapse .navbar-nav > li:nth-child(4) { animation-delay: 0.09s; }
+  .navbar-collapse .navbar-nav > li:nth-child(5) { animation-delay: 0.12s; }
+  .navbar-collapse .navbar-nav > li:nth-child(6) { animation-delay: 0.15s; }
+  .navbar-collapse .navbar-nav > li:nth-child(n+7) { animation-delay: 0.18s; }
+}
+@keyframes navItemIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar-toggle .icon-bar { transition: none; }
+  .navbar-collapse .navbar-nav > li { animation: none !important; }
 }
 
 /* Live homepage activity */
@@ -1193,11 +1230,11 @@ tool for “if-elseif-else” logic. Each <code>~</code> line is “condition
 #&gt; 3 Toyota Coro…  33.9     4  71.1    65  4.22  1.84  19.9     1     1     4     1</code></pre>
 <pre class="r"><code>cars |&gt; slice_sample(n = 3)           # 3 random rows</code></pre>
 <pre><code>#&gt; # A tibble: 3 × 12
-#&gt;   model          mpg   cyl  disp    hp  drat    wt  qsec    vs    am  gear  carb
-#&gt;   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-#&gt; 1 Merc 240D     24.4     4  147.    62  3.69  3.19  20       1     0     4     2
-#&gt; 2 Mazda RX4 W…  21       6  160    110  3.9   2.88  17.0     0     1     4     4
-#&gt; 3 Toyota Coro…  21.5     4  120.    97  3.7   2.46  20.0     1     0     3     1</code></pre>
+#&gt;   model        mpg   cyl  disp    hp  drat    wt  qsec    vs    am  gear  carb
+#&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+#&gt; 1 Mazda RX4   21       6  160    110  3.9   2.62  16.5     0     1     4     4
+#&gt; 2 Merc 450SL  17.3     8  276.   180  3.07  3.73  17.6     0     0     3     3
+#&gt; 3 Datsun 710  22.8     4  108     93  3.85  2.32  18.6     1     1     4     1</code></pre>
 </div>
 <div id="joining-tables" class="section level3">
 <h3>Joining tables</h3>

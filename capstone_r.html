@@ -147,6 +147,43 @@ body {
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
+
+  /* Hamburger icon morphs into an X while the menu is open.
+     Bootstrap drops .collapsed from the button when the menu opens. */
+  .navbar-toggle .icon-bar {
+    transition: transform 0.3s ease, opacity 0.2s ease;
+    transform-origin: center;
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Menu items fade and slide in as the menu opens. */
+  .navbar-collapse.collapsing .navbar-nav > li,
+  .navbar-collapse.in .navbar-nav > li {
+    animation: navItemIn 0.3s ease both;
+  }
+  .navbar-collapse .navbar-nav > li:nth-child(2) { animation-delay: 0.03s; }
+  .navbar-collapse .navbar-nav > li:nth-child(3) { animation-delay: 0.06s; }
+  .navbar-collapse .navbar-nav > li:nth-child(4) { animation-delay: 0.09s; }
+  .navbar-collapse .navbar-nav > li:nth-child(5) { animation-delay: 0.12s; }
+  .navbar-collapse .navbar-nav > li:nth-child(6) { animation-delay: 0.15s; }
+  .navbar-collapse .navbar-nav > li:nth-child(n+7) { animation-delay: 0.18s; }
+}
+@keyframes navItemIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar-toggle .icon-bar { transition: none; }
+  .navbar-collapse .navbar-nav > li { animation: none !important; }
 }
 
 /* Live homepage activity */
