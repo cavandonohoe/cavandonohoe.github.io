@@ -309,7 +309,6 @@ update_show <- function(name, imdb_input, csv_path,
 
 shows <- tibble::tribble(
   ~name,                ~imdb_id,      ~slug,
-  "alice in borderland", "tt10795658", "alice_in_borderland",
   "game of thrones",    "tt0944947",   "game_of_thrones",
   "breaking bad",       "tt0903747",   "breaking_bad",
   "always sunny",       "tt0472954",   "always_sunny",
@@ -376,8 +375,7 @@ shows <- tibble::tribble(
   "the last of us",     "tt3581920",   "the_last_of_us",
   "barry",              "tt5348176",   "barry",
   "community",          "tt1439629",   "community",
-  "futurama",           "tt0149460",   "futurama",
-  "arcane",             "tt11126994",  "arcane"
+  "futurama",           "tt0149460",   "futurama"
 )
 
 # -----------------------------------------------------------------------------

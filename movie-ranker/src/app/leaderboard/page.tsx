@@ -29,19 +29,18 @@ function isCompareKind(v: string | undefined): v is CompareKind {
 export default async function LeaderboardPage({
   searchParams
 }: {
-  searchParams: Promise<SearchParams>;
+  searchParams: SearchParams;
 }) {
-  const sp = await searchParams;
-  const view: View = sp.view === "global" ? "global" : "personal";
-  const group: Group = sp.group === "flat" ? "flat" : "bucket";
-  const kind: CompareKind = isCompareKind(sp.kind)
-    ? (sp.kind as CompareKind)
+  const view: View = searchParams.view === "global" ? "global" : "personal";
+  const group: Group = searchParams.group === "flat" ? "flat" : "bucket";
+  const kind: CompareKind = isCompareKind(searchParams.kind)
+    ? (searchParams.kind as CompareKind)
     : "movie";
-  const bucketFilter = sp.bucket
-    ? parseInt(sp.bucket, 10)
+  const bucketFilter = searchParams.bucket
+    ? parseInt(searchParams.bucket, 10)
     : null;
 
-  const supabase = await createClient();
+  const supabase = createClient();
 
   const [{ data: titlesData, error: titlesError }, { data: userData }] =
     await Promise.all([
