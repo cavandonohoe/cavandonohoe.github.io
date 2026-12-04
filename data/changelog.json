@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-12-03T18:24:22.190659+00:00",
+  "generated_at": "2026-12-04T23:27:41.924657+00:00",
   "events": [
+    {
+      "date": "2026-12-03",
+      "type": "merged_pr",
+      "title": "Animate mobile hamburger menu",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/380"
+    },
     {
       "date": "2026-12-01",
       "type": "merged_pr",
@@ -264,15 +270,19 @@
       "type": "merged_pr",
       "title": "Advance podcast cutoff to December 11, 2025",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/328"
-    },
-    {
-      "date": "2026-11-04",
-      "type": "merged_pr",
-      "title": "Rebuild CV from latest Google Sheet",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/327"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-04",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "4 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/2b02f454d1c63afff95630fbbe8d1e306a086ffe"
+        }
+      ]
+    },
     {
       "date": "2026-12-03",
       "items": [
@@ -444,25 +454,6 @@
         {
           "emoji": "\ud83d\udcbb",
           "text": "4 PRs merged"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-11",
-      "items": [
-        {
-          "emoji": "\ud83d\udcbb",
-          "text": "5 PRs merged"
-        },
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "Podcast + Spotify experience improved",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/341"
-        },
-        {
-          "emoji": "\ud83c\udfac",
-          "text": "Movie & TV projects updated",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/345"
         }
       ]
     }
