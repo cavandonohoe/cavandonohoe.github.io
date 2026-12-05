@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T23:27:41.924657+00:00",
+  "generated_at": "2026-12-05T22:46:33.984277+00:00",
   "events": [
     {
       "date": "2026-12-03",
@@ -264,15 +264,19 @@
       "type": "merged_pr",
       "title": "Add an interactive L.A. Times 101 restaurant tracker",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/329"
-    },
-    {
-      "date": "2026-11-05",
-      "type": "merged_pr",
-      "title": "Advance podcast cutoff to December 11, 2025",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/328"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-05",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "4 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/6e7810f499602836313b8cca16002d72f348de1b"
+        }
+      ]
+    },
     {
       "date": "2026-12-04",
       "items": [
@@ -445,15 +449,6 @@
           "emoji": "\ud83c\udfa7",
           "text": "Podcast + Spotify experience improved",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/351"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-12",
-      "items": [
-        {
-          "emoji": "\ud83d\udcbb",
-          "text": "4 PRs merged"
         }
       ]
     }
