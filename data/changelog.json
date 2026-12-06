@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T22:46:33.984277+00:00",
+  "generated_at": "2026-12-06T22:52:43.535434+00:00",
   "events": [
     {
       "date": "2026-12-03",
@@ -268,6 +268,16 @@
   ],
   "daily_summaries": [
     {
+      "date": "2026-12-06",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "1 podcast episode added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/8ea66d9df5343cfb2a87c57b68674b2a635f8fd2"
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "items": [
         {
@@ -439,16 +449,6 @@
         {
           "emoji": "\ud83d\udcbb",
           "text": "2 PRs merged"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-13",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "Podcast + Spotify experience improved",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/351"
         }
       ]
     }
