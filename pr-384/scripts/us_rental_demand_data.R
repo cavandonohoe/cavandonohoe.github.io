@@ -272,17 +272,8 @@ if (!is.null(hud_county)) {
     dplyr::left_join(
       hud_county %>% dplyr::select(fips, fmr_0br, fmr_1br, fmr_2br, fmr_3br, fmr_4br),
       by = "fips"
-    ) %>%
-    dplyr::mutate(
-      # ZORI is a blended index; FMR 2BR is HUD's official "moderately priced"
-      # rent at 40th percentile. If ZORI exceeds FMR by > 100%, that's either
-      # a glitch or a genuine luxury market. Flag as outlier.
-      zori_vs_fmr_pct = dplyr::if_else(
-        is.na(fmr_2br) | is.na(zori), NA_real_,
-        round(100 * (zori - fmr_2br) / fmr_2br, 1)
-      ),
-      fmr_flag_outlier = !is.na(zori_vs_fmr_pct) & zori_vs_fmr_pct >= 100
     )
+  # zori_vs_fmr_pct and fmr_flag_outlier are computed in recompute_rental_metrics().
   cat(sprintf("  HUD FMR matched: %d of %d cities\n",
               sum(!is.na(markets_demand$fmr_2br)), nrow(markets_demand)))
 }

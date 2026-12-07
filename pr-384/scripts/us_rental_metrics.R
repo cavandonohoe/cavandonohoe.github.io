@@ -38,6 +38,9 @@ recompute_rental_metrics <- function(markets_geo) {
       markets_geo$tj_miles <= 10
   }
   if ("fmr_2br" %in% names(markets_geo)) {
+    # ZORI is a blended index; FMR 2BR is HUD's official "moderately priced"
+    # rent at 40th percentile. If ZORI exceeds FMR by > 100%, that's either
+    # a glitch or a genuine luxury market. Flag as outlier.
     markets_geo <- markets_geo %>% dplyr::mutate(
       zori_vs_fmr_pct = dplyr::if_else(
         is.na(fmr_2br) | fmr_2br <= 0 | is.na(zori), NA_real_,
