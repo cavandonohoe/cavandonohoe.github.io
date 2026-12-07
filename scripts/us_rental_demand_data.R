@@ -4,16 +4,18 @@
 # Pulls demand-side signals for rental markets: population growth, vacancy rates,
 # net migration. Merges with us_rental_markets.csv to create a comprehensive dataset.
 #
-# Data sources (all public, no API key required):
+# Data sources (all public):
 #   - Census Population Estimates (2020-2024): city/town level from sub-est2024.csv
 #   - Census ACS 5-Year (2023): vacancy rates at county level via Census API
+#     (requires a free key in CENSUS_API_KEY: https://api.census.gov/data/key_signup.html)
 #   - Census Population Estimates (2020-2024): county-level components of change
 #
 # Output:
 #   data/us_rental_markets.csv -- updated with demand columns
 #
 # Usage:
-#   Rscript scripts/us_rental_demand_data.R
+#   CENSUS_API_KEY=... Rscript scripts/us_rental_demand_data.R
+#   (or set CENSUS_API_KEY in ~/.Renviron)
 
 `%>%` <- magrittr::`%>%`
 
@@ -103,9 +105,16 @@ cat("\nDownloading ACS 5-Year vacancy data (county level)...\n")
 # B25003_002E = owner-occupied
 # B25003_003E = renter-occupied
 acs_vars <- "B25002_001E,B25002_003E,B25004_002E,B25003_002E,B25003_003E"
+census_key <- Sys.getenv("CENSUS_API_KEY")
+if (!nzchar(census_key)) {
+  stop(
+    "CENSUS_API_KEY is not set. The Census API now requires a key; get one at ",
+    "https://api.census.gov/data/key_signup.html"
+  )
+}
 acs_url <- paste0(
   "https://api.census.gov/data/2023/acs/acs5?get=NAME,", acs_vars,
-  "&for=county:*&in=state:*"
+  "&for=county:*&in=state:*&key=", census_key
 )
 
 acs_json <- jsonlite::fromJSON(acs_url)
