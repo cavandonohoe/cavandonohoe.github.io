@@ -1,7 +1,10 @@
 name: Auto-label PRs by path
 
+# pull_request, not pull_request_target: GitHub blocks pull_request_target on
+# public repos by default as of 2026-12-02. PRs here come from branches in this
+# repo or from Dependabot, and both get a writable token on pull_request.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
