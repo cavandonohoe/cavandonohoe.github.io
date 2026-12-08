@@ -1,6 +1,54 @@
 {
-  "generated_at": "2026-12-06T22:52:43.535434+00:00",
+  "generated_at": "2026-12-08T05:19:49.252591+00:00",
   "events": [
+    {
+      "date": "2026-12-07",
+      "type": "merged_pr",
+      "title": "deps: bump the npm-minor-patch group in /movie-ranker with 3 updates",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/387"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "merged_pr",
+      "title": "deps: bump minimatch from 11.0.8 to 11.0.10 in /tools/tohs-apps-script",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/383"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "merged_pr",
+      "title": "deps: bump minimatch from 11.0.8 to 11.0.10 in /movie-ranker",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/382"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "merged_pr",
+      "title": "deps: bump framer-motion from 14.14.0 to 15.0.1 in /movie-ranker",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/388"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "merged_pr",
+      "title": "ci: bump crate-ci/typos from 1.52.2 to 1.53.0 in the github-actions group",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/386"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "merged_pr",
+      "title": "Run labeler and Dependabot auto-merge on pull_request",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/385"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "merged_pr",
+      "title": "Refresh rental demand enrichment and require a Census API key",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/389"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "merged_pr",
+      "title": "Fix rental market refresh dropping enrichment columns",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/384"
+    },
     {
       "date": "2026-12-03",
       "type": "merged_pr",
@@ -268,6 +316,25 @@
   ],
   "daily_summaries": [
     {
+      "date": "2026-12-07",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "5 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/9f0e1666f71eb9dd7735b6bd505d26cdd3db6307"
+        },
+        {
+          "emoji": "\ud83d\udcbb",
+          "text": "8 PRs merged"
+        },
+        {
+          "emoji": "\ud83c\udfac",
+          "text": "Movie & TV projects updated",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/388"
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "items": [
         {
@@ -440,15 +507,6 @@
           "emoji": "\ud83d\ude80",
           "text": "Fit L.A. Times geography tables on mobile",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/353"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-14",
-      "items": [
-        {
-          "emoji": "\ud83d\udcbb",
-          "text": "2 PRs merged"
         }
       ]
     }
