@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-08T05:27:18.768705+00:00",
+  "generated_at": "2026-12-09T02:09:00.272045+00:00",
   "window_days": 30,
-  "commits": 36,
+  "commits": 37,
   "excludes_bot_commits": true,
   "active_areas": [
     {
       "name": "data",
-      "file_touches": 82
+      "file_touches": 83
     },
     {
       "name": "site",
-      "file_touches": 35
+      "file_touches": 37
     },
     {
       "name": "scripts",
