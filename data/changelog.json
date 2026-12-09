@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-12-08T05:19:49.252591+00:00",
+  "generated_at": "2026-12-09T02:01:59.603106+00:00",
   "events": [
+    {
+      "date": "2026-12-08",
+      "type": "merged_pr",
+      "title": "Rebuild CV from latest Google Sheet",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/390"
+    },
     {
       "date": "2026-12-07",
       "type": "merged_pr",
@@ -316,6 +322,21 @@
   ],
   "daily_summaries": [
     {
+      "date": "2026-12-08",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "6 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/864262ee3ee7f4a7c4760808643b22dbc87e5b9f"
+        },
+        {
+          "emoji": "\ud83d\udcc4",
+          "text": "CV rebuilt from the latest source data",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/390"
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "items": [
         {
@@ -497,16 +518,6 @@
           "emoji": "\ud83c\udfac",
           "text": "Movie & TV data refreshed",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/13f2a2fe20b6b44e43e5b58036715a7b757db03e"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-15",
-      "items": [
-        {
-          "emoji": "\ud83d\ude80",
-          "text": "Fit L.A. Times geography tables on mobile",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/353"
         }
       ]
     }
