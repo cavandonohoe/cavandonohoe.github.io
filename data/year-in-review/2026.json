@@ -1,9 +1,9 @@
 {
   "year": 2026,
-  "commits": 371,
-  "pull_requests": 291,
+  "commits": 372,
+  "pull_requests": 292,
   "repositories_touched": 4,
-  "lines_added": 527140,
+  "lines_added": 527141,
   "most_used_language": "R",
   "language_lines_added": {
     "R": 28718,
@@ -4797,7 +4797,7 @@
   "language_basis": "Lines added in recognized first-party source files during this year; Linguist-generated, vendored, dependency, build, docs, minified, and raw HTML input files are excluded.",
   "most_active_month": "October",
   "longest_streak_days": 16,
-  "active_days": 105,
+  "active_days": 106,
   "monthly_commits": [
     11,
     27,
@@ -4810,7 +4810,7 @@
     23,
     108,
     37,
-    6
+    7
   ],
   "daily_activity": [
     {
@@ -5337,10 +5337,15 @@
       "date": "2026-12-07",
       "commits": 3,
       "lines_added": 4512
+    },
+    {
+      "date": "2026-12-08",
+      "commits": 1,
+      "lines_added": 1
     }
   ],
   "biggest_project": "cavandonohoe.github.io",
-  "biggest_project_commits": 312,
+  "biggest_project_commits": 313,
   "repositories": [
     "cavandonohoe/cavandonohoe",
     "cavandonohoe/cavandonohoe.github.io",
@@ -5348,12 +5353,12 @@
     "cavandonohoe/rent-vs-buy"
   ],
   "repository_commits": {
-    "cavandonohoe/cavandonohoe.github.io": 312,
+    "cavandonohoe/cavandonohoe.github.io": 313,
     "cavandonohoe/rent-vs-buy": 29,
     "cavandonohoe/confederate_statues": 20,
     "cavandonohoe/cavandonohoe": 10
   },
   "scope": "Author-matched commits on the default branch of public, non-fork repositories owned by the user, including archived projects. Dates use UTC; bot-authored or bot-committed commits, deploy commits, and other authors are excluded. Moved files count only changed lines. Language totals use .gitattributes Linguist overrides plus built-in generated, vendored, dependency, build, docs, minified, and raw HTML input patterns. Overall lines added still include all files. PRs count public pull requests the user authored and merged into their own repositories during the year, when available.",
   "is_partial_year": true,
-  "generated_at": "2026-12-07T22:05:07.534733+00:00"
+  "generated_at": "2026-12-09T23:39:58.396359+00:00"
 }
