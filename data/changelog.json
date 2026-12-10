@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T02:01:59.603106+00:00",
+  "generated_at": "2026-12-10T06:22:24.465951+00:00",
   "events": [
     {
       "date": "2026-12-08",
@@ -270,57 +270,19 @@
       "type": "merged_pr",
       "title": "Add Bob's Burgers IMDb episode ratings source",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/345"
-    },
-    {
-      "date": "2026-11-10",
-      "type": "merged_pr",
-      "title": "Rebuild the L.A. Times 101 data from the published lists",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/338"
-    },
-    {
-      "date": "2026-11-09",
-      "type": "merged_pr",
-      "title": "deps: bump the npm-minor-patch group in /movie-ranker with 6 updates",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/331"
-    },
-    {
-      "date": "2026-11-09",
-      "type": "merged_pr",
-      "title": "ci: bump dawidd6/action-download-artifact from 27 to 28",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/330"
-    },
-    {
-      "date": "2026-11-09",
-      "type": "merged_pr",
-      "title": "Test personalized emails from GitHub Actions (Gmail SMTP)",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/332"
-    },
-    {
-      "date": "2026-11-09",
-      "type": "merged_pr",
-      "title": "Make PR preview cleanup reliable and run daily",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/333"
-    },
-    {
-      "date": "2026-11-09",
-      "type": "merged_pr",
-      "title": "Keep the site build artifact for 7 days so weekly pa11y can find it",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/337"
-    },
-    {
-      "date": "2026-11-09",
-      "type": "merged_pr",
-      "title": "Expire the site build artifact after 1 day",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/335"
-    },
-    {
-      "date": "2026-11-09",
-      "type": "merged_pr",
-      "title": "Add an interactive L.A. Times 101 restaurant tracker",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/329"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-09",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "4 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/ee1bbdf5ebb16d9fe9198185f8fc7a8c701945d8"
+        }
+      ]
+    },
     {
       "date": "2026-12-08",
       "items": [
@@ -503,21 +465,6 @@
           "emoji": "\ud83d\udcc4",
           "text": "CV rebuilt from the latest source data",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/359"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-16",
-      "items": [
-        {
-          "emoji": "\ud83c\udfac",
-          "text": "Movie & TV projects updated",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/356"
-        },
-        {
-          "emoji": "\ud83c\udfac",
-          "text": "Movie & TV data refreshed",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/13f2a2fe20b6b44e43e5b58036715a7b757db03e"
         }
       ]
     }
