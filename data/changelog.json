@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T06:22:24.465951+00:00",
+  "generated_at": "2026-12-11T08:10:38.693982+00:00",
   "events": [
     {
       "date": "2026-12-08",
@@ -274,6 +274,16 @@
   ],
   "daily_summaries": [
     {
+      "date": "2026-12-11",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "4 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/a70eb1e72050f5e7efc63a4816c21db076b41c86"
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "items": [
         {
@@ -446,25 +456,6 @@
           "emoji": "\ud83d\ude80",
           "text": "Compare Best, Etc. Top 100 against every LA Times 101 edition",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/362"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-17",
-      "items": [
-        {
-          "emoji": "\ud83d\udcbb",
-          "text": "7 PRs merged"
-        },
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "Podcast + Spotify experience improved",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/361"
-        },
-        {
-          "emoji": "\ud83d\udcc4",
-          "text": "CV rebuilt from the latest source data",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/359"
         }
       ]
     }
