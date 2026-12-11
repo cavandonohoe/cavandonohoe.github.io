@@ -3,11 +3,11 @@
     "generated_at": "2026-09-27",
     "export_n_episodes": 322,
     "source": "Spotify Account Data export + Spotify Web API incremental refresh",
-    "n_episodes": 600,
+    "n_episodes": 604,
     "previous_only_count": 42,
-    "api_refreshed_at": "2026-12-09",
-    "api_saved_count": 52,
-    "n_removed": 498,
+    "api_refreshed_at": "2026-12-11",
+    "api_saved_count": 51,
+    "n_removed": 500,
     "n_unavailable": 28
   },
   "episodes": [
@@ -6609,7 +6609,7 @@
       "url": "https://open.spotify.com/episode/6CQV7EDB2MpMDeh3moYz4b",
       "desc": "Today Josh and Chuck get into the super cool job of sign language interpreting.See omnystudio.com/listener for privacy information.",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-11"
     },
     {
       "id": "6yx4apGcrG9TZzmOL5o3Es",
@@ -6725,7 +6725,8 @@
       "release": "2026-11-20",
       "url": "https://open.spotify.com/episode/4y4Gy7mo6XGdHs5Hb0JhAg",
       "desc": "Can we use gravitational lensing to view distant planets? Neil deGrasse Tyson and comedian Chuck Nice explore black holes, quasars, entropy, and more with astrophysicist and host of PBS Space Time, Matt O’Dowd. Originally Aired Tuesday, June 13, 2023. NOTE: StarTalk+ Patrons can listen to this entire episode commercial-free here: https://startalkmedia.com/show/cosmic-queries-black-hole-paradox-with-matt-odowd/ Subscribe to SiriusXM Podcasts+ to listen to new episodes of StarTalk Radio ad-free and a whole week early.Start a free trial now on Apple Podcasts or by visiting siriusxm.com/podcastsplus. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "5OAmLtfGlDZtBJixAtc63D",
@@ -6737,7 +6738,8 @@
       "release": "2026-11-20",
       "url": "https://open.spotify.com/episode/5OAmLtfGlDZtBJixAtc63D",
       "desc": "The U.S. is working on bringing back the ancient maritime practice of prize law — which allowed for privateers, or more recently, navies, to seize enemy-linked ships, and quickly sell them off. Why? Well, the U.S. has been seizing lots of big boats — oil tankers linked to Iran and Venezuela — in what the Pentagon calls an effort to disrupt ‘illicit networks.’ But after they seize the big boats, they have a big problem: Boats are very expensive to maintain, and each day the government owns them adds extra costs. So they want to sell off the tankers and the oil inside as soon as possible.On today’s show, pirates, some swashbuckling, and an interview with the federal judge tasked with standing up a modern-day prize court. Read: Our book: Planet Money: A Guide to the Economic Forces That Shape Your Life Our weekly longform Planet Money newsletterOur weekly Indicator round-up newsletterFollow: InstagramTikTokYouTubeFacebookSupport public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include bonus episodes and sponsor-free listening. Learn more at plus.npr.org.This episode of Planet Money was hosted by Nick Fountain. It was produced by Sam Yellowhorse Kesler. It was edited by Marianne McCune. It was fact-checked by Sierra Juarez, engineered by Robert Rodriguez and Jimmy Keeley. Alex Goldmark is Planet Money's executive producer. See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "4a4ATv3ZSWvYBr9LIkF1az",
@@ -6761,7 +6763,8 @@
       "release": "2026-11-23",
       "url": "https://open.spotify.com/episode/2O38lx3u9xNtCLErikFZGh",
       "desc": "What goes up, must come down. Step back through economic history and take a listen to The Daily Show's coverage of Wall Street's worst days.  Jon Stewart and Michael Kosta unpack the market's response to President Trump's \"Liberation Day\" tariffs. Trevor Noah reports on bear markets, disappointed at the lack of Paddington. John Hodgman and Wyatt Cenac join Jon to find the best precious metal scams to get you out of a bad market, and show off how to wear a barrel. And Jon further reports on the Clusterf#@k to the Poor House. -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "4s45phccePGqzRIrl1juZt",
@@ -6785,7 +6788,8 @@
       "release": "2026-11-23",
       "url": "https://open.spotify.com/episode/6UUnSW5BP2Bf9jNDYM5Cm7",
       "desc": "European Union countries are boosting their defense spending while billions of dollars in private American investment pour in. But does all this cash lead to a stronger, better defended Europe? Fact checking by Sierra Juarez.Your Next Listen –Why the US is losing the drone war  –Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media by subscribing to NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org. See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "5jmNZ2MkdzMrUUvYHgxUQb",
@@ -6810,7 +6814,8 @@
       "release": "2026-11-23",
       "url": "https://open.spotify.com/episode/1ot4TOoT1ABi5WEkD2OYR7",
       "desc": "These glistening round gemstones have come a long way since your grandmother's time, but procuring them is still a lot of work. The world is Zachary Crockett’s oyster. This episode was originally published on May 25th, 2025. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "17NAbnT0Zl0xSzcFeGe6iC",
@@ -7498,7 +7503,7 @@
       "url": "https://open.spotify.com/episode/73W6k9278c1QoN0OReNS39",
       "desc": "Jon Stewart reacts to the news that Sen. Chuck Schumer is (finally) retiring after more than half a century in public office. Attorney General Todd Blanche dodges question after question about the investigation into Nvidia CEO Jensen Huang. Meanwhile, Huang’s warm-and-fuzzy sales pitch has a deadly real-world counterpart. Plus, Jon explores the absurdity of the profit-obsessed AI race with his one-man show: “Oppenheimer.” Signal President Meredith Whittaker joins Jon to explain Signal’s end-to-end encryption, how their system is designed so they can’t hand over personal data even if the government asks, and why disappearing messages on other communications apps are a gimmick. Whittaker also explains how a business model built on data collection shaped today’s AI industry, and warns against treating AI as inevitable or as a novel scientific innovation, instead of framing it as a product of surveillance. -- Go to https://Quince.com/dailyshow for free shipping on your order and 365-day returns.  -- Head to https://policygenius.com/DAILYSHOW to compare quotes now. -- To get simple, online access to personalized, affordable care for ED, Hair Loss, Weight Loss, and more, visit https://Hims.com/dailyshow  -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-11"
     },
     {
       "id": "0NZGwpVTiovKiMTSQwmVR9",
@@ -7558,6 +7563,54 @@
       "release": "2026-12-09",
       "url": "https://open.spotify.com/episode/7t4xrZCn18YQtSdukuMKMJ",
       "desc": "From price matching to privacy risks, AI agents are changing how we spend.Fact checking by Leyla Doss.Your Next Listen –Why Meta is giving you Muse for free–Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org.See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
+      "api_seen": true
+    },
+    {
+      "id": "2cyqKUYwNUaYrCaHteNSY9",
+      "added_at": "2026-12-10",
+      "show": "Stuff You Should Know",
+      "publisher": "iHeartPodcasts",
+      "name": "What Does It Mean To Be An Authentic Person?",
+      "dur_min": 51,
+      "release": "2026-12-10",
+      "url": "https://open.spotify.com/episode/2cyqKUYwNUaYrCaHteNSY9",
+      "desc": "People have been wondering what makes a person authentic for several millennia now. In the last several decades, we’ve really honed in on it – being authentic essentially means that your inner self and your outer self align pretty much all the time.See omnystudio.com/listener for privacy information.",
+      "api_seen": true
+    },
+    {
+      "id": "4OErbaaBZcHMdGuNd9itpW",
+      "added_at": "2026-12-10",
+      "show": "The Daily Show: Ears Edition",
+      "publisher": "Comedy Central",
+      "name": "A Bathroomless Ballroom, Rising Interest Rates & Random S**t Called “John Wayne” | Terence Tao",
+      "dur_min": 49,
+      "release": "2026-12-10",
+      "url": "https://open.spotify.com/episode/4OErbaaBZcHMdGuNd9itpW",
+      "desc": "Trump's D.C. arch and ballroom plans march ahead with a shady source of funding for one and a shocking lack of bathrooms in the other, and the Fed raises interest rates despite the president's angry email sent via Natalie Harp. Ronny Chieng dives into the headlines, including the Trump administration's crusade to slap John Wayne's name on everything from forests to aviation charts to mountaintops. Plus, Michael Kosta has the latest on the Wayne-naming saga in Orange County, CA. It's holiday shopping season, and this year there's no shortage of crappy gifts you can buy. Lewis Black rounds up some of the worst offenders, including a $1,400 luxury advent calendar, an educational AI bunny that can't spell for s**t, and an AI-powered panda that knows a little too much about guns. Fields Medal winner and UCLA mathematics professor Terence Tao joins Ronny to discuss his new book, “Six Math Essentials,” a 100-page guide for people who think math is only about getting the right answer. Tao explains to Ronny what mathematicians actually do all day and why people need to develop a mental gym to avoid outsourcing their brains to AI. They also dig into the nuances of AI’s abilities and what it means to solve a mathematics problem nobody understands yet. Plus, Tao offers important advice to parents: allow kids the freedom to fail. Learn more about your ad choices. Visit podcastchoices.com/adchoices",
+      "api_seen": true
+    },
+    {
+      "id": "5bmjLMYUTinB1mXPTOGPfx",
+      "added_at": "2026-12-10",
+      "show": "The Indicator from Planet Money",
+      "publisher": "NPR",
+      "name": "How GTA VI could fix the gender gap",
+      "dur_min": 10,
+      "release": "2026-12-10",
+      "url": "https://open.spotify.com/episode/5bmjLMYUTinB1mXPTOGPfx",
+      "desc": "Grand Theft Auto, the video game once criticized for its violent and misogynistic themes, is now getting attention for the opposite reason. Could the latest installment of Rockstar’s popular crime simulator actually inspire men to do more household chores? One economist hopes so.Fact checking by Sierra Juarez.Read more about Corinne Low’s research and her book, Having It All, on her website.Your Next Listen –We got this economics podcast before GTA VI–Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media by subscribing to NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org.See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
+      "api_seen": true
+    },
+    {
+      "id": "2FCGnwacxZ3tQiXJGszU7q",
+      "added_at": "2026-12-10",
+      "show": "The Economics of Everyday Things",
+      "publisher": "Freakonomics Network & Zachary Crockett",
+      "name": "98. Police Sketches",
+      "dur_min": 18,
+      "release": "2026-12-10",
+      "url": "https://open.spotify.com/episode/2FCGnwacxZ3tQiXJGszU7q",
+      "desc": "When security cameras and facial recognition tools fail, law enforcement investigators fall back on a witness's memory and an artist's hand. Zachary Crockett's nose was a little bigger than that.  This episode was originally published on July 6th, 2025. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
       "api_seen": true
     }
   ]
