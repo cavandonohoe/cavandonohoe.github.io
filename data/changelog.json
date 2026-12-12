@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-12-11T08:10:38.693982+00:00",
+  "generated_at": "2026-12-12T08:22:10.045593+00:00",
   "events": [
+    {
+      "date": "2026-12-12",
+      "type": "merged_pr",
+      "title": "Fix movie-ranker refresh timeout on cold R restores",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/392"
+    },
     {
       "date": "2026-12-08",
       "type": "merged_pr",
@@ -240,39 +246,24 @@
       "type": "merged_pr",
       "title": "Add row numbers and sortable columns to L.A. Times 101 tables",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/346"
-    },
-    {
-      "date": "2026-11-11",
-      "type": "merged_pr",
-      "title": "Update Spotify podcast completion cutoff to January 22, 2026",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/340"
-    },
-    {
-      "date": "2026-11-11",
-      "type": "merged_pr",
-      "title": "Update Spotify podcast boundary to Indicator beef episode",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/341"
-    },
-    {
-      "date": "2026-11-11",
-      "type": "merged_pr",
-      "title": "Raise repo-size monitor threshold to 2000 MB",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/343"
-    },
-    {
-      "date": "2026-11-11",
-      "type": "merged_pr",
-      "title": "Add My Adventures with Superman to IMDb rating plots",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/339"
-    },
-    {
-      "date": "2026-11-11",
-      "type": "merged_pr",
-      "title": "Add Bob's Burgers IMDb episode ratings source",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/345"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-12",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "5 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/2933fbb6a198439c3f8ab7014fa4b99c6d08c153"
+        },
+        {
+          "emoji": "\ud83c\udfac",
+          "text": "Movie & TV projects updated",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/392"
+        }
+      ]
+    },
     {
       "date": "2026-12-11",
       "items": [
@@ -446,16 +437,6 @@
           "emoji": "\u2699\ufe0f",
           "text": "Developer activity + site automation expanded",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/363"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-18",
-      "items": [
-        {
-          "emoji": "\ud83d\ude80",
-          "text": "Compare Best, Etc. Top 100 against every LA Times 101 edition",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/362"
         }
       ]
     }
