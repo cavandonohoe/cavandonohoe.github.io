@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T08:22:10.045593+00:00",
+  "generated_at": "2026-12-13T06:34:05.101758+00:00",
   "events": [
     {
       "date": "2026-12-12",
@@ -222,33 +222,19 @@
       "type": "merged_pr",
       "title": "Advance Spotify podcast cutoff to February 1, 2026",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/351"
-    },
-    {
-      "date": "2026-11-12",
-      "type": "merged_pr",
-      "title": "Shrink sierpinski animation and stop close runs being cancelled",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/344"
-    },
-    {
-      "date": "2026-11-12",
-      "type": "merged_pr",
-      "title": "Bump hono from 4.13.13 to 4.13.18 in /tools/tohs-apps-script",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/349"
-    },
-    {
-      "date": "2026-11-12",
-      "type": "merged_pr",
-      "title": "Bump @hono/node-server from 2.1.4 to 2.1.8 in /tools/tohs-apps-script",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/348"
-    },
-    {
-      "date": "2026-11-12",
-      "type": "merged_pr",
-      "title": "Add row numbers and sortable columns to L.A. Times 101 tables",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/346"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-13",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "1 podcast episode added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/f769646fade9ded6d1a678fecb672e0c73ab8b0d"
+        }
+      ]
+    },
     {
       "date": "2026-12-12",
       "items": [
@@ -418,25 +404,6 @@
           "emoji": "\ud83c\udfac",
           "text": "Movie & TV data refreshed",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/f2228894cd4439e9154a43b5995de649936aea41"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-20",
-      "items": [
-        {
-          "emoji": "\ud83d\udcbb",
-          "text": "4 PRs merged"
-        },
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "Podcast + Spotify experience improved",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/364"
-        },
-        {
-          "emoji": "\u2699\ufe0f",
-          "text": "Developer activity + site automation expanded",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/363"
         }
       ]
     }
