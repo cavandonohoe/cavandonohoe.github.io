@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T06:34:05.101758+00:00",
+  "generated_at": "2026-12-14T06:39:58.033467+00:00",
   "events": [
     {
       "date": "2026-12-12",
@@ -216,12 +216,6 @@
       "type": "merged_pr",
       "title": "Add Why I Own Google page",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/352"
-    },
-    {
-      "date": "2026-11-13",
-      "type": "merged_pr",
-      "title": "Advance Spotify podcast cutoff to February 1, 2026",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/351"
     }
   ],
   "daily_summaries": [
@@ -232,6 +226,11 @@
           "emoji": "\ud83c\udfa7",
           "text": "1 podcast episode added",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/f769646fade9ded6d1a678fecb672e0c73ab8b0d"
+        },
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "2 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/37fad8eb00e0696326b25c4b44b9c01c4514141f"
         }
       ]
     },
