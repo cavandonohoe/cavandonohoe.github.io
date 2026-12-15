@@ -3,11 +3,11 @@
     "generated_at": "2026-09-27",
     "export_n_episodes": 322,
     "source": "Spotify Account Data export + Spotify Web API incremental refresh",
-    "n_episodes": 612,
+    "n_episodes": 617,
     "previous_only_count": 42,
-    "api_refreshed_at": "2026-12-13",
-    "api_saved_count": 49,
-    "n_removed": 513,
+    "api_refreshed_at": "2026-12-15",
+    "api_saved_count": 54,
+    "n_removed": 515,
     "n_unavailable": 28
   },
   "episodes": [
@@ -6908,7 +6908,7 @@
       "url": "https://open.spotify.com/episode/3Gi5QBziHHEQtuu9jtpgHG",
       "desc": "Half a million dollars worth of bourbon – gone. $102,000 worth of turkey. 3,000 pounds of seafood. $100 million worth of data center freight. The nerve center that enables trucks to move all our food and goods – is under attack. And we don’t just mean Bonnie and Clyde style. Today’s cargo thieves have gotten way more sophisticated. Today on the show: Where are our stolen goods ending up? And why it is so hard for the FBI to catch the cargo thieves. Read: Our book: Planet Money: A Guide to the Economic Forces That Shape Your Life Our weekly longform Planet Money newsletterOur weekly Indicator round-up newsletterFollow: InstagramTikTokYouTubeFacebookSupport public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include bonus episodes and sponsor-free listening. Learn more at plus.npr.org.This episode was produced by Emma Peaslee with help from Vito Emanuel and Sam Yellowhorse Kesler. It was edited by Marianne McCune and fact-checked by Charlotte Isidore. It was engineered by Sophie MacArthur. Alex Goldmark is Planet Money’s executive producer. Music: NPR Source Audio - \"Bassline Motion,\" \"I Told You Once,\" and \"Gravity Calling\"See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-15"
     },
     {
       "id": "5av47052M0zEF9Jl5OcrYQ",
@@ -7070,7 +7070,7 @@
       "url": "https://open.spotify.com/episode/1dqwgJxUlz1xSbN34ctpG2",
       "desc": "What goes into making a great field piece? Ronny Chieng and Josh Johnson revisit 30 f#@king years of correspondent comedy, including Ed Helms’s encounter with a conservative punk rocker, Larry Wilmore and John Oliver’s tag-team investigation of a proposed N-word ban, and Dulcé Sloan’s take on cultural appropriation in the fashion industry (in her TDS debut!). Plus, Ronny takes some shots at his friend and former colleague Hasan Minhaj. -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-15"
     },
     {
       "id": "7GI443FejoHZy6Y04lgw4M",
@@ -7717,6 +7717,66 @@
       "release": "2026-12-12",
       "url": "https://open.spotify.com/episode/61t8DOXfTbngvqpZFb4Gax",
       "desc": "Catch up on the latest headlines with The Daily Show News Team. Jon Stewart weighs in on the ongoing Jensen Huang and Nvidia investigation and the profit-obsessed AI race. Desi Lydic comments on conservative media's angry yet aroused reaction to AOC's Senate bid. Ronny Chieng covers the Fed raising interest rates despite Trump's demands, the president's mission to rename everything after John Wayne, and his bathroomless ballroom. Plus, Michael Kosta chimes in on Trump's new status as an honorary FBI special agent, a Hanukkah party at the White House, and Nicky Hilton's horrifying story of a nanny who dared to order a lobster salad.   -- To get simple, online access to personalized, affordable care for ED, Hair Loss, Weight Loss, and more, visit https://Hims.com/dailyshow  -- Go to https://Quince.com/dailyshow for free shipping on your order and 365-day returns.  -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
+      "api_seen": true
+    },
+    {
+      "id": "3ziZRnHvUhol2KLV0HgHew",
+      "added_at": "2026-12-14",
+      "show": "The Indicator from Planet Money",
+      "publisher": "NPR",
+      "name": "Does it cost more to be buried next to grandma?",
+      "dur_min": 8,
+      "release": "2026-12-14",
+      "url": "https://open.spotify.com/episode/3ziZRnHvUhol2KLV0HgHew",
+      "desc": "You’ve sent in your questions about the economy, and now we have answers. Today on the show, how does pricing work in cemeteries? What’s the difference between direct indexing and how big hedges cut their tax bill? And what’s up with Florida’s higher education getting more competitive? Fact checking by Leyla Doss.Your Next Listen –How the rich make money by losing money–Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media by subscribing to NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org. See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
+      "api_seen": true
+    },
+    {
+      "id": "58lEc9chwWjaPix3HgimxK",
+      "added_at": "2026-12-14",
+      "show": "Twenty Thousand Hertz",
+      "publisher": "Dallas Taylor",
+      "name": "A Charlie Brown Christmas: How Vince Guaraldi Made the Music of Peanuts",
+      "dur_min": 59,
+      "release": "2026-12-14",
+      "url": "https://open.spotify.com/episode/58lEc9chwWjaPix3HgimxK",
+      "desc": "For generations, the jazzy piano melodies of Vince Guaraldi have been synonymous with Charlie Brown, Snoopy, and the holiday season. But before he became the musical voice of Peanuts, Vince was a struggling musician who couldn’t even read sheet music. In this episode, Dallas and producer Doug Fraser explore the unlikely story behind these beloved songs, from the rejected B-side that became a surprise hit, to a groundbreaking \"jazz mass\" inside a cathedral, to the unusual Christmas special that TV executives thought would flop. Featuring journalist and author Derrick Bang.Twenty Thousand Hertz is produced by Defacto Sound.Support the show and get ad-free episodes at ⁠⁠⁠⁠⁠⁠⁠⁠⁠20k.org/plus⁠⁠⁠⁠⁠⁠⁠⁠⁠.Subscribe on YouTube⁠⁠⁠⁠⁠⁠⁠⁠⁠ to see our video series.Follow Dallas on ⁠⁠⁠⁠⁠⁠⁠Instagram⁠⁠⁠⁠⁠⁠⁠, ⁠⁠⁠⁠⁠⁠⁠TikTok⁠⁠⁠⁠⁠⁠⁠, ⁠⁠Facebook⁠⁠, and ⁠⁠⁠⁠⁠⁠⁠LinkedIn⁠⁠⁠⁠⁠⁠⁠.If you know what this week's mystery sound is, tell us at ⁠⁠⁠⁠⁠⁠⁠⁠mystery.20k.org⁠⁠⁠⁠⁠⁠⁠⁠.Buy Derrick Bang’s book, Vince Guaraldi at the Piano.Subscribe to Doug’s podcast Cozy Critters.Visit ⁠⁠⁠⁠⁠⁠quo.com/20k⁠⁠⁠⁠⁠⁠ for 20% of your first 6 months of business phone software.Automate your business expenses with Ramp and get $250 off at ramp.com/20k.Get three months of free payroll with Gusto at gusto.com/20k.To unlock an exclusive offer on Glean's enterprise AI, visit glean.com/20k.Unlock your finances with Monarch, and get 50% off of your first year at monarch.com/podcast with promo code 20k.",
+      "api_seen": true
+    },
+    {
+      "id": "7LD818f3iy1V7dgsh1HpCX",
+      "added_at": "2026-12-14",
+      "show": "The Daily Show: Ears Edition",
+      "publisher": "Comedy Central",
+      "name": "Year-End Precap | The Best F**king News Team Pieces Together Whatever the F**k 2026 Was",
+      "dur_min": 47,
+      "release": "2026-12-14",
+      "url": "https://open.spotify.com/episode/7LD818f3iy1V7dgsh1HpCX",
+      "desc": "As the year draws to a close, TDS hosts Ronny Chieng, Josh Johnson, Jordan Klepper, Michael Kosta, and Desi Lydic look back on a year that revived sex scandals, the movies, and the Democratic Party. The Best F**king News Team reflects on 2026 and trades guesses about what 2027 has in store, from the future of AI to the next presidential race. -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
+      "api_seen": true
+    },
+    {
+      "id": "7M7ufXQoOiCPIF7Fvqq7Hu",
+      "added_at": "2026-12-14",
+      "show": "Unexplainable",
+      "publisher": "Vox",
+      "name": "Smuggled eels and a billion-dollar mystery",
+      "dur_min": 25,
+      "release": "2026-12-14",
+      "url": "https://open.spotify.com/episode/7M7ufXQoOiCPIF7Fvqq7Hu",
+      "desc": "Freshwater eels are some of the most trafficked animals in the world. At the center of this multibillion-dollar criminal underground is a scientific mystery that has stumped researchers for centuries. Guest: Mònica Pons Hernández, ⁠green criminologist⁠ at the University of Bergen Watch Unexplainable on ⁠⁠Netflix⁠⁠!For show transcripts, go to ⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠vox.com/unxtranscripts⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠For more, go to ⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠vox.com/unexplainable⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠And please email us! ⁠⁠⁠⁠unexplainable@vox.com⁠⁠⁠⁠We read every email.Support Unexplainable (and get ad-free episodes) by becoming a Vox Member today: ⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠vox.com/members⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠Thank you!  Learn more about your ad choices. Visit podcastchoices.com/adchoices",
+      "api_seen": true
+    },
+    {
+      "id": "4bv2Ya49KXGh5QGykSKcZa",
+      "added_at": "2026-12-14",
+      "show": "The Economics of Everyday Things",
+      "publisher": "Freakonomics Network & Zachary Crockett",
+      "name": "99. Emoji",
+      "dur_min": 18,
+      "release": "2026-12-14",
+      "url": "https://open.spotify.com/episode/4bv2Ya49KXGh5QGykSKcZa",
+      "desc": "We send 10 billion of them every day. Where do they come from? Zachary Crockett hearts this topic. This episode was originally published on July 13th, 2025. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
       "api_seen": true
     }
   ]
