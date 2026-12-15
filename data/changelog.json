@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-12-14T06:39:58.033467+00:00",
+  "generated_at": "2026-12-15T12:57:43.755299+00:00",
   "events": [
+    {
+      "date": "2026-12-14",
+      "type": "merged_pr",
+      "title": "deps: bump the npm-minor-patch group in /movie-ranker with 5 updates",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/393"
+    },
     {
       "date": "2026-12-12",
       "type": "merged_pr",
@@ -198,27 +204,34 @@
       "type": "merged_pr",
       "title": "deps: bump the npm-minor-patch group in /movie-ranker with 3 updates",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/356"
-    },
-    {
-      "date": "2026-11-15",
-      "type": "merged_pr",
-      "title": "Fit L.A. Times geography tables on mobile",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/353"
-    },
-    {
-      "date": "2026-11-14",
-      "type": "merged_pr",
-      "title": "Check whether validated TOHS Apps Script pushes change the deployable bundle",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/350"
-    },
-    {
-      "date": "2026-11-14",
-      "type": "merged_pr",
-      "title": "Add Why I Own Google page",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/352"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "5 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/757fd3e4141d281228a69bfabd65251afa5dea0a"
+        },
+        {
+          "emoji": "\ud83c\udfac",
+          "text": "Movie & TV data refreshed",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/44427a4c17c653f8ebac034161ba3a18b8b932e6"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "emoji": "\ud83c\udfac",
+          "text": "Movie & TV projects updated",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/393"
+        }
+      ]
+    },
     {
       "date": "2026-12-13",
       "items": [
@@ -374,35 +387,6 @@
           "emoji": "\ud83c\udfac",
           "text": "Movie & TV data refreshed",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/b255e22029ac137ef1067c70d62eb3a13913fdc2"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "Podcast + Spotify experience improved",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/373"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-23",
-      "items": [
-        {
-          "emoji": "\ud83d\udcbb",
-          "text": "3 PRs merged"
-        },
-        {
-          "emoji": "\ud83c\udfac",
-          "text": "Movie & TV projects updated",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/372"
-        },
-        {
-          "emoji": "\ud83c\udfac",
-          "text": "Movie & TV data refreshed",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/f2228894cd4439e9154a43b5995de649936aea41"
         }
       ]
     }
