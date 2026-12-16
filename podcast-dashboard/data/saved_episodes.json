@@ -3,9 +3,9 @@
     "generated_at": "2026-09-27",
     "export_n_episodes": 322,
     "source": "Spotify Account Data export + Spotify Web API incremental refresh",
-    "n_episodes": 617,
+    "n_episodes": 621,
     "previous_only_count": 42,
-    "api_refreshed_at": "2026-12-15",
+    "api_refreshed_at": "2026-12-16",
     "api_saved_count": 54,
     "n_removed": 515,
     "n_unavailable": 28
@@ -6959,7 +6959,8 @@
       "release": "2026-11-26",
       "url": "https://open.spotify.com/episode/4mQXz38i6eQeNDu3uvaula",
       "desc": "Today we release our 2026 live show from Akron, Ohio where we cover one of the more signifianct wars of the 20th and 21st centuries... THE COLA WAR.See omnystudio.com/listener for privacy information.",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "6GiogMJXJa4SXBg96hQ4ek",
@@ -6971,7 +6972,8 @@
       "release": "2026-11-27",
       "url": "https://open.spotify.com/episode/6GiogMJXJa4SXBg96hQ4ek",
       "desc": "Today we're bringing you an episode from our friends at Short Wave on the economic toll this year's El Niño could have. Peru's anchovy industry, the largest single-species fishery in the world, is being rocked by the ongoing El Niño . It's not the first time the fishery has been impacted by the natural weather phenomenon — El Niño gets its name from Peruvian fishermen. And it's a stark reminder of the reverberating economic consequences of El Niño events, which can cost the global economy trillions of dollars.Your Next Listen –Insurance in the time of climate change  –Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media by subscribing to NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org. See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "3lwDjhUJhq82CeJ8aoXR7L",
@@ -6983,7 +6985,8 @@
       "release": "2026-11-27",
       "url": "https://open.spotify.com/episode/3lwDjhUJhq82CeJ8aoXR7L",
       "desc": "What do you learn from creating life from scratch? Neil deGrasse Tyson and cohosts Harrison Greenbaum and Gary O’Reilly learn about mirror life, the first synthetic cell with a complete life cycle, and what we can do with it with biochemist Kate Adamala. Plus, how can synthetic cells help us solve climate change? NOTE: StarTalk+ Patrons can listen to this entire episode commercial-free here: https://startalkmedia.com/show/the-dawn-of-synthetic-cells-with-kate-adamala/Thanks to our Patrons Rick Orlemanski, Alexander Gazimov, Mizanur Rahman, Creator Edse Originals EWB productions, PABLO GARDNER, Amanda Dalton, Victor Manske, Colin McCarthy, Erika Larson, Jerry Lumpkins, kruze, scott freeman, Charlotte Boynton, Esper, Cesar, the sugarman, Melanie Chisholm, Reuben Rutland, Chuck Walbourn, RetiredEng, Dinis Reis Oliveira, Mayah Jaimes, Geoff Christensen, Clive Paterson, DavidG, Flemming Hansson, Madeleine Rose Seabury, and Rene for supporting us this week. Subscribe to SiriusXM Podcasts+ to listen to new episodes of StarTalk Radio ad-free and a whole week early.Start a free trial now on Apple Podcasts or by visiting siriusxm.com/podcastsplus. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "18rQYvdglOx8xEBW6RhIR3",
@@ -7717,7 +7720,8 @@
       "release": "2026-12-12",
       "url": "https://open.spotify.com/episode/61t8DOXfTbngvqpZFb4Gax",
       "desc": "Catch up on the latest headlines with The Daily Show News Team. Jon Stewart weighs in on the ongoing Jensen Huang and Nvidia investigation and the profit-obsessed AI race. Desi Lydic comments on conservative media's angry yet aroused reaction to AOC's Senate bid. Ronny Chieng covers the Fed raising interest rates despite Trump's demands, the president's mission to rename everything after John Wayne, and his bathroomless ballroom. Plus, Michael Kosta chimes in on Trump's new status as an honorary FBI special agent, a Hanukkah party at the White House, and Nicky Hilton's horrifying story of a nanny who dared to order a lobster salad.   -- To get simple, online access to personalized, affordable care for ED, Hair Loss, Weight Loss, and more, visit https://Hims.com/dailyshow  -- Go to https://Quince.com/dailyshow for free shipping on your order and 365-day returns.  -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "3ziZRnHvUhol2KLV0HgHew",
@@ -7777,6 +7781,54 @@
       "release": "2026-12-14",
       "url": "https://open.spotify.com/episode/4bv2Ya49KXGh5QGykSKcZa",
       "desc": "We send 10 billion of them every day. Where do they come from? Zachary Crockett hearts this topic. This episode was originally published on July 13th, 2025. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
+      "api_seen": true
+    },
+    {
+      "id": "6HrnQptGFr5L1BFs8YwAmk",
+      "added_at": "2026-12-16",
+      "show": "Freakonomics Radio",
+      "publisher": "Freakonomics Radio + Stitcher",
+      "name": "Is Screen Time as Poisonous as We Think? (Update)",
+      "dur_min": 41,
+      "release": "2026-12-16",
+      "url": "https://open.spotify.com/episode/6HrnQptGFr5L1BFs8YwAmk",
+      "desc": "Young people have been reporting a sharp rise in anxiety and depression. This maps neatly onto the global rise of the smartphone. Some researchers are convinced that one is causing the other. But in this episode, first published in 2024, we ask: how strong is the evidence?  SOURCES: David Blanchflower, professor of economics at Dartmouth College.Lauren Oyler, novelist and cultural critic.Andrew Przybylski, professor of human behavior and technology at the University of Oxford. RESOURCES: \"The Declining Mental Health Of The Young And The Global Disappearance Of The Hump Shape In Age In Unhappiness,\" by David G. Blanchflower, Alex Bryson, and Xiaowei Xu (PLoS One, 2025).\"Further Evidence on the Global Decline in the Mental Health of the Young,\" by David G. Blanchflower, Alex Bryson, Anthony Lepinteur, and Alan Piper (NBER Working Paper, 2024).No Judgment: Essays, by Lauren Oyler (2024).\"To What Extent are Trends in Teen Mental Health Driven by Changes in Reporting?\" by Adriana Corredor-Waldron and Janet Currie (Journal of Human Resources, 2024).The Anxious Generation: How the Great Rewiring of Childhood Is Causing an Epidemic of Mental Illness, by Jonathan Haidt (2024).\"Global Well-Being and Mental Health in the Internet Age,\" by Matti Vuorre and Andrew K. Przybylski (Clinical Psychological Science, 2023).\"The Association Between Adolescent Well-Being and Digital Technology Use,\" by Amy Orben and Andrew K. Przybylski (Nature Human Behaviour, 2019). EXTRAS: \"Are You Caught in a Social Media Trap?\" by Freakonomics Radio (2024).\"Is Facebook Bad for Your Mental Health?\" by Freakonomics, M.D. (2022). Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
+      "api_seen": true
+    },
+    {
+      "id": "73gmTKi8CEzFia5z0krIKa",
+      "added_at": "2026-12-15",
+      "show": "The Indicator from Planet Money",
+      "publisher": "NPR",
+      "name": "Just how strong is Russia’s economy?",
+      "dur_min": 8,
+      "release": "2026-12-15",
+      "url": "https://open.spotify.com/episode/73gmTKi8CEzFia5z0krIKa",
+      "desc": "Nearly five years after its full-scale invasion of Ukraine, Russia appears undeterred. The Russian bear seems undiminished on the world stage and continues to punch above its economic weight.  How does it do that? Fact checking by Sierra Juarez. Your Next Listen –Why hasn’t the Russian economy collapsed? –Over 2,000 episodes in our archive on the NPR App Connect with The Indicator from Planet Money  –The Indicator newsletter — a weekly roundup of news, ideas and staff picks–Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media by subscribing to NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org. See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
+      "api_seen": true
+    },
+    {
+      "id": "7wy3leqfo6O4NQUBvN94xt",
+      "added_at": "2026-12-15",
+      "show": "Stuff You Should Know",
+      "publisher": "iHeartPodcasts",
+      "name": "The Story of Insulin: Canada FTW!",
+      "dur_min": 44,
+      "release": "2026-12-15",
+      "url": "https://open.spotify.com/episode/7wy3leqfo6O4NQUBvN94xt",
+      "desc": "The story of the discovery and production of insulin as medicine is fraught with competition, $1 patents and coporate greed. But one thing is for sure, without the tenacity of a couple of Canadian scientists, millions of lives may not have changed for the better.See omnystudio.com/listener for privacy information.",
+      "api_seen": true
+    },
+    {
+      "id": "4Q9CG1mtGImj2nun1RVjLY",
+      "added_at": "2026-12-15",
+      "show": "StarTalk with Neil deGrasse Tyson",
+      "publisher": "Neil deGrasse Tyson",
+      "name": "On Time with Jim Al-Khalili",
+      "dur_min": 49,
+      "release": "2026-12-15",
+      "url": "https://open.spotify.com/episode/4Q9CG1mtGImj2nun1RVjLY",
+      "desc": "When did time begin? Neil deGrasse Tyson and comedian cohost Harrison Greenbaum explore the nature of time, time travel, relativity and more with physicist Jim Al-Khalili, author of On Time: The Physics That Makes the Universe Tick.NOTE: StarTalk+ Patrons can listen to this entire episode commercial-free here: https://startalkmedia.com/show/on-time-with-jim-al-khalili/Thanks to our Patrons Diana, Demetrio Orozco, MarvinDog Media, Panayiotis Mavrommatis, Tone Xsavage, Russell Porter, Billey Bourhayal, Destonie Salazar, Laurence Bos, Android, Mark Horstmann, Scott Dobie, Rodney Simkins, Patrick, Matthew Dodson, Jake, Aidan Monark, Desiree Gilbert, Laura Draganov, DJ LookUp, Cameron Nash, Vaughn foster, Alicia DeRollo, George For supporting us this week. Subscribe to SiriusXM Podcasts+ to listen to new episodes of StarTalk Radio ad-free and a whole week early.Start a free trial now on Apple Podcasts or by visiting siriusxm.com/podcastsplus. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
       "api_seen": true
     }
   ]
