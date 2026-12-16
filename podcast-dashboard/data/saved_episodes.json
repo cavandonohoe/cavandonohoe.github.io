@@ -3,11 +3,11 @@
     "generated_at": "2026-09-27",
     "export_n_episodes": 322,
     "source": "Spotify Account Data export + Spotify Web API incremental refresh",
-    "n_episodes": 621,
+    "n_episodes": 625,
     "previous_only_count": 42,
     "api_refreshed_at": "2026-12-16",
-    "api_saved_count": 54,
-    "n_removed": 515,
+    "api_saved_count": 51,
+    "n_removed": 519,
     "n_unavailable": 28
   },
   "episodes": [
@@ -6960,7 +6960,7 @@
       "url": "https://open.spotify.com/episode/4mQXz38i6eQeNDu3uvaula",
       "desc": "Today we release our 2026 live show from Akron, Ohio where we cover one of the more signifianct wars of the 20th and 21st centuries... THE COLA WAR.See omnystudio.com/listener for privacy information.",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-16"
     },
     {
       "id": "6GiogMJXJa4SXBg96hQ4ek",
@@ -6973,7 +6973,7 @@
       "url": "https://open.spotify.com/episode/6GiogMJXJa4SXBg96hQ4ek",
       "desc": "Today we're bringing you an episode from our friends at Short Wave on the economic toll this year's El Niño could have. Peru's anchovy industry, the largest single-species fishery in the world, is being rocked by the ongoing El Niño . It's not the first time the fishery has been impacted by the natural weather phenomenon — El Niño gets its name from Peruvian fishermen. And it's a stark reminder of the reverberating economic consequences of El Niño events, which can cost the global economy trillions of dollars.Your Next Listen –Insurance in the time of climate change  –Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media by subscribing to NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org. See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-16"
     },
     {
       "id": "3lwDjhUJhq82CeJ8aoXR7L",
@@ -6986,7 +6986,7 @@
       "url": "https://open.spotify.com/episode/3lwDjhUJhq82CeJ8aoXR7L",
       "desc": "What do you learn from creating life from scratch? Neil deGrasse Tyson and cohosts Harrison Greenbaum and Gary O’Reilly learn about mirror life, the first synthetic cell with a complete life cycle, and what we can do with it with biochemist Kate Adamala. Plus, how can synthetic cells help us solve climate change? NOTE: StarTalk+ Patrons can listen to this entire episode commercial-free here: https://startalkmedia.com/show/the-dawn-of-synthetic-cells-with-kate-adamala/Thanks to our Patrons Rick Orlemanski, Alexander Gazimov, Mizanur Rahman, Creator Edse Originals EWB productions, PABLO GARDNER, Amanda Dalton, Victor Manske, Colin McCarthy, Erika Larson, Jerry Lumpkins, kruze, scott freeman, Charlotte Boynton, Esper, Cesar, the sugarman, Melanie Chisholm, Reuben Rutland, Chuck Walbourn, RetiredEng, Dinis Reis Oliveira, Mayah Jaimes, Geoff Christensen, Clive Paterson, DavidG, Flemming Hansson, Madeleine Rose Seabury, and Rene for supporting us this week. Subscribe to SiriusXM Podcasts+ to listen to new episodes of StarTalk Radio ad-free and a whole week early.Start a free trial now on Apple Podcasts or by visiting siriusxm.com/podcastsplus. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-16"
     },
     {
       "id": "18rQYvdglOx8xEBW6RhIR3",
@@ -6998,7 +6998,8 @@
       "release": "2026-11-27",
       "url": "https://open.spotify.com/episode/18rQYvdglOx8xEBW6RhIR3",
       "desc": "In our previous episode of ⁠⁠30 F#@king Years⁠⁠, Jordan Klepper and Grace Kuhlenschmidt broke down their all-time favorite Thanksgiving Daily Show segments. Check out those segments, and more, in full, right here. -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook  Learn more about your ad choices. Visit podcastchoices.com/adchoices",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "20aApXS3ka1zHKmwkZOoPx",
@@ -7036,7 +7037,8 @@
       "release": "2026-11-28",
       "url": "https://open.spotify.com/episode/3pPExsn8cBxDjGDggHoxvy",
       "desc": "Long ago, in a galaxy not so far away, George Lucas allowed the Star Wars Holiday Special to be made. What happened on the night of November 17, 1978 can never be fully explained, but we make our best effort in our annual special edition of SYSK. May the force be with us all.See omnystudio.com/listener for privacy information.",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "43KgJC7uIOg4JFFyD9JYmu",
@@ -7048,7 +7050,8 @@
       "release": "2026-11-27",
       "url": "https://open.spotify.com/episode/43KgJC7uIOg4JFFyD9JYmu",
       "desc": "NPR launched NPR+ to give podcast listeners (a.k.a. you) a way to support public media. But how does the NPR+ business model actually work?On today’s show, we look under the hood of our subscriptions business: unpacking where the money goes, what it means to us at Planet Money, and how our little corner of the podcast economy works. We’ll also explain why NPR is winding down Planet Money+ and other single-show subscriptions.This was originally released as a Planet Money bonus episode. We’re sharing it now with everyone in the feed.You can learn more about NPR+ here.Read: - Our book: Planet Money: A Guide to the Economic Forces That Shape Your Life- Our weekly longform Planet Money newsletter- Our weekly Indicator round-up newsletterFollow: - Instagram- TikTok- YouTube- FacebookSupport public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include bonus episodes and sponsor-free listening. Learn more at plus.npr.org.This episode was produced by Brent Baughman with help from Viet Le. Alex Goldmark is Planet Money’s executive producer. He also edited this episode.See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "15Uc4AkXTDbZm5TtF2eIeo",
@@ -7060,7 +7063,8 @@
       "release": "2026-11-30",
       "url": "https://open.spotify.com/episode/15Uc4AkXTDbZm5TtF2eIeo",
       "desc": "What happens when an ecological problem becomes big business? On today’s episode: Inside Maui’s booming venison biz, where invasive deer are becoming a hot commodity.Fact checking by Sierra Juarez.Your Next Listen –The cost of saving a species–Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org.See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "1dqwgJxUlz1xSbN34ctpG2",
@@ -7085,7 +7089,8 @@
       "release": "2026-11-30",
       "url": "https://open.spotify.com/episode/7GI443FejoHZy6Y04lgw4M",
       "desc": "Eric Bauza grew up obsessed with Looney Tunes, never imagining that he'd one day bring these iconic characters to life. So what does it take to become the voice of Bugs Bunny, Daffy Duck, Tweety Bird, Marvin the Martian, and more? In this hilarious, behind-the-scenes conversation, Eric reveals the twisting path that led to his dream job, breaks down the vocal tricks behind Bugs and Daffy, and explains why capturing a beloved cartoon’s personality is even more important than nailing their voice.Twenty Thousand Hertz is produced by Defacto Sound.Support the show and get ad-free episodes at ⁠⁠⁠⁠⁠⁠⁠⁠⁠20k.org/plus⁠⁠⁠⁠⁠⁠⁠⁠⁠.Subscribe on YouTube⁠⁠⁠⁠⁠⁠⁠⁠⁠ to see our video series.Follow Dallas on ⁠⁠⁠⁠⁠⁠⁠Instagram⁠⁠⁠⁠⁠⁠⁠, ⁠⁠⁠⁠⁠⁠⁠TikTok⁠⁠⁠⁠⁠⁠⁠, ⁠⁠Facebook⁠⁠, and ⁠⁠⁠⁠⁠⁠⁠LinkedIn⁠⁠⁠⁠⁠⁠⁠.If you know what this week's mystery sound is, tell us at ⁠⁠⁠⁠⁠⁠⁠⁠mystery.20k.org⁠⁠⁠⁠⁠⁠⁠⁠.Shop incredible speakers and soundbars from Sonos at sonos.com.To unlock an exclusive offer on Glean's enterprise AI, visit glean.com/20k.Save up to 30% on Blueland cleaning essentials at blueland.com/20k.",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "76hsT98L9Jz0ibqZUlDV03",
@@ -7110,7 +7115,8 @@
       "release": "2026-11-30",
       "url": "https://open.spotify.com/episode/5G0I1ZP5IXnqW8ezcbofu4",
       "desc": "Everyone loves to complain about it — but preparing a meal that tastes good at 35,000 feet is harder than you might think. Zachary Crockett will have the fish.  This episode was originally published on June 8th, 2025. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "4Ex31ARZW0yGJx5TAyLSP0",
@@ -7122,7 +7128,8 @@
       "release": "2026-12-01",
       "url": "https://open.spotify.com/episode/4Ex31ARZW0yGJx5TAyLSP0",
       "desc": "Jon Stewart covers right-wing pundits attacking Mamdani for postponing the Macy's Thanksgiving parade amid a nor’easter, Aaron Rodgers getting cut after unloading on Steelers coach Mike McCarthy, Jensen Huang making a shocking comeback at Nvidia, and how the high-stakes race to beat China at AI is apparently in the hands of a few loose-cannon tech CEOs. Plus, Michael Kosta gets a little too inspired by Rodgers’s rant. Oscar-nominated filmmaker Ava DuVernay sits down with Jon Stewart to discuss her new documentary on the 14th Amendment, “14th.” They break down the tumultuous American history behind the creation of the 14th Amendment, explain how it earned the nickname “The Everything Bagel of Democracy,” and share how the intense backlash following the amendment’s success still resonates today. -- To get simple, online access to personalized, affordable care for ED, Hair Loss, Weight Loss, and more, visit https://Hims.com/dailyshow  -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "4SmwPEqP7oXOv8rWDAx7lb",
@@ -7721,7 +7728,7 @@
       "url": "https://open.spotify.com/episode/61t8DOXfTbngvqpZFb4Gax",
       "desc": "Catch up on the latest headlines with The Daily Show News Team. Jon Stewart weighs in on the ongoing Jensen Huang and Nvidia investigation and the profit-obsessed AI race. Desi Lydic comments on conservative media's angry yet aroused reaction to AOC's Senate bid. Ronny Chieng covers the Fed raising interest rates despite Trump's demands, the president's mission to rename everything after John Wayne, and his bathroomless ballroom. Plus, Michael Kosta chimes in on Trump's new status as an honorary FBI special agent, a Hanukkah party at the White House, and Nicky Hilton's horrifying story of a nanny who dared to order a lobster salad.   -- To get simple, online access to personalized, affordable care for ED, Hair Loss, Weight Loss, and more, visit https://Hims.com/dailyshow  -- Go to https://Quince.com/dailyshow for free shipping on your order and 365-day returns.  -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-16"
     },
     {
       "id": "3ziZRnHvUhol2KLV0HgHew",
@@ -7829,6 +7836,54 @@
       "release": "2026-12-15",
       "url": "https://open.spotify.com/episode/4Q9CG1mtGImj2nun1RVjLY",
       "desc": "When did time begin? Neil deGrasse Tyson and comedian cohost Harrison Greenbaum explore the nature of time, time travel, relativity and more with physicist Jim Al-Khalili, author of On Time: The Physics That Makes the Universe Tick.NOTE: StarTalk+ Patrons can listen to this entire episode commercial-free here: https://startalkmedia.com/show/on-time-with-jim-al-khalili/Thanks to our Patrons Diana, Demetrio Orozco, MarvinDog Media, Panayiotis Mavrommatis, Tone Xsavage, Russell Porter, Billey Bourhayal, Destonie Salazar, Laurence Bos, Android, Mark Horstmann, Scott Dobie, Rodney Simkins, Patrick, Matthew Dodson, Jake, Aidan Monark, Desiree Gilbert, Laura Draganov, DJ LookUp, Cameron Nash, Vaughn foster, Alicia DeRollo, George For supporting us this week. Subscribe to SiriusXM Podcasts+ to listen to new episodes of StarTalk Radio ad-free and a whole week early.Start a free trial now on Apple Podcasts or by visiting siriusxm.com/podcastsplus. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
+      "api_seen": true
+    },
+    {
+      "id": "0SoECMMqeWjamIAvS8dkQQ",
+      "added_at": "2026-12-16",
+      "show": "The Daily Show: Ears Edition",
+      "publisher": "Comedy Central",
+      "name": "The Best of Ronny Chieng at the Desk in 2026",
+      "dur_min": 19,
+      "release": "2026-12-16",
+      "url": "https://open.spotify.com/episode/0SoECMMqeWjamIAvS8dkQQ",
+      "desc": "Ronny Chieng took a swing at some of 2026's biggest headlines, including Kristi Noem's lies about a deadly ICE shooting in Minneapolis, JD Vance pleading with Gen Z not to give up on MAGA, the vice president's odd new laugh, President Trump's FIFA temper tantrum, and the problem with ICE's recruitment practices. -- The Daily Show airs weeknights at 11/10c on Comedy Central. Stream full episodes on Paramount+ Follow TDS: YouTube, TikTok, Instagram, Twitter, Facebook Learn more about your ad choices. Visit podcastchoices.com/adchoices",
+      "api_seen": true
+    },
+    {
+      "id": "2ycBJ9qXRAGhHgEjNdLrqD",
+      "added_at": "2026-12-16",
+      "show": "The Indicator from Planet Money",
+      "publisher": "NPR",
+      "name": "Nvidia hires a corporate babysitter",
+      "dur_min": 9,
+      "release": "2026-12-16",
+      "url": "https://open.spotify.com/episode/2ycBJ9qXRAGhHgEjNdLrqD",
+      "desc": "It’s been a tumultuous month for Nvidia. In an embarrassing public hearing, Jensen Huang said the company would hire a Chief Compliance Officer. Today, we explain what a CCO does and if they could even help Nvidia turn the ship around.You can see Matt Kelly’s most recent Nvidia compliance meme on his website.Fact checking by Sierra Juarez.Your Next Listen –Is Jensen Huang too big to fail?–Over 2,000 episodes in our archive on the NPR AppConnect with The Indicator from Planet Money–The Indicator newsletter — a weekly roundup of news, ideas and staff picks. –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop!Support public media by subscribing to NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org.See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
+      "api_seen": true
+    },
+    {
+      "id": "4Ja0Czikq22TSb4Jzhbsgq",
+      "added_at": "2026-12-16",
+      "show": "Stuff You Should Know",
+      "publisher": "iHeartPodcasts",
+      "name": "Short Stuff: Baader-Meinhoff Phenomenon",
+      "dur_min": 13,
+      "release": "2026-12-16",
+      "url": "https://open.spotify.com/episode/4Ja0Czikq22TSb4Jzhbsgq",
+      "desc": "You know when you hear about a new car or see an ad for the first time and then suddenly it’s everywhere you look? Thank a German terrorist group for that.See omnystudio.com/listener for privacy information.",
+      "api_seen": true
+    },
+    {
+      "id": "5wCMFC6JPZtKXgn4rvOOy8",
+      "added_at": "2026-12-16",
+      "show": "Planet Money",
+      "publisher": "NPR",
+      "name": "The rise of gift guides and the shop slop industrial complex",
+      "dur_min": 30,
+      "release": "2026-12-16",
+      "url": "https://open.spotify.com/episode/5wCMFC6JPZtKXgn4rvOOy8",
+      "desc": "‘Tis the season … of gift guides! Why are so many publications now spamming us with articles like “The 26 Best Gifts For Your Guinea Pig” or “18 Things For Your Uncle’s Brother’s Cousin’s Father?” The answer lies in the fine print. Many gift guides will tell you that they may earn a commission if you buy one of their recommended products. In fact, publications can often get a 20% to 30% cut of your entire shopping cart purchase. All thanks to a technology called an affiliate link. Today on the show, the rise of online gift guides and how affiliate links took over the internet. Plus, Planet Money tries to make our own gift guide. Because what could go wrong? (So, so much.)Read: Our book: Planet Money: A Guide to the Economic Forces That Shape Your Life Our weekly longform Planet Money newsletterOur weekly Indicator round-up newsletterFollow: InstagramTikTokYouTubeFacebookMerch:NPR ShopSupport public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include bonus episodes and sponsor-free listening. Learn more at plus.npr.org.This episode was produced by Vito Emanuel and edited by Marianne McCune. It was engineered by Jimmy Keeley and fact checked by Sierra Juarez. Planet Money’s executive producer is Alex Goldmark.Music: NPR Source Audio – “Long Island Techniques”, “Detroit Struttin” and “Reach Out”See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
       "api_seen": true
     }
   ]
