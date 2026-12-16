@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-12-16T07:45:19.385166+00:00",
+  "generated_at": "2026-12-16T23:11:17.134666+00:00",
   "events": [
+    {
+      "date": "2026-12-16",
+      "type": "merged_pr",
+      "title": "Patch glob in tohs clasp tree and fix semver audit findings",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/395"
+    },
     {
       "date": "2026-12-14",
       "type": "merged_pr",
@@ -198,12 +204,6 @@
       "type": "merged_pr",
       "title": "Add listening-rate card to podcast dashboard",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/361"
-    },
-    {
-      "date": "2026-11-16",
-      "type": "merged_pr",
-      "title": "deps: bump the npm-minor-patch group in /movie-ranker with 3 updates",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/356"
     }
   ],
   "daily_summaries": [
@@ -213,7 +213,7 @@
         {
           "emoji": "\ud83c\udfa7",
           "text": "4 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/f5911064688a429457cb67263d482bba2e718116"
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/288d218ad022fe6dc4a70ab37b829f442fcf8973"
         }
       ]
     },
