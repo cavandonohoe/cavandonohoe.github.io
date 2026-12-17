@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T23:15:23.983581+00:00",
+  "generated_at": "2026-12-17T20:48:09.493248+00:00",
   "window_days": 30,
   "commits": 21,
   "excludes_bot_commits": true,
@@ -10,7 +10,7 @@
     },
     {
       "name": "scripts",
-      "file_touches": 26
+      "file_touches": 25
     },
     {
       "name": "site",
@@ -22,7 +22,7 @@
     },
     {
       "name": ".github",
-      "file_touches": 11
+      "file_touches": 9
     }
   ]
 }
