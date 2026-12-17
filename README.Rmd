@@ -138,7 +138,7 @@ manual is a click away on the Actions tab.
 * `update_movie_ranker_personal.yml` -- every 6 hours, pulls my personal
   Elo ratings from the movie-ranker Supabase project for My IMDb Ratings.
 * `update_saved_episodes.yml` -- daily Spotify saved-episodes refresh,
-  then redeploys the podcast dashboard on shinyapps.io.
+  then redeploys the podcast dashboard on Posit Connect Cloud.
 * `update_tohs_reunion.yml` -- hourly TOHS reunion sheet snapshot.
 * `update_page_views.yml` -- daily GA4 pull that reorders the homepage
   Projects grid by traffic.

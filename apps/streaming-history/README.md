@@ -53,7 +53,6 @@ shiny::runApp("apps/streaming-history")
 rsconnect::deployApp(
   appDir = "apps/streaming-history",
   appName = "streaming-history",
-  account = "cavandonohoe",
-  server = "shinyapps.io"
+  server = "connect.posit.cloud"
 )
 ```
