@@ -91,7 +91,6 @@ Check out my website at <https://cavandonohoe.github.io>
 - [Rent vs. Buy
   Calculator](https://cavandonohoe.shinyapps.io/rent-vs-buy/) (Shiny,
   [source](https://github.com/cavandonohoe/rent-vs-buy))
-- [Why I Own Google](https://cavandonohoe.github.io/why_google.html)
 
 ### Data Science & Clinical
 
@@ -121,6 +120,7 @@ Check out my website at <https://cavandonohoe.github.io>
 - [S&P 500 Perspective](https://cavandonohoe.github.io/sp500.html)
 - [Covid Cases: Then &
   Now](https://cavandonohoe.github.io/covid_cases_nostalgia.html)
+- [Why I Own Google](https://cavandonohoe.github.io/why_google.html)
 
 ## Automation
 
@@ -258,8 +258,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,626 commits from Dec 2020 to Dec 2026 (715 by me, 911 by scheduled
-bots), touching 3,892,324 lines in total.*
+*1,635 commits from Dec 2020 to Dec 2026 (715 by me, 920 by scheduled
+bots), touching 3,892,961 lines in total.*
 
 ## Setup and Local Development
 
