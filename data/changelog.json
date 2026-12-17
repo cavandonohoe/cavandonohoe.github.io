@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-12-16T23:11:17.134666+00:00",
+  "generated_at": "2026-12-17T20:42:57.707582+00:00",
   "events": [
+    {
+      "date": "2026-12-17",
+      "type": "merged_pr",
+      "title": "Move Why I Own Google to the Archive nav group",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/397"
+    },
     {
       "date": "2026-12-16",
       "type": "merged_pr",
@@ -166,32 +172,8 @@
     {
       "date": "2026-11-17",
       "type": "merged_pr",
-      "title": "deps: bump postcss from 8.5.32 to 8.5.33 in /movie-ranker in the npm-minor-patch group",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/358"
-    },
-    {
-      "date": "2026-11-17",
-      "type": "merged_pr",
-      "title": "ci: bump actions/setup-python from 5 to 7",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/354"
-    },
-    {
-      "date": "2026-11-17",
-      "type": "merged_pr",
-      "title": "ci: bump actions/checkout from 4 to 7",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/355"
-    },
-    {
-      "date": "2026-11-17",
-      "type": "merged_pr",
       "title": "Rebuild CV from latest Google Sheet",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/359"
-    },
-    {
-      "date": "2026-11-17",
-      "type": "merged_pr",
-      "title": "Bundle repo hygiene quick wins",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/357"
     },
     {
       "date": "2026-11-17",
@@ -207,6 +189,16 @@
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-17",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "5 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/75697b698d64718a88c1f1b5665119f7a930b342"
+        }
+      ]
+    },
     {
       "date": "2026-12-16",
       "items": [
@@ -363,25 +355,6 @@
           "emoji": "\ud83c\udfa7",
           "text": "9 podcast episodes added",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/ae2d4f049c19a87413547a3a5416e25eb41cae78"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-01",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "5 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/f896735457dbd5f1684c1781b372d9128a8b303f"
-        },
-        {
-          "emoji": "\ud83d\udcbb",
-          "text": "4 PRs merged"
-        },
-        {
-          "emoji": "\ud83c\udfac",
-          "text": "Movie & TV projects updated",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/376"
         }
       ]
     }
