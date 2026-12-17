@@ -1,7 +1,7 @@
 name: Update saved podcast episodes
 
 # Refreshes apps/podcast-dashboard/data/saved_episodes.json from the Spotify Web
-# API (current_user_saved_episodes) and redeploys the shinyapps.io app so the
+# API (current_user_saved_episodes) and redeploys the Connect Cloud app so the
 # live dashboard picks up the new data. The Shiny app bundles the JSON at
 # deploy time, so a repo commit alone would not update the live app; the
 # redeploy step is what actually refreshes it.
@@ -13,7 +13,7 @@ name: Update saved podcast episodes
 # Saves are low-frequency, so a daily cadence is plenty.
 #
 # The refresh and the redeploy are separate jobs so a slow or flaky
-# shinyapps.io deploy can be retried on its own ("Re-run failed jobs") after
+# Connect Cloud deploy can be retried on its own ("Re-run failed jobs") after
 # the data commit has already landed. Packages come from Posit Package
 # Manager Linux binaries via pak, cached on the resolved lockfile, instead of
 # CRAN source builds.
@@ -162,7 +162,7 @@ jobs:
           echo "ERROR: failed to push after 3 attempts."
           exit 1
 
-  # Redeploy so the live shinyapps.io app picks up repo-side app changes
+  # Redeploy so the live Connect Cloud app picks up repo-side app changes
   # and/or refreshed data. Scheduled runs redeploy only when the data changed.
   # Runs from the exact commit the update job produced, so re-running just this
   # job after a deploy failure ships the same data.
@@ -175,24 +175,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      SHINYAPPS_NAME: ${{ secrets.SHINYAPPS_NAME }}
-      SHINYAPPS_TOKEN: ${{ secrets.SHINYAPPS_TOKEN }}
-      SHINYAPPS_SECRET: ${{ secrets.SHINYAPPS_SECRET }}
+      # Connect Cloud client credentials (secrets) and the migrated content's
+      # identity (variables). Create the credentials at
+      # https://login.posit.cloud/identity/credentials ("Use with: Connect
+      # Cloud"). The content ID is the UUID in the content's Connect Cloud URL
+      # (https://connect.posit.cloud/<account>/content/<content-id>).
+      RSCONNECT_CLIENT_ID: ${{ secrets.RSCONNECT_CLIENT_ID }}
+      RSCONNECT_CLIENT_SECRET: ${{ secrets.RSCONNECT_CLIENT_SECRET }}
+      RSCONNECT_USERNAME: ${{ vars.RSCONNECT_USERNAME }}
+      PODCAST_CONTENT_ID: ${{ vars.PODCAST_DASHBOARD_CONTENT_ID }}
       RENV_CONFIG_AUTOLOADER_ENABLED: "FALSE"
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.update.outputs.sha || github.sha }}
 
-      - name: Verify secrets present
+      - name: Verify secrets and variables present
         run: |
           set -euo pipefail
           missing=""
-          [ -z "${SHINYAPPS_NAME:-}" ] && missing="$missing SHINYAPPS_NAME"
-          [ -z "${SHINYAPPS_TOKEN:-}" ] && missing="$missing SHINYAPPS_TOKEN"
-          [ -z "${SHINYAPPS_SECRET:-}" ] && missing="$missing SHINYAPPS_SECRET"
+          [ -z "${RSCONNECT_CLIENT_ID:-}" ] && missing="$missing RSCONNECT_CLIENT_ID"
+          [ -z "${RSCONNECT_CLIENT_SECRET:-}" ] && missing="$missing RSCONNECT_CLIENT_SECRET"
+          [ -z "${RSCONNECT_USERNAME:-}" ] && missing="$missing RSCONNECT_USERNAME"
+          [ -z "${PODCAST_CONTENT_ID:-}" ] && missing="$missing PODCAST_DASHBOARD_CONTENT_ID"
           if [ -n "$missing" ]; then
-            echo "::error::Missing required secrets:$missing"
+            echo "::error::Missing required secrets/variables:$missing"
             exit 1
           fi
 
@@ -205,7 +212,7 @@ jobs:
         with:
           # Plain names, not any::, so pak records them as standard CRAN-like installs.
           # rsconnect cannot map pak's "any" source to a repository URL, and the
-          # shinyapps.io build then fails fetching "RSPM/src/contrib/...".
+          # Connect Cloud build then fails fetching "RSPM/src/contrib/...".
           packages: |
             rsconnect
             shiny
@@ -239,7 +246,7 @@ jobs:
 
       # pak installs from Posit Package Manager, which stamps each package's
       # DESCRIPTION with Repository: RSPM. Name both repositories with real
-      # *source* URLs (shinyapps.io builds from source) and drop the binary-mirror
+      # *source* URLs (Connect Cloud builds from source) and drop the binary-mirror
       # override, so the manifest never records the bare name "RSPM" as a URL.
       # setup-r-dependencies installs some of its own helpers (e.g. jsonlite) as
       # any::<pkg>. rsconnect cannot map that "any" source to a repository URL,
@@ -272,7 +279,11 @@ jobs:
             print(table(deps$Source, useNA = "ifany"))
           '
 
-      - name: Redeploy shinyapps.io app
+      # rsconnect needs a deployment record carrying the Connect Cloud content ID,
+      # or it publishes a second, separate item instead of updating the migrated
+      # app. The record is not committed (apps/*/rsconnect/ is gitignored), so
+      # migrateToConnectCloud() rebuilds it from the content ID on every run.
+      - name: Redeploy Connect Cloud app
         run: |
           unset RENV_CONFIG_REPOS_OVERRIDE
           Rscript -e '
@@ -280,16 +291,26 @@ jobs:
               RSPM = "https://packagemanager.posit.co/cran/latest",
               CRAN = "https://cloud.r-project.org"
             ))
-            rsconnect::setAccountInfo(
-              name = Sys.getenv("SHINYAPPS_NAME"),
-              token = Sys.getenv("SHINYAPPS_TOKEN"),
-              secret = Sys.getenv("SHINYAPPS_SECRET")
+            user <- Sys.getenv("RSCONNECT_USERNAME")
+            id <- Sys.getenv("PODCAST_CONTENT_ID")
+            rsconnect::connectCloudClientCredentials(
+              clientId = Sys.getenv("RSCONNECT_CLIENT_ID"),
+              clientSecret = Sys.getenv("RSCONNECT_CLIENT_SECRET"),
+              accountName = user,
+              name = NULL
+            )
+            stopifnot(packageVersion("rsconnect") >= "1.11.0")
+            rsconnect::migrateToConnectCloud(
+              "apps/podcast-dashboard",
+              contentId = id,
+              appName = "podcast-dashboard"
             )
             rsconnect::deployApp(
               appDir = "apps/podcast-dashboard",
-              appName = "podcast-dashboard",
-              account = Sys.getenv("SHINYAPPS_NAME"),
-              server = "shinyapps.io",
+              appId = id,
+              account = user,
+              server = "connect.posit.cloud",
               forceUpdate = TRUE
             )
+            rsconnect::removeAccount(name = user, server = "connect.posit.cloud")
           '

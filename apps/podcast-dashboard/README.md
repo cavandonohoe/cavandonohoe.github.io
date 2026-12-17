@@ -85,18 +85,25 @@ shiny::runApp("apps/podcast-dashboard")
 
 ## Deploy
 
-Deployed to shinyapps.io:
+Deployed to Posit Connect Cloud (migrated from shinyapps.io). The
+`update_saved_episodes.yml` workflow redeploys it with `rsconnect`, using the
+`RSCONNECT_CLIENT_ID` / `RSCONNECT_CLIENT_SECRET` secrets and the
+`RSCONNECT_USERNAME` / `PODCAST_DASHBOARD_CONTENT_ID` variables.
+
+To deploy by hand, point the local deployment record at the Connect Cloud
+content first (rsconnect 1.11.0 or newer), or `deployApp()` creates a duplicate
+item instead of updating the app:
 
 ```r
-rsconnect::deployApp(
-  appDir = "apps/podcast-dashboard",
-  appName = "podcast-dashboard",
-  account = "cavandonohoe",
-  server = "shinyapps.io"
+rsconnect::migrateToConnectCloud(
+  "apps/podcast-dashboard",
+  contentId = "<content-id from the Connect Cloud URL>"
 )
+rsconnect::deployApp("apps/podcast-dashboard")
 ```
 
-Live: https://cavandonohoe.shinyapps.io/podcast-dashboard/
+Live: https://cavandonohoe.shinyapps.io/podcast-dashboard/ (redirects to
+Connect Cloud once the migration is finalized)
 
 ## Listening history
 
