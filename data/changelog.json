@@ -1,6 +1,24 @@
 {
-  "generated_at": "2026-12-17T20:42:57.707582+00:00",
+  "generated_at": "2026-12-18T20:44:24.044568+00:00",
   "events": [
+    {
+      "date": "2026-12-18",
+      "type": "merged_pr",
+      "title": "Retire the shinyapps.io traffic snapshot workflow",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/399"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "merged_pr",
+      "title": "Point Shiny app links at Posit Connect Cloud",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/400"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "merged_pr",
+      "title": "Redeploy podcast dashboard to Posit Connect Cloud",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/398"
+    },
     {
       "date": "2026-12-17",
       "type": "merged_pr",
@@ -162,33 +180,28 @@
       "type": "merged_pr",
       "title": "Advance Spotify podcast cutoff to October 9, 2026",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/364"
-    },
-    {
-      "date": "2026-11-18",
-      "type": "merged_pr",
-      "title": "Compare Best, Etc. Top 100 against every LA Times 101 edition",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/362"
-    },
-    {
-      "date": "2026-11-17",
-      "type": "merged_pr",
-      "title": "Rebuild CV from latest Google Sheet",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/359"
-    },
-    {
-      "date": "2026-11-17",
-      "type": "merged_pr",
-      "title": "Advance Spotify podcast cutoff to September 23, 2026",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/360"
-    },
-    {
-      "date": "2026-11-17",
-      "type": "merged_pr",
-      "title": "Add listening-rate card to podcast dashboard",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/361"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-18",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "4 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/806dbd9d7e6fc4a038b525c8add82e768921f2eb"
+        },
+        {
+          "emoji": "\ud83d\udcbb",
+          "text": "2 PRs merged"
+        },
+        {
+          "emoji": "\u2728",
+          "text": "Shiny app experience improved",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/400"
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "items": [
@@ -196,6 +209,15 @@
           "emoji": "\ud83c\udfa7",
           "text": "5 podcast episodes added",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/75697b698d64718a88c1f1b5665119f7a930b342"
+        },
+        {
+          "emoji": "\ud83d\udcbb",
+          "text": "2 PRs merged"
+        },
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "Podcast + Spotify experience improved",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/398"
         }
       ]
     },
@@ -345,16 +367,6 @@
           "emoji": "\ud83c\udfa7",
           "text": "4 podcast episodes added",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/2b02f454d1c63afff95630fbbe8d1e306a086ffe"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-03",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "9 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/ae2d4f049c19a87413547a3a5416e25eb41cae78"
         }
       ]
     }
