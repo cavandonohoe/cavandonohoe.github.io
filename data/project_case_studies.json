@@ -57,7 +57,7 @@
     {
       "project": "apps",
       "tracked_files": 15,
-      "commits_touching_project": 19,
+      "commits_touching_project": 21,
       "top_extensions": [
         [
           ".json",
@@ -136,7 +136,7 @@
     {
       "project": "docs",
       "tracked_files": 5,
-      "commits_touching_project": 9,
+      "commits_touching_project": 10,
       "top_extensions": [
         [
           ".md",
@@ -174,7 +174,7 @@
     {
       "project": "images",
       "tracked_files": 20,
-      "commits_touching_project": 193,
+      "commits_touching_project": 194,
       "top_extensions": [
         [
           ".jpg",
@@ -257,12 +257,12 @@
     },
     {
       "project": "tests",
-      "tracked_files": 19,
-      "commits_touching_project": 32,
+      "tracked_files": 18,
+      "commits_touching_project": 33,
       "top_extensions": [
         [
           ".r",
-          13
+          12
         ],
         [
           ".py",
