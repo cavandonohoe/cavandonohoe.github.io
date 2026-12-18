@@ -142,8 +142,6 @@ manual is a click away on the Actions tab.
 * `update_tohs_reunion.yml` -- hourly TOHS reunion sheet snapshot.
 * `update_page_views.yml` -- daily GA4 pull that reorders the homepage
   Projects grid by traffic.
-* `shiny-traffic.yml` -- weekly snapshot of shinyapps.io traffic for
-  every app on the account.
 * `year-in-review.yml` -- daily current-year developer review, plus a
   Jan 1 snapshot of the year that just ended.
 * `activity-art.yml` -- daily 30-day commit activity SVG.
