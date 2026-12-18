@@ -203,7 +203,7 @@ card_html <- function(href, icon, title, description) {
 source("scripts/project_cards.R")
 pinned <- c(
   "imdb_rating_plot.html",
-  "https://cavandonohoe.shinyapps.io/rent-vs-buy/",
+  "https://cavandonohoe-rent-vs-buy.share.connect.posit.cloud/",
   "imdb_exceptional_episodes.html",
   "tohs_reunion.html"
 )

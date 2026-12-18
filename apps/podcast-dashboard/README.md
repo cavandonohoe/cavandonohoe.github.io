@@ -102,8 +102,8 @@ rsconnect::migrateToConnectCloud(
 rsconnect::deployApp("apps/podcast-dashboard")
 ```
 
-Live: https://cavandonohoe.shinyapps.io/podcast-dashboard/ (redirects to
-Connect Cloud once the migration is finalized)
+Live: https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/ (the old
+shinyapps.io URL redirects here once the migration is finalized)
 
 ## Listening history
 

@@ -1,7 +1,7 @@
 # Helpers for ordering the homepage project cards by recent traffic.
 #
 # scripts/update_page_views.R pulls GA4 page views (site pages) and outbound
-# click counts (externally hosted apps such as the shinyapps.io calculators)
+# click counts (externally hosted apps such as the Connect Cloud calculators)
 # and stores only the resulting rank order of page keys in
 # data/page_views.json. index.Rmd reads that ranking and calls order_cards()
 # so the pinned cards stay first and the rest follow what people visit most.

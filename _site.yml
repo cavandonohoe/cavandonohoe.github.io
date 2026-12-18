@@ -67,7 +67,7 @@ navbar:
         href: tohs_reunion.html
       - text: "--- Visualizations ---"
       - text: "Saved Podcast Episodes"
-        href: https://cavandonohoe.shinyapps.io/podcast-dashboard/
+        href: https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/
       - text: "Detour Finder"
         href: detour-finder/index.html
       - text: "When Were Confederate Statues Erected?"
@@ -88,7 +88,7 @@ navbar:
       - text: "LA Housing Prices: Animated Heat Map"
         href: la_housing_heatmap.html
       - text: "Rent vs. Buy Calculator"
-        href: https://cavandonohoe.shinyapps.io/rent-vs-buy/
+        href: https://cavandonohoe-rent-vs-buy.share.connect.posit.cloud/
       - text: "--- Data Science & Clinical ---"
       - text: "SDTM with R"
         href: sdtm_with_r.html
