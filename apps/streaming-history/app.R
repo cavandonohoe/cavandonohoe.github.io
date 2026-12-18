@@ -2,7 +2,7 @@
 # Data: tidy CSVs produced by scripts/ingest_streaming_history.R from a
 # Spotify "Extended Streaming History" GDPR export (the full listening log,
 # which is NOT available through the Web API). See that script's header for
-# how to request and ingest the export. Deployed to shinyapps.io.
+# how to request and ingest the export. Deploys to Posit Connect Cloud.
 #
 # Real ingest output goes to data/ (gitignored). Without it, the app falls back
 # to the committed synthetic sample in sample-data/ and says so on the page.
