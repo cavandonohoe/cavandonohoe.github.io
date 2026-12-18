@@ -2,7 +2,7 @@
 #
 # Pulls the last 30 days of page views per page path and outbound clicks per
 # link URL (GA4 enhanced measurement "click" events, which is how visits to
-# externally hosted apps like the shinyapps.io calculators show up), ranks
+# externally hosted apps like the Connect Cloud calculators show up), ranks
 # them with rank_card_keys(), and writes only the rank order. Raw counts are
 # never committed. The file is rewritten only when the ranking changes, so
 # unchanged days produce no commit and no redeploy.

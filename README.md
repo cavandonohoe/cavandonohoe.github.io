@@ -65,7 +65,7 @@ Check out my website at <https://cavandonohoe.github.io>
 ### Visualizations
 
 - [Saved Podcast
-  Episodes](https://cavandonohoe.shinyapps.io/podcast-dashboard/)
+  Episodes](https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/)
   (Shiny)
 - [Detour
   Finder](https://cavandonohoe.github.io/detour-finder/index.html)
@@ -89,8 +89,8 @@ Check out my website at <https://cavandonohoe.github.io>
 - [LA Housing Prices: Animated Heat
   Map](https://cavandonohoe.github.io/la_housing_heatmap.html)
 - [Rent vs. Buy
-  Calculator](https://cavandonohoe.shinyapps.io/rent-vs-buy/) (Shiny,
-  [source](https://github.com/cavandonohoe/rent-vs-buy))
+  Calculator](https://cavandonohoe-rent-vs-buy.share.connect.posit.cloud/)
+  (Shiny, [source](https://github.com/cavandonohoe/rent-vs-buy))
 
 ### Data Science & Clinical
 
@@ -256,8 +256,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,648 commits from Dec 2020 to Dec 2026 (718 by me, 930 by scheduled
-bots), touching 3,893,655 lines in total.*
+*1,650 commits from Dec 2020 to Dec 2026 (718 by me, 932 by scheduled
+bots), touching 3,893,671 lines in total.*
 
 ## Setup and Local Development
 
