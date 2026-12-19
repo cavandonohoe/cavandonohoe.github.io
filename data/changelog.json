@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-12-18T20:44:24.044568+00:00",
+  "generated_at": "2026-12-19T19:56:18.905535+00:00",
   "events": [
+    {
+      "date": "2026-12-18",
+      "type": "merged_pr",
+      "title": "Update streaming-history deploy note to Connect Cloud",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/401"
+    },
     {
       "date": "2026-12-18",
       "type": "merged_pr",
@@ -184,6 +190,16 @@
   ],
   "daily_summaries": [
     {
+      "date": "2026-12-19",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "5 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/360ff061047652084f76de4ae05bf4f80c62cad3"
+        }
+      ]
+    },
+    {
       "date": "2026-12-18",
       "items": [
         {
@@ -193,7 +209,7 @@
         },
         {
           "emoji": "\ud83d\udcbb",
-          "text": "2 PRs merged"
+          "text": "3 PRs merged"
         },
         {
           "emoji": "\u2728",
@@ -357,16 +373,6 @@
           "emoji": "\ud83c\udfa7",
           "text": "4 podcast episodes added",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/6e7810f499602836313b8cca16002d72f348de1b"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-04",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "4 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/2b02f454d1c63afff95630fbbe8d1e306a086ffe"
         }
       ]
     }
