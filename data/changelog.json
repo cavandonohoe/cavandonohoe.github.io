@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:56:18.905535+00:00",
+  "generated_at": "2026-12-20T20:14:51.035633+00:00",
   "events": [
     {
       "date": "2026-12-18",
@@ -166,29 +166,21 @@
     {
       "date": "2026-11-20",
       "type": "merged_pr",
-      "title": "Render README activity charts with ragg so legend labels aren't clipped",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/363"
-    },
-    {
-      "date": "2026-11-20",
-      "type": "merged_pr",
-      "title": "Go back to the default png device for README charts, at higher dpi",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/365"
-    },
-    {
-      "date": "2026-11-20",
-      "type": "merged_pr",
       "title": "Align README bar chart x-axes and skip commit links in lychee",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/366"
-    },
-    {
-      "date": "2026-11-20",
-      "type": "merged_pr",
-      "title": "Advance Spotify podcast cutoff to October 9, 2026",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/364"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-20",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "2 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/74539b399d73c37391a90317117b8688d162a2b5"
+        }
+      ]
+    },
     {
       "date": "2026-12-19",
       "items": [
@@ -363,16 +355,6 @@
           "emoji": "\ud83c\udfa7",
           "text": "1 podcast episode added",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/8ea66d9df5343cfb2a87c57b68674b2a635f8fd2"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-05",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "4 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/6e7810f499602836313b8cca16002d72f348de1b"
         }
       ]
     }
