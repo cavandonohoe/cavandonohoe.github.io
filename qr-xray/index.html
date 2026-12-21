@@ -357,10 +357,10 @@ function penalty(g, n) {
   p += (Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
   return p;
 }
-function encode(text, e) {
+function encode(text, e, opts = {}) {
   const bytes = new TextEncoder().encode(text);
   let v;
-  for (v = 1; v <= 40; v++) {
+  for (v = opts.version || 1; v <= 40; v++) {
     const cc = v < 10 ? 8 : 16;
     if (4 + cc + bytes.length * 8 <= dataCodewords(v, e) * 8) break;
   }
@@ -399,6 +399,7 @@ function encode(text, e) {
   });
   let best = null;
   for (let m = 0; m < 8; m++) {
+    if (opts.mask != null && m !== opts.mask) continue;
     const g = Uint8Array.from(base);
     for (const idx of order) if (MASKS[m](idx % n, Math.floor(idx / n))) g[idx] ^= 1;
     const fb = fmtBits(ECL[e].fb, m);
@@ -436,11 +437,86 @@ function labelUtf8(items, bs) {
     i += len;
   }
 }
-// Read a grid of dark/light squares back into text, keeping every intermediate step.
-function decodeGrid(g, n) {
-  const v = (n - 17) / 4;
-  if (!Number.isInteger(v) || v < 1 || v > 40) throw new Error("bad grid size");
-  const fm = buildFM(v);
+// Reed-Solomon error correction (Berlekamp-Massey, Chien search, Forney).
+const GF_EXP = new Uint8Array(512), GF_LOG = new Uint8Array(256);
+(() => {
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    GF_EXP[i] = x;
+    GF_LOG[x] = i;
+    x <<= 1;
+    if (x & 256) x ^= 0x11D;
+  }
+  for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+})();
+const gmul = (a, b) => (a && b ? GF_EXP[GF_LOG[a] + GF_LOG[b]] : 0);
+const gdiv = (a, b) => (a ? GF_EXP[(GF_LOG[a] + 255 - GF_LOG[b]) % 255] : 0);
+const ginv = (a) => GF_EXP[255 - GF_LOG[a]];
+function polyEval(p, x) {
+  let y = p[0];
+  for (let i = 1; i < p.length; i++) y = gmul(y, x) ^ p[i];
+  return y;
+}
+function polyMul(p, q) {
+  const r = new Array(p.length + q.length - 1).fill(0);
+  for (let j = 0; j < q.length; j++) for (let i = 0; i < p.length; i++) r[i + j] ^= gmul(p[i], q[j]);
+  return r;
+}
+const polyScale = (p, x) => p.map((c) => gmul(c, x));
+function polyAdd(p, q) {
+  const r = new Array(Math.max(p.length, q.length)).fill(0);
+  p.forEach((c, i) => { r[i + r.length - p.length] = c; });
+  q.forEach((c, i) => { r[i + r.length - q.length] ^= c; });
+  return r;
+}
+// Returns the corrected block, or null if it has too many errors to fix.
+function rsCorrect(msg, nsym) {
+  const synd = [0];
+  let bad = false;
+  for (let i = 0; i < nsym; i++) {
+    const sv = polyEval(msg, GF_EXP[i]);
+    synd.push(sv);
+    if (sv) bad = true;
+  }
+  if (!bad) return msg.slice();
+  let errLoc = [1], oldLoc = [1];
+  for (let i = 0; i < nsym; i++) {
+    const K = i + 1;
+    let delta = synd[K];
+    for (let j = 1; j < errLoc.length; j++) delta ^= gmul(errLoc[errLoc.length - 1 - j], synd[K - j]);
+    oldLoc = oldLoc.concat([0]);
+    if (delta !== 0) {
+      if (oldLoc.length > errLoc.length) {
+        const newLoc = polyScale(oldLoc, delta);
+        oldLoc = polyScale(errLoc, ginv(delta));
+        errLoc = newLoc;
+      }
+      errLoc = polyAdd(errLoc, polyScale(oldLoc, delta));
+    }
+  }
+  while (errLoc.length && errLoc[0] === 0) errLoc.shift();
+  const errs = errLoc.length - 1, len = msg.length;
+  if (errs * 2 > nsym) return null;
+  const rev = errLoc.slice().reverse(), errPos = [];
+  for (let i = 0; i < len; i++) if (polyEval(rev, GF_EXP[i]) === 0) errPos.push(len - 1 - i);
+  if (errPos.length !== errs) return null;
+  const coefPos = errPos.map((pos) => len - 1 - pos);
+  let eLoc = [1];
+  for (const c of coefPos) eLoc = polyMul(eLoc, [GF_EXP[c], 1]);
+  const prod = polyMul(synd.slice().reverse(), eLoc), m = eLoc.length - 1;
+  const rem = prod.slice(prod.length - (m + 1));
+  const X = coefPos.map((c) => GF_EXP[c]), out = msg.slice();
+  for (let i = 0; i < X.length; i++) {
+    const xiInv = ginv(X[i]);
+    let prime = 1;
+    X.forEach((xj, j) => { if (j !== i) prime = gmul(prime, 1 ^ gmul(xiInv, xj)); });
+    if (prime === 0) return null;
+    out[errPos[i]] ^= gdiv(gmul(X[i], polyEval(rem, xiInv)), prime);
+  }
+  for (let i = 0; i < nsym; i++) if (polyEval(out, GF_EXP[i]) !== 0) return null;
+  return out;
+}
+function readFormat(g, n, fm) {
   const read = (pos) => pos.reduce((acc, [x, y], i) => acc | (g[y * n + x] << i), 0);
   const f1 = read(fm.fmt1), f2 = read(fm.fmt2);
   let best = null;
@@ -448,15 +524,21 @@ function decodeGrid(g, n) {
     const c = fmtBits(d >> 3, d & 7), dist = Math.min(popcount(c ^ f1), popcount(c ^ f2));
     if (!best || dist < best.dist) best = {d, dist, c};
   }
-  if (best.dist > 3) throw new Error("format info unreadable");
-  const e = ECL_BY_FB[best.d >> 3], mask = best.d & 7;
-  const order = zigzag(fm), un = Uint8Array.from(g);
-  for (const idx of order) if (MASKS[mask](idx % n, Math.floor(idx / n))) un[idx] ^= 1;
-  const raw = Math.floor(rawModules(v) / 8), rawCw = [];
+  return {f1, best, ecl: ECL_BY_FB[best.d >> 3], mask: best.d & 7};
+}
+// Read a grid of dark/light squares back into text, keeping every intermediate step.
+function decodeGrid(sampled, n) {
+  const v = (n - 17) / 4;
+  if (!Number.isInteger(v) || v < 1 || v > 40) throw new Error("bad grid size");
+  const fm = buildFM(v), {f1, best, ecl: e, mask} = readFormat(sampled, n, fm);
+  if (best.dist > 3) throw new Error("the settings label (format bits) was unreadable");
+  const order = zigzag(fm), unSampled = Uint8Array.from(sampled);
+  for (const idx of order) if (MASKS[mask](idx % n, Math.floor(idx / n))) unSampled[idx] ^= 1;
+  const raw = Math.floor(rawModules(v) / 8), readCw = [];
   for (let i = 0; i < raw; i++) {
     let b = 0;
-    for (let k = 0; k < 8; k++) b = (b << 1) | un[order[i * 8 + k]];
-    rawCw.push(b);
+    for (let k = 0; k < 8; k++) b = (b << 1) | unSampled[order[i * 8 + k]];
+    readCw.push(b);
   }
   const o = ECL[e].ord, nb = NUM_BLOCKS[o][v], be = ECC_PER_BLOCK[o][v];
   const nShort = nb - raw % nb, shortLen = Math.floor(raw / nb);
@@ -471,6 +553,29 @@ function decodeGrid(g, n) {
       k++;
     }
   }
+  // Fix misread bytes in each block, then redraw a clean grid from the fixed bytes.
+  const rawCw = readCw.slice();
+  let fixedBytes = 0;
+  bd.forEach((b, bi) => {
+    const idxs = b.data.concat(b.ecc), msg = idxs.map((i) => readCw[i]), fixed = rsCorrect(msg, be);
+    if (!fixed) throw new Error(`block ${bi + 1} had too many misread squares to fix`);
+    fixed.forEach((val, j) => { if (val !== msg[j]) { rawCw[idxs[j]] = val; fixedBytes++; } });
+  });
+  const un = Uint8Array.from(fm.val);
+  order.forEach((idx, i) => { un[idx] = i < raw * 8 ? (rawCw[i >> 3] >> (7 - (i & 7))) & 1 : 0; });
+  for (let i = 0; i < 15; i++) {
+    const bit = (best.c >>> i) & 1, [x1, y1] = fm.fmt1[i], [x2, y2] = fm.fmt2[i];
+    un[y1 * n + x1] = bit;
+    un[y2 * n + x2] = bit;
+  }
+  if (v >= 7) {
+    const vb = verBits(v);
+    fm.verPos.forEach((pp, i) => { for (const [x, y] of pp) un[y * n + x] = (vb >>> i) & 1; });
+  }
+  const g = Uint8Array.from(un);
+  for (const idx of order) if (MASKS[mask](idx % n, Math.floor(idx / n))) g[idx] ^= 1;
+  const misread = [];
+  for (let i = 0; i < n * n; i++) if (g[i] !== sampled[i]) misread.push(i);
   const dataIdx = bd.flatMap((b) => b.data);
   const bitCell = [], bits = [];
   for (const ri of dataIdx) {
@@ -533,7 +638,7 @@ function decodeGrid(g, n) {
   return {
     v, n, fm, ecl: e, mask, masked: g, unmasked: un, order, raw, rawCw, info, nb, be,
     dataIdx, bitCell, bits, segs, text, dataEnd: p,
-    fmtRaw1: f1, fmtCode: best.c, fmtFixed: best.dist > 0
+    fmtRaw1: f1, fmtCode: best.c, fmtFixed: best.dist > 0, misread, fixedBytes
   };
 }
 
@@ -579,7 +684,20 @@ function sampleGrid(img, corners, n) {
   }
   const sorted = Array.from(lums).sort((a, b) => a - b);
   const threshold = (sorted[Math.floor(n * n * 0.1)] + sorted[Math.floor(n * n * 0.9)]) / 2;
-  return Uint8Array.from(lums, (l) => (l < threshold ? 1 : 0));
+  const global = Uint8Array.from(lums, (l) => (l < threshold ? 1 : 0));
+  // Local version: compare each square to the average brightness around it, which copes with
+  // glare or a shadow across part of the code.
+  const r = Math.max(3, Math.round(n / 10)), local = new Uint8Array(n * n);
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      let sum = 0, cnt = 0;
+      for (let yy = Math.max(0, y - r); yy <= Math.min(n - 1, y + r); yy++) {
+        for (let xx = Math.max(0, x - r); xx <= Math.min(n - 1, x + r); xx++) { sum += lums[yy * n + xx]; cnt++; }
+      }
+      local[y * n + x] = lums[y * n + x] < (sum / cnt + threshold) / 2 ? 1 : 0;
+    }
+  }
+  return [global, local];
 }
 function warpPhoto(img, corners, n, size = 520) {
   const H = homography(corners), c = document.createElement("canvas");
@@ -785,7 +903,7 @@ const STEPS = [
     setText("The camera spots it", s === "camera"
       ? "Your camera found the code, figured out where its corners are, and flattened it into a perfect square. Now it checks every little square: <b>dark or light?</b>"
       : s === "rebuilt"
-        ? "The camera read your code, but my square-by-square sampler misjudged a few squares, so this is a clean rebuild of the same message with the same settings. Same idea from here on."
+        ? `The camera read your code, but this page couldn't decode the photo square by square (${esc(D.failReason || "unknown reason")}), so this is a rebuild of the same message with the same size, backup level, and mask. It usually matches your code exactly.`
         : "Here's a QR code holding your text. A phone sees this as a photo, finds the corners, flattens it, then checks every square: <b>dark or light?</b>");
     detail(`<div class="stats">
       <div class="stat"><b>${D.n}×${D.n}</b><span>grid</span></div>
@@ -803,6 +921,17 @@ const STEPS = [
     }
     cap(`A <span class="k">${D.n}×${D.n}</span> grid = <span class="k">${(D.n * D.n).toLocaleString()}</span> squares, each one dark or light`);
     await sleep(1200);
+    const miss = D.misread || [];
+    if (s === "camera" && miss.length) {
+      for (const i of miss) V.tint.set(i, tint(355, 90));
+      const [mx, my] = centroid(miss);
+      label(mx, my, `misread ×${miss.length}`, "#d6304e");
+      cap(`Your camera misread <span class="k">${miss.length}</span> square${miss.length > 1 ? "s" : ""} (red). The backup bytes fixed ${miss.length > 1 ? "them" : "it"}, see step 8.`);
+      await sleep(2600);
+    } else if (s === "camera") {
+      cap("Every square read cleanly from your photo ✓");
+      await sleep(1200);
+    }
   }},
   {name: "Bits", async run() {
     setText("It's just 1s and 0s", `To a computer this is a grid of ${D.n * D.n} squares. <b>Dark = 1, light = 0.</b> That's the whole alphabet. Everything else is about agreeing on <b>which squares to read, in what order, and what the numbers mean.</b>`);
@@ -969,7 +1098,7 @@ const STEPS = [
   }},
   {name: "Backup", async run() {
     const ecc = D.be * D.nb, dat = D.raw - ecc;
-    setText("Message bytes vs. backup bytes", `Of the ${D.raw} bytes, <b>${dat} carry the message</b> (blue) and <b>${ecc} are backup</b> (orange). The backup bytes are <b>Reed-Solomon</b> error correction: math computed from the message bytes, so if some squares get scratched, smudged, or covered by a logo, the scanner can solve for what's missing (like a sudoku with extra clues). Level ${D.ecl} can rebuild roughly ${ECL[D.ecl].pct}% of the code.${D.nb > 1 ? ` This code splits its bytes into <b>${D.nb} blocks</b> and shuffles them together, so one big smudge damages a little of each block instead of wiping out one.` : ""}`);
+    setText("Message bytes vs. backup bytes", `Of the ${D.raw} bytes, <b>${dat} carry the message</b> (blue) and <b>${ecc} are backup</b> (orange). The backup bytes are <b>Reed-Solomon</b> error correction: math computed from the message bytes, so if some squares get scratched, smudged, or covered by a logo, the scanner can solve for what's missing (like a sudoku with extra clues). Level ${D.ecl} can rebuild roughly ${ECL[D.ecl].pct}% of the code.${D.source === "camera" && D.fixedBytes ? ` <b>On your scan, ${D.fixedBytes} byte${D.fixedBytes > 1 ? "s" : ""} came in wrong and got rebuilt exactly this way.</b>` : ""}${D.nb > 1 ? ` This code splits its bytes into <b>${D.nb} blocks</b> and shuffles them together, so one big smudge damages a little of each block instead of wiping out one.` : ""}`);
     V.grid = D.unmasked;
     V.focus = new Set(D.order);
     D.order.forEach((idx, i) => {
@@ -1135,19 +1264,35 @@ function fromImage(img, code) {
   const loc = code.location;
   const corners = [loc.topLeftCorner, loc.topRightCorner, loc.bottomRightCorner, loc.bottomLeftCorner];
   const n = code.version ? code.version * 4 + 17 : null;
+  let reason = "the reader didn't report the code's size";
   if (n) {
+    let best = null;
+    for (const g of sampleGrid(img, corners, n)) {
+      try {
+        const d = decodeGrid(g, n);
+        if (d.text !== code.data) { reason = "the fixed-up message didn't match"; continue; }
+        if (!best || d.misread.length < best.misread.length) best = d;
+      } catch (err) {
+        reason = err.message;
+      }
+    }
+    if (best) { start(best, "camera", warpPhoto(img, corners, n)); return; }
+    // Last resort: rebuild with the same size, backup level, and mask the scanned code uses,
+    // which usually reproduces the exact same pattern.
     try {
-      const g = sampleGrid(img, corners, n), d = decodeGrid(g, n);
-      if (d.text === code.data) { start(d, "camera", warpPhoto(img, corners, n)); return; }
-      const enc = encode(code.data, d.ecl);
-      start(decodeGrid(enc.grid, enc.n), "rebuilt");
+      const fmt = readFormat(sampleGrid(img, corners, n)[0], n, buildFM(code.version));
+      const enc = encode(code.data, fmt.ecl, {version: code.version, mask: fmt.mask});
+      const d = decodeGrid(enc.grid, enc.n);
+      d.failReason = reason;
+      start(d, "rebuilt", warpPhoto(img, corners, n));
       return;
     } catch (err) {
-      console.warn("sampling failed, rebuilding", err);
+      console.warn("rebuild with scanned settings failed", err);
     }
   }
-  const enc = encode(code.data, "M");
-  start(decodeGrid(enc.grid, enc.n), "rebuilt");
+  const enc = encode(code.data, "M"), d = decodeGrid(enc.grid, enc.n);
+  d.failReason = reason;
+  start(d, "rebuilt");
 }
 let stream = null;
 function stopCamera() {
@@ -1174,7 +1319,7 @@ async function startCamera() {
   const tick = () => {
     if (!stream) return;
     if (vid.readyState >= 2) {
-      const sc = Math.min(1, 800 / vid.videoWidth);
+      const sc = Math.min(1, 1280 / vid.videoWidth);
       c.width = Math.round(vid.videoWidth * sc);
       c.height = Math.round(vid.videoHeight * sc);
       x.drawImage(vid, 0, 0, c.width, c.height);
