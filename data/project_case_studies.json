@@ -30,7 +30,7 @@
     {
       "project": "analysis",
       "tracked_files": 12,
-      "commits_touching_project": 15,
+      "commits_touching_project": 16,
       "top_extensions": [
         [
           ".csv",
@@ -57,7 +57,7 @@
     {
       "project": "apps",
       "tracked_files": 15,
-      "commits_touching_project": 24,
+      "commits_touching_project": 27,
       "top_extensions": [
         [
           ".json",
@@ -84,7 +84,7 @@
     {
       "project": "assets",
       "tracked_files": 1,
-      "commits_touching_project": 80,
+      "commits_touching_project": 82,
       "top_extensions": [
         [
           ".svg",
@@ -174,7 +174,7 @@
     {
       "project": "images",
       "tracked_files": 20,
-      "commits_touching_project": 197,
+      "commits_touching_project": 200,
       "top_extensions": [
         [
           ".jpg",
@@ -197,7 +197,7 @@
     {
       "project": "movie-ranker",
       "tracked_files": 36,
-      "commits_touching_project": 32,
+      "commits_touching_project": 33,
       "top_extensions": [
         [
           ".ts",
@@ -232,6 +232,17 @@
         ],
         [
           ".py",
+          1
+        ]
+      ]
+    },
+    {
+      "project": "qr-xray",
+      "tracked_files": 1,
+      "commits_touching_project": 1,
+      "top_extensions": [
+        [
+          ".html",
           1
         ]
       ]
