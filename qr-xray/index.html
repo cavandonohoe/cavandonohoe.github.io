@@ -1276,9 +1276,7 @@ const STEPS = [
     cap(`✅ <span style="font-weight:800">${esc(D.text.length > 60 ? D.text.slice(0, 60) + "…" : D.text)}</span>`);
     detail(`<div class="note">The message:</div><div class="out">${esc(D.text)}</div>
       ${isUrl ? `<p class="note"><a href="${esc(D.text.trim())}" target="_blank" rel="noopener noreferrer">Open link</a></p>` : ""}
-      <h3 style="margin:16px 0 4px">So can a QR code be a picture?</h3>
-      <p class="note" style="font-size:14px;color:#cfd4de">Almost never directly. The biggest QR code (version 40, 177×177) holds about <b>2,900 bytes</b>, and one phone photo is around <b>3,000,000</b>. When scanning a QR "shows a picture", the code holds a <b>link</b>, and your phone downloads the picture from the internet. A tiny black-and-white icon could technically be packed in as raw bytes, but no phone would know to display it.</p>
-      <p class="note" style="font-size:14px;color:#cfd4de">The pictures you see <i>on</i> QR codes (logos in the middle) work because of those backup bytes: the logo destroys some squares and error correction rebuilds them. Next step tests exactly that.</p>`);
+      <p class="note" style="margin-top:14px">Next: how much of the code can you cover up before it stops scanning?</p>`);
   }},
   {name: "Damage", async run() {
     V.grid = D.masked;
