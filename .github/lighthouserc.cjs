@@ -11,17 +11,23 @@
 //        LHCI_BASE_URL = https://cavandonohoe.github.io/pr-<n>
 //      The workflow waits for the preview to be live, then audits the real URL.
 //
-// The set of pages audited is identical in both modes.
+// Pages: LHCI_PAGES (space-separated site paths) when set, which the PR mode
+// uses to audit just the pages a PR changes; otherwise the default set below.
+// Keep the default set in sync with default_pages in
+// .github/scripts/site-changed.sh.
 
 const baseUrl = process.env.LHCI_BASE_URL || "http://localhost:4567";
 
-const pages = [
+const defaultPages = [
   "/index.html",
   "/about.html",
   "/cv.html",
   "/best_picture_nominees.html",
   "/sp500.html"
 ];
+
+const envPages = (process.env.LHCI_PAGES || "").split(/\s+/).filter(Boolean);
+const pages = envPages.length ? envPages : defaultPages;
 
 module.exports = {
   ci: {

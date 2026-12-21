@@ -227,6 +227,10 @@ jobs:
         with:
           name: site
           path: _site
+      # Lighthouse waits for this to match the PR head, so it never audits the
+      # previous push's preview.
+      - name: Stamp preview with the PR head SHA
+        run: echo "${{ github.event.pull_request.head.sha }}" > _site/preview-sha.txt
       - name: Publish PR preview folder
         if: ${{ steps.pr.outputs.open == 'true' }}
         uses: peaceiris/actions-gh-pages@v4
