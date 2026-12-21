@@ -92,6 +92,17 @@ source_url <- paste0(
   touch-action: pan-y !important;
 }
 .plotly.html-widget { max-width: 100%; }
+.imdb-episode-card {
+  position: absolute; left: 0; right: 0; z-index: 10;
+  max-height: 60vh; overflow-y: auto; padding: 10px 34px 10px 12px;
+  background: var(--card-bg, #fff); color: var(--text-color, #222);
+  border: 1px solid var(--card-border, #ccc); border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); font-size: 13px; line-height: 1.45;
+}
+.imdb-episode-card button {
+  position: absolute; top: 4px; right: 6px; border: 0; background: none;
+  font-size: 22px; line-height: 1; color: inherit;
+}
 </style>
 
 Some shows have an episode that everyone seems to agree is extraordinary. How rare is that?
@@ -131,7 +142,7 @@ I haven't verified today's Top 250 membership because IMDb's live chart blocked 
 
 This is an episode count, so longer shows have more chances to qualify. It is not a ranking of overall show quality.
 The labels show each count and its series-vote total; the full searchable table follows.
-Hover over a bar (or tap it on a phone) to list that show's exceptional episodes.
+Hover over a bar (on a phone, tap a bar or show name) to list that show's exceptional episodes.
 On phones, labels sit above thicker bars that use the available chart width.
 
 ```{r leaderboard-chart}
@@ -204,7 +215,7 @@ DT::datatable(show_table, rownames = FALSE, extensions = c("Buttons", "Responsiv
 This view divides the primary exceptional-episode count by the show's total episode count.
 Short shows can rank highly with only a few standout episodes. The labels show the numerator, denominator,
 percentage, and how many of the show's episodes have a rating.
-Hover over a bar to list the episodes.
+Hover over a bar (on a phone, tap a bar or show name) to list the episodes.
 Shows without an exceptional episode are omitted from this chart and remain in the full table above.
 
 ```{r percentage-chart}
