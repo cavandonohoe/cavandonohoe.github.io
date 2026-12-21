@@ -217,7 +217,7 @@ run instead of landing on `main`.
   artifact after each successful main build. The PR audit is skipped
   when no site files changed, covers the pages the PR changed (plus a
   default set when shared files change), and waits for the preview of
-  the PR's latest commit.
+  the PR’s latest commit.
 - `repo-size.yml` – weekly + on-PR repo-size report.
 - `scheduled-failure-alert.yml` – opens an issue when a scheduled
   workflow fails and closes it on the next green run.
@@ -264,8 +264,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,690 commits from Dec 2020 to Dec 2026 (725 by me, 965 by scheduled
-bots), touching 3,996,073 lines in total.*
+*1,693 commits from Dec 2020 to Dec 2026 (726 by me, 967 by scheduled
+bots), touching 3,996,201 lines in total.*
 
 ## Setup and Local Development
 
