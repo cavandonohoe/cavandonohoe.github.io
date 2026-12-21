@@ -80,6 +80,15 @@ def validate(directory, previous=None):
     return len(series), len(primary)
 
 
+def load_readme_module():
+    import importlib.util
+    path = pathlib.Path(__file__).resolve().parent / 'readme.py'
+    spec = importlib.util.spec_from_file_location('imdb_readme', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data-dir', type=pathlib.Path, help='Reuse local inputs instead of downloading')
@@ -103,6 +112,9 @@ def main():
         output.mkdir(parents=True, exist_ok=True)
         for name in FILES:
             (output / name).write_bytes((results / name).read_bytes())
+        if not args.output_dir:
+            readme = load_readme_module()
+            readme.update(ROOT / 'README.md', output)
         print('Validated shows / primary episodes:', counts)
         print('Snapshot saved to:', output)
 

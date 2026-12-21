@@ -23,6 +23,7 @@ def load_module(name):
 
 refresh = load_module('refresh')
 download = load_module('download')
+readme = load_module('readme')
 
 
 class RefreshTests(unittest.TestCase):
@@ -165,6 +166,37 @@ class RefreshTests(unittest.TestCase):
         warning = download.date_mismatch_warning(download.source_dates(self.inputs))
         self.assertIn('title.ratings 2026-10-07', warning)
 
+
+    def test_readme_tables_follow_results(self):
+        file = self.root / 'README.md'
+        file.write_text(f'Intro\n{readme.BEGIN}\nstale\n{readme.END}\nOutro\n')
+        self.assertTrue(readme.update(file, self.results))
+        text = file.read_text()
+        self.assertNotIn('stale', text)
+        self.assertTrue(text.startswith('Intro\n') and text.endswith('Outro\n'))
+        self.assertIn('**2 shows** are eligible', text)
+        self.assertIn('| **≥5,000 (primary)** | **1** | **50.00%** | **1** |', text)
+        self.assertIn('| A | 1 |', text)
+        self.assertFalse(readme.update(file, self.results))  # Second run is a no-op.
+
+    def test_published_refresh_updates_readme(self):
+        published = self.root / 'published'
+        published.mkdir()
+        (published / 'README.md').write_text(f'{readme.BEGIN}\nstale\n{readme.END}\n')
+
+        def analyze(command, **kwargs):
+            shutil.copytree(self.results, pathlib.Path(command[command.index('--output-dir') + 1]))
+
+        with mock.patch.object(refresh, 'ROOT', published), mock.patch.object(sys, 'argv',
+                ['refresh.py', '--data-dir', str(self.inputs)]), mock.patch.object(refresh.subprocess, 'run', analyze):
+            refresh.main()
+        self.assertIn('**2 shows** are eligible', (published / 'README.md').read_text())
+
+    def test_readme_without_markers_is_rejected(self):
+        file = self.root / 'README.md'
+        file.write_text('No markers\n')
+        with self.assertRaisesRegex(ValueError, 'markers'):
+            readme.update(file, self.results)
 
 if __name__ == '__main__':
     unittest.main()
