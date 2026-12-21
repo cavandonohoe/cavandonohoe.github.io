@@ -195,3 +195,5 @@ A few things worth knowing before you take any of this personally:
 The episode data refreshes automatically from IMDb, so these numbers move on their own. The
 metric code lives in `scripts/tv_decline_metrics.R` and has tests, in case you want to argue
 with the arithmetic rather than the conclusions.
+
+<!-- temp: lighthouse test 1 -->
