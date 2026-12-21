@@ -18,9 +18,10 @@ header span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden
 main{flex:1;min-height:0;display:flex;gap:18px;padding:14px 18px}
 .left{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .stage{position:relative;flex:none;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px #0008}
+body.picking .stage{background:transparent;box-shadow:none;border-radius:0}
+body.picking #caption{display:none}
 #caption{flex:none;height:52px;width:100%;max-width:900px;display:flex;align-items:center;justify-content:center;
-  background:#000;border:1px solid var(--line);border-radius:12px;padding:0 14px;text-align:center;
-  font-size:clamp(14px,1.9vmin,19px);font-weight:600;color:#fff;overflow:hidden}
+  padding:0 14px;text-align:center;font-size:clamp(14px,1.9vmin,19px);font-weight:600;color:#fff;overflow:hidden}
 #caption .mono{color:#9fd0ff}
 #caption .k{color:#ffd166}
 #caption:empty::before{content:"Captions show up here as it decodes";color:#5c6474;font-weight:500}
@@ -28,13 +29,13 @@ main{flex:1;min-height:0;display:flex;gap:18px;padding:14px 18px}
   header span{display:none}
   main{flex-direction:column;padding:8px;gap:8px}
   .left{flex:none;height:min(100vw,56dvh);gap:6px}
-  #caption{height:44px;font-size:14px;padding:0 8px}
+  #caption{height:44px;font-size:14px;padding:0 4px}
   .side{width:auto!important;flex:1 1 0!important;min-height:0;gap:6px!important;
     overflow-y:auto;overscroll-behavior:contain}
   #detail{flex:none!important;overflow:visible!important}
-  .controls{position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 16px var(--bg)}
+  .controls{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:8px 0 2px!important;box-shadow:0 -10px 14px var(--bg)}
   .controls button{padding:7px 10px}
-  .panel{padding:10px 12px!important;border-radius:12px!important}
+  .panel{padding:0 2px!important}
   #stepTitle{font-size:17px!important;margin:0 0 4px!important}
   #stepText{font-size:13px}
   .intro{padding:16px!important;gap:10px!important}
@@ -42,8 +43,9 @@ main{flex:1;min-height:0;display:flex;gap:18px;padding:14px 18px}
   .intro p{font-size:14px}
   .intro .row{gap:8px}
   .intro .row > button,.intro .row > .btn{flex:1;text-align:center}
+  .eclpick{font-size:13px}
   .intro input[type=text]{min-width:0;flex-basis:100%}
-  body.picking .side,body.picking #caption{display:none}
+  body.picking .side{display:none}
   body.picking .left{flex:1 1 auto;height:auto}
 }
 #cv{width:100%;height:100%;display:block}
@@ -56,8 +58,9 @@ main{flex:1;min-height:0;display:flex;gap:18px;padding:14px 18px}
 #tapIcon.flash{animation:tapflash .6s ease-out}
 @keyframes tapflash{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
 #scanHint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 6px #000;display:none}
-.intro{position:absolute;inset:0;background:var(--panel);display:flex;flex-direction:column;justify-content:safe center;gap:16px;padding:32px;overflow-y:auto}
+.intro{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:32px;overflow-y:auto}
 .intro h2{margin:0 0 4px;font-size:26px}
+.intro > *{width:100%;max-width:520px}
 .intro p{margin:0;color:var(--muted)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 button,.btn{background:#232836;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer}
@@ -67,9 +70,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 input[type=text],select{background:#0f1218;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
 input[type=text]{flex:1;min-width:180px}
 input::placeholder{color:#6b7385}
+.eclpick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
+.intro p.hint{margin:-6px 0 0;font-size:12.5px;color:var(--muted)}
 .intro p.or{margin:4px 0 -6px;font-size:13px;color:var(--muted)}
-.side{width:430px;flex:none;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;flex:none}
+.side{width:430px;flex:none;display:flex;flex-direction:column;gap:22px;min-width:0;min-height:0}
+.panel{padding:0 4px;flex:none}
 #stepNum{color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
 #stepTitle{margin:2px 0 6px;font-size:20px}
 #stepText{margin:0;color:#cfd4de;font-size:14px}
@@ -82,9 +87,8 @@ input::placeholder{color:#6b7385}
 #dots button.on{background:var(--accent)}
 #dots button.done{background:#3d5f86}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#0f1218;border-radius:10px;padding:10px;text-align:center}
-.stat b{display:block;font-size:19px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stat b{display:block;font-size:22px}
 .stat span{color:var(--muted);font-size:12px}
 .tape{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.8;word-break:break-all;color:#cfd4de}
 .tape i{font-style:normal;margin-right:8px;padding:1px 4px;border-radius:4px}
@@ -93,10 +97,10 @@ input::placeholder{color:#6b7385}
 .bit.b0{background:#0f1218;color:#8a93a3;border:1px solid var(--line)}
 .pv{display:flex}
 .pv span{display:inline-block;width:24px;margin:1px;text-align:center;font-size:10px;color:var(--muted)}
-.card{background:#0f1218;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.card{margin-bottom:10px}
 .eq{margin-top:6px;font-size:15px}
 .ch{display:inline-block;min-width:1.6em;text-align:center;font-size:26px;font-weight:800;color:#fff;background:#2a3550;border-radius:8px;padding:0 8px;vertical-align:middle}
-.out{font-size:19px;font-weight:700;word-break:break-word;background:#0f1218;border-radius:10px;padding:10px 14px;min-height:1.6em}
+.out{font-size:22px;font-weight:700;word-break:break-word;min-height:1.6em}
 .out .cur{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -137,14 +141,19 @@ a{color:var(--accent)}
       <p class="or">or make your own QR code</p>
       <div class="row">
         <input type="text" id="txt" placeholder="Type your own message" aria-label="Your message" maxlength="1200">
-        <select id="ecl" title="Error correction level">
-          <option value="L">L (7%)</option>
-          <option value="M" selected>M (15%)</option>
-          <option value="Q">Q (25%)</option>
-          <option value="H">H (30%)</option>
-        </select>
+      </div>
+      <div class="row">
+        <label class="eclpick">Damage protection
+          <select id="ecl">
+            <option value="L">Low (L)</option>
+            <option value="M" selected>Medium (M)</option>
+            <option value="Q">High (Q)</option>
+            <option value="H">Max (H)</option>
+          </select>
+        </label>
         <button id="makeBtn">Make + decode</button>
       </div>
+      <p class="hint" id="eclHint"></p>
       <p id="introMsg" class="note"></p>
     </div>
   </div>
@@ -784,7 +793,13 @@ function fitCanvas() {
   const left = document.getElementById("left"), capH = document.getElementById("caption").offsetHeight + 10;
   const s = Math.max(200, Math.floor(Math.min(left.clientWidth, left.clientHeight - capH)));
   const stage = document.getElementById("stage");
-  stage.style.width = stage.style.height = s + "px";
+  if (document.body.classList.contains("picking")) {
+    // The start screen isn't a QR code, so let it use the whole area instead of a square.
+    stage.style.width = left.clientWidth + "px";
+    stage.style.height = left.clientHeight + "px";
+  } else {
+    stage.style.width = stage.style.height = s + "px";
+  }
   const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   cv.width = Math.round(r.width * dpr);
   cv.height = Math.round(r.height * dpr);
@@ -1063,11 +1078,11 @@ const STEPS = [
     V.cursor = null;
     label(4.5, 10.3, "settings", "#1f6fd1");
     await sleep(500);
-    cap(`Unscramble with XOR → backup level <span class="k">${e}</span> (~${ECL[e].pct}%), mask <span class="k">#${D.mask}</span>`);
+    cap(`Unscramble with XOR → <span class="k">${ECL_NAME[e]}</span> damage protection (~${ECL[e].pct}%), mask <span class="k">#${D.mask}</span>`);
     for (const [x, y] of f.fmt2) V.tint.set(y * D.n + x, softTint(212));
     const b = (x, len) => x.toString(2).padStart(len, "0");
     const rows = Object.entries(ECL).map(([k, o]) =>
-      `<tr class="${k === e ? "hi" : ""}"><td>${b(o.fb, 2)}</td><td>${k}</td><td>~${o.pct}% can be damaged and still read</td></tr>`).join("");
+      `<tr class="${k === e ? "hi" : ""}"><td>${b(o.fb, 2)}</td><td>${ECL_NAME[k]} (${k})</td><td>~${o.pct}% can be damaged and still read</td></tr>`).join("");
     detail(`<div class="mono" style="font-size:13px;line-height:2">
       read&nbsp;&nbsp;&nbsp;${bitsHtml(b(D.fmtCode, 15))}<br>
       XOR&nbsp;&nbsp;&nbsp;&nbsp;${bitsHtml("101010000010010")}<br>
@@ -1136,7 +1151,7 @@ const STEPS = [
   }},
   {name: "Backup", async run() {
     const ecc = D.be * D.nb, dat = D.raw - ecc;
-    setText("Message bytes vs. backup bytes", `Of the ${D.raw} bytes, <b>${dat} carry the message</b> (blue) and <b>${ecc} are backup</b> (orange). The backup bytes are <b>Reed-Solomon</b> error correction: math computed from the message bytes, so if some squares get scratched, smudged, or covered by a logo, the scanner can solve for what's missing (like a sudoku with extra clues). Level ${D.ecl} can rebuild roughly ${ECL[D.ecl].pct}% of the code.${D.source === "camera" && D.fixedBytes ? ` <b>On your scan, ${D.fixedBytes} byte${D.fixedBytes > 1 ? "s" : ""} came in wrong and got rebuilt exactly this way.</b>` : ""}${D.nb > 1 ? ` This code splits its bytes into <b>${D.nb} blocks</b> and shuffles them together, so one big smudge damages a little of each block instead of wiping out one.` : ""}`);
+    setText("Message bytes vs. backup bytes", `Of the ${D.raw} bytes, <b>${dat} carry the message</b> (blue) and <b>${ecc} are backup</b> (orange). The backup bytes are <b>Reed-Solomon</b> error correction: math computed from the message bytes, so if some squares get scratched, smudged, or covered by a logo, the scanner can solve for what's missing (like a sudoku with extra clues). ${ECL_NAME[D.ecl]} (${D.ecl}) protection can rebuild roughly ${ECL[D.ecl].pct}% of the code.${D.source === "camera" && D.fixedBytes ? ` <b>On your scan, ${D.fixedBytes} byte${D.fixedBytes > 1 ? "s" : ""} came in wrong and got rebuilt exactly this way.</b>` : ""}${D.nb > 1 ? ` This code splits its bytes into <b>${D.nb} blocks</b> and shuffles them together, so one big smudge damages a little of each block instead of wiping out one.` : ""}`);
     V.grid = D.unmasked;
     V.focus = new Set(D.order);
     D.order.forEach((idx, i) => {
@@ -1250,8 +1265,8 @@ const STEPS = [
   }},
   {name: "Damage", async run() {
     V.grid = D.masked;
-    setText("How much can you cover up?", `Let's slap a sticker on the middle and grow it until a real QR reader (the open-source <b>jsQR</b> library, nothing from this page) fails. This code is level <b>${D.ecl}</b>; when it's done, try the other levels.`);
-    const btns = () => `<div class="row" style="margin-top:10px">${Object.keys(ECL).map((k) => `<button data-ecl="${k}" ${k === D.ecl ? 'class="primary"' : ""}>Level ${k}</button>`).join("")}</div>`;
+    setText("How much can you cover up?", `Let's slap a sticker on the middle and grow it until a real QR reader (the open-source <b>jsQR</b> library, nothing from this page) fails. This code has <b>${ECL_NAME[D.ecl]} (${D.ecl})</b> damage protection; when it's done, try the others.`);
+    const btns = () => `<div class="row" style="margin-top:10px">${Object.keys(ECL).map((k) => `<button data-ecl="${k}" ${k === D.ecl ? 'class="primary"' : ""}>${ECL_NAME[k]} (${k})</button>`).join("")}</div>`;
     if (typeof jsQR !== "function") { detail(`<p class="note">jsQR didn't load (offline?), so the live damage test is unavailable.</p>`); return; }
     const n = D.n, q = 4, s = 6, W = (n + 2 * q) * s, c = document.createElement("canvas");
     c.width = c.height = W;
@@ -1274,9 +1289,9 @@ const STEPS = [
       lastOk = pct;
       await sleep(pct < 10 ? 380 : 240);
     }
-    cap(`Level <span class="k">${D.ecl}</span> survived <span class="k">${Math.max(0, lastOk)}%</span> covered. Try another level →`);
-    detail(`<div>Level <b>${D.ecl}</b> survived about <b>${Math.max(0, lastOk)}%</b> covered. Try another level:</div>${btns()}
-      <p class="note">That's less than the advertised ${ECL[D.ecl].pct}% because the sticker also eats some of the bookkeeping squares in the middle. Designers who put logos on QR codes pick level H for this reason.</p>`);
+    cap(`<span class="k">${ECL_NAME[D.ecl]}</span> protection survived <span class="k">${Math.max(0, lastOk)}%</span> covered. Try another level →`);
+    detail(`<div><b>${ECL_NAME[D.ecl]} (${D.ecl})</b> protection survived about <b>${Math.max(0, lastOk)}%</b> covered. Try another:</div>${btns()}
+      <p class="note">That's less than the advertised ${ECL[D.ecl].pct}% because the sticker also eats some of the bookkeeping squares in the middle. Designers who put logos on QR codes pick Max (H) for this reason.</p>`);
   }}
 ];
 
@@ -1402,6 +1417,13 @@ $("makeBtn").onclick = () => {
 };
 $("txt").addEventListener("keydown", (ev) => { if (ev.key === "Enter") $("makeBtn").click(); });
 $("txt").addEventListener("input", () => { $("introMsg").textContent = ""; });
+const ECL_NAME = {L: "Low", M: "Medium", Q: "High", H: "Max"};
+function eclHint() {
+  const e = $("ecl").value;
+  $("eclHint").textContent = `${ECL_NAME[e]}: about ${ECL[e].pct}% of the code can get scratched or covered and still scan. More protection makes the code bigger.`;
+}
+$("ecl").addEventListener("change", eclHint);
+eclHint();
 $("prevBtn").onclick = () => { setPaused(false); goto(cur - 1); };
 $("nextBtn").onclick = () => { setPaused(false); goto(cur + 1); };
 $("playBtn").onclick = () => setPaused(!paused);
