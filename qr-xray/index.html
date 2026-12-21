@@ -44,6 +44,8 @@ body.picking #caption{display:none}
   .intro .row{gap:8px}
   .intro .row > button,.intro .row > .btn{flex:1;text-align:center}
   .eclpick{font-size:13px}
+  .bit{width:19px!important;font-size:12px;margin:.5px!important;padding:1px 0!important}
+  .pv span{width:19px!important;margin:.5px!important}
   .intro input[type=text]{min-width:0;flex-basis:100%}
   body.picking .side{display:none}
   body.picking .left{flex:1 1 auto;height:auto}
@@ -1058,11 +1060,17 @@ const STEPS = [
     }
     label(8.5, D.n - 8 + 2, "always dark", "#c2561c");
     cap("Plus one square that is <span class=\"k\">always dark</span>" + (D.v >= 7 ? ", and two version blocks (purple)" : ""));
-    await sleep(1400);
+    detail(`<p style="margin:0"><b>Why is one square always dark?</b> The QR standard says every code
+      must have it, and it holds no data. The standard never really says why. It sits in the same
+      column as the backup copy of the settings label (next step). That copy needs 15 squares,
+      split 8 and 7 between two corners, which leaves one spot in this column over, and the
+      standard locks that spot to dark. Either way, it's one more square a scanner can check
+      to confirm it's lined up right.</p>`);
+    await sleep(2400);
   }},
   {name: "Format", async run() {
     const e = D.ecl, raw = D.fmtCode ^ 0x5412;
-    setText("Reading the settings label", `Wrapped around the top-left corner (and copied by the other two, for safety) are 15 <b>format bits</b>. They answer two questions before anything else can be read: <b>how much backup data is there</b>, and <b>which "mask" was used</b> to scramble the pattern.`);
+    setText("Reading the settings label", `Wrapped around the top-left corner are 15 <b>settings bits</b>, with a backup copy split between the other two corners in case one gets smudged. The phone has to read these <b>before anything else</b>, because without them the rest of the code can't be made sense of.`);
     const f = D.fm, fs = new Set(f.fmt1.concat(f.fmt2).map(([x, y]) => y * D.n + x));
     V.focus = fs;
     let s = "";
@@ -1087,9 +1095,18 @@ const STEPS = [
       read&nbsp;&nbsp;&nbsp;${bitsHtml(b(D.fmtCode, 15))}<br>
       XOR&nbsp;&nbsp;&nbsp;&nbsp;${bitsHtml("101010000010010")}<br>
       result ${bitsHtml(b(raw, 15))}</div>
-      <p class="note">The fixed XOR pattern guarantees this strip is never all white. Then:
-      first 2 bits <b>${b(raw >> 13, 2)}</b> = error correction level, next 3 bits <b>${b((raw >> 10) & 7, 3)}</b> = mask #${D.mask}, last 10 = a checksum for these bits themselves.</p>
+      <p class="note">Step one: XOR with a fixed pattern. That pattern is baked in so this strip is
+      never all white (Medium protection with mask #0 would otherwise be all zeros).</p>
+      <p style="margin:12px 0 4px"><b class="mono">${b(raw >> 13, 2)}</b> &nbsp;<b>Damage protection: ${ECL_NAME[e]}.</b>
+      This says how many bytes are your message and how many are backup, and how they're split
+      into blocks. Without it, the phone can't tell where your message ends.</p>
       <table><tr><th>bits</th><th>level</th><th>backup</th></tr>${rows}</table>
+      <p style="margin:12px 0 4px"><b class="mono">${b((raw >> 10) & 7, 3)}</b> &nbsp;<b>Mask #${D.mask}</b> (of 8).
+      Which flip pattern was laid over the data (next step). The phone has to undo exactly this
+      one; guess wrong and every bit after this is garbage.</p>
+      <p style="margin:12px 0 4px"><b class="mono">${b(raw & 1023, 10)}</b> &nbsp;<b>A checksum for the label itself.</b>
+      There are only 32 valid labels (4 levels × 8 masks), designed to look very different from
+      each other, so if a couple of squares get misread the phone just picks the closest one.</p>
       ${D.fmtFixed ? '<p class="note">A couple of these squares were misread, but the checksum lets the scanner snap to the nearest valid pattern.</p>' : ""}`);
     await sleep(1500);
   }},
