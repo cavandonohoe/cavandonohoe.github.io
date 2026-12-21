@@ -134,9 +134,9 @@ manual is a click away on the Actions tab.
 - `pages-branch-previews.yml` – main deploy + per-PR preview deploy and
   cleanup. This is what publishes the site (pushes to the `gh-pages`
   branch). The preview comment lists every changed file with a link to
-  its rendered page (when there is one) and its diff. PRs that only touch
-  CI config, tests, docs or Python helpers skip the build and get the file
-  list without a preview.
+  its rendered page (when there is one) and its diff. PRs that only
+  touch CI config, tests, docs or Python helpers skip the build and get
+  the file list without a preview.
 - `pages-rmarkdown.yml` – daily safety-net build with DESCRIPTION /
   `library()` validation and gs4 guard checks. Does **not** deploy
   (deploy is owned by `pages-branch-previews.yml` to avoid Pages
@@ -262,8 +262,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,687 commits from Dec 2020 to Dec 2026 (724 by me, 963 by scheduled
-bots), touching 3,995,864 lines in total.*
+*1,690 commits from Dec 2020 to Dec 2026 (725 by me, 965 by scheduled
+bots), touching 3,996,073 lines in total.*
 
 ## Setup and Local Development
 
