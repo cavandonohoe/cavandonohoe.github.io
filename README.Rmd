@@ -117,7 +117,8 @@ manual is a click away on the Actions tab.
 
 ### Scheduled refreshes (commit to `main`)
 
-* `update_imdb_ratings.yml` -- weekly IMDb episode ratings refresh.
+* `update_imdb_ratings.yml` -- weekly IMDb episode ratings refresh (air
+  dates come from the TVmaze API).
 * `update_top1000_box_office.yml` -- monthly Best Picture + Top 1000
   box office refresh.
 * `update_top250_with_rt.yml` -- monthly Top 250 + Rotten Tomatoes

@@ -5,8 +5,9 @@
 # quick preview looks exactly like what the site will publish.
 
 # Build the ggplot heatmap for one show. episode_data needs season, episode,
-# title, rating (votes optional). When export_png is TRUE the PNG is written to
-# png_path, which defaults to imdb_rating_plot_files/<title slug>.png.
+# title, rating (votes, air_date, episode_year optional). When export_png is
+# TRUE the PNG is written to png_path, which defaults to
+# imdb_rating_plot_files/<title slug>.png.
 create_episode_plot <- function(episode_data, title, export_png = TRUE,
                                 png_width = 8, png_height = 6,
                                 png_path = episode_png_path(title)) {
@@ -18,6 +19,7 @@ create_episode_plot <- function(episode_data, title, export_png = TRUE,
         "S", stringr::str_pad(season, 2, pad = "0"),
         "E", stringr::str_pad(episode, 2, pad = "0"),
         " — ", title,
+        "\nAired: ", episode_air_label(episode_data),
         "\nRating: ", sprintf("%.1f", imdb_rating),
         if (!"votes" %in% names(episode_data)) "" else
           paste0("\nVotes: ", scales::comma(votes))
@@ -71,6 +73,30 @@ create_episode_plot <- function(episode_data, title, export_png = TRUE,
   }
 
   episode_plot
+}
+
+# Hover label for each episode's release date, e.g. "Jul 20, 2008". Uses the
+# air_date column (from TVmaze) and falls back to episode_year, then "unknown".
+episode_air_label <- function(episode_data) {
+  n <- nrow(episode_data)
+  air_date <- if ("air_date" %in% names(episode_data)) {
+    as.Date(episode_data$air_date)
+  } else {
+    as.Date(rep(NA, n))
+  }
+  year <- if ("episode_year" %in% names(episode_data)) {
+    as.character(episode_data$episode_year)
+  } else {
+    rep(NA_character_, n)
+  }
+  date_label <- paste0(
+    format(air_date, "%b "), as.integer(format(air_date, "%d")), format(air_date, ", %Y")
+  )
+  dplyr::case_when(
+    !is.na(air_date) ~ date_label,
+    !is.na(year) ~ year,
+    TRUE ~ "unknown"
+  )
 }
 
 # PNG path the site publishes for a show title (also the raw-pngs link target).
