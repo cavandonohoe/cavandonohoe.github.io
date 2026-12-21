@@ -69,6 +69,8 @@ Check out my website at <https://cavandonohoe.github.io>
   (Shiny)
 - [Detour
   Finder](https://cavandonohoe.github.io/detour-finder/index.html)
+- [QR X-ray: How a QR Code Becomes
+  Words](https://cavandonohoe.github.io/qr-xray/index.html)
 - [When Were Confederate Statues
   Erected?](https://cavandonohoe.github.io/confederate_statues.html)
 - [Animated Procedural
@@ -256,8 +258,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,668 commits from Dec 2020 to Dec 2026 (720 by me, 948 by scheduled
-bots), touching 3,919,014 lines in total.*
+*1,679 commits from Dec 2020 to Dec 2026 (720 by me, 959 by scheduled
+bots), touching 3,993,797 lines in total.*
 
 ## Setup and Local Development
 
@@ -371,9 +373,9 @@ Rscript tests/test_chase_parser.R
   AVCA pages
 - `apps/`: Self-contained Shiny apps (`podcast-dashboard/`,
   `streaming-history/`)
-- `movie-ranker/`, `detour-finder/`: side apps kept at the top level
-  (detour-finder is served at `/detour-finder/`; movie-ranker deploys
-  from its own root)
+- `movie-ranker/`, `detour-finder/`, `qr-xray/`: side apps kept at the
+  top level (detour-finder and qr-xray are served at `/detour-finder/`
+  and `/qr-xray/`; movie-ranker deploys from its own root)
 - `analysis/`, `projects/`: one-off analyses and generators
 - `docs/`: Contributor guide, Actions schedule, and runbooks
 - `tests/`: R and Python tests run by `test.yml`

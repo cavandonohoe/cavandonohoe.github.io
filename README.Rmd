@@ -57,6 +57,7 @@ Check out my website at [https://cavandonohoe.github.io](https://cavandonohoe.gi
 
 * [Saved Podcast Episodes](https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/) (Shiny)
 * [Detour Finder](https://cavandonohoe.github.io/detour-finder/index.html)
+* [QR X-ray: How a QR Code Becomes Words](https://cavandonohoe.github.io/qr-xray/index.html)
 * [When Were Confederate Statues Erected?](https://cavandonohoe.github.io/confederate_statues.html)
 * [Animated Procedural Maze](https://cavandonohoe.github.io/maze-art.html)
 * [Sierpinski Triangle](https://cavandonohoe.github.io/sierpinski_triangle.html)
@@ -538,9 +539,9 @@ Rscript tests/test_chase_parser.R
   AVCA pages
 - `apps/`: Self-contained Shiny apps (`podcast-dashboard/`,
   `streaming-history/`)
-- `movie-ranker/`, `detour-finder/`: side apps kept at the top level
-  (detour-finder is served at `/detour-finder/`; movie-ranker deploys
-  from its own root)
+- `movie-ranker/`, `detour-finder/`, `qr-xray/`: side apps kept at the
+  top level (detour-finder and qr-xray are served at `/detour-finder/`
+  and `/qr-xray/`; movie-ranker deploys from its own root)
 - `analysis/`, `projects/`: one-off analyses and generators
 - `docs/`: Contributor guide, Actions schedule, and runbooks
 - `tests/`: R and Python tests run by `test.yml`
