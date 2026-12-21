@@ -514,8 +514,8 @@ function decodeGrid(g, n) {
     } else if (t === "numeric") {
       let s = "";
       for (let i = 0; i < count; i += 3) {
-        const st = p, nd = Math.min(3, count - i), len = [0, 4, 7, 10][nd];
-        const val = rd(len), txt = String(val).padStart(nd, "0");
+        const st = p, numDigits = Math.min(3, count - i), len = [0, 4, 7, 10][numDigits];
+        const val = rd(len), txt = String(val).padStart(numDigits, "0");
         seg.items.push({start: st, len, value: val, text: txt});
         s += txt;
       }
@@ -576,8 +576,8 @@ function sampleGrid(img, corners, n) {
     }
   }
   const sorted = Array.from(lums).sort((a, b) => a - b);
-  const thr = (sorted[Math.floor(n * n * 0.1)] + sorted[Math.floor(n * n * 0.9)]) / 2;
-  return Uint8Array.from(lums, (l) => (l < thr ? 1 : 0));
+  const threshold = (sorted[Math.floor(n * n * 0.1)] + sorted[Math.floor(n * n * 0.9)]) / 2;
+  return Uint8Array.from(lums, (l) => (l < threshold ? 1 : 0));
 }
 function warpPhoto(img, corners, n, size = 520) {
   const H = homography(corners), c = document.createElement("canvas");
