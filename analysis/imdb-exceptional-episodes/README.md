@@ -2,12 +2,53 @@
 
 Which popular TV shows have episodes rated at least 9.7 on IMDb, and how many?
 
-This README describes the method and files. It does not quote counts, because the data refreshes
-weekly and any number written here goes stale. For current results, see:
+The tables below are generated from `results/` by `readme.py`, which the weekly refresh runs, so
+they always match the latest committed snapshot. Don't edit between the markers by hand. For the
+full interactive results, see the website page:
+[imdb_exceptional_episodes.html](https://cavandonohoe.github.io/imdb_exceptional_episodes.html).
 
-- The website page: [imdb_exceptional_episodes.html](https://cavandonohoe.github.io/imdb_exceptional_episodes.html)
-- `results/cohort_summary.csv` for headline counts at each vote threshold
-- `results/manifest.json` for the snapshot date, dataset hashes, and repository commit
+## Latest snapshot
+
+<!-- BEGIN SNAPSHOT TABLES -->
+_Snapshot: 21 December 2026 (UTC). Updated automatically by the weekly refresh._
+
+**1,369 shows** are eligible: 1,154 TV series and 215 miniseries.
+
+| Episode votes | Qualifying shows | Share of 1,369 | Exceptional episodes |
+|---|---:|---:|---:|
+| ≥1,000 | 100 | 7.30% | 277 |
+| **≥5,000 (primary)** | **82** | **5.99%** | **246** |
+| ≥10,000 | 60 | 4.38% | 180 |
+
+### Saved cohort comparison
+
+The saved CSV has 250 distinct show IDs; 218 meet the series-vote cutoff.
+
+| Episode votes | Saved cohort: all 250, shows / episodes | Saved cohort: 218 eligible, shows / episodes | Outside saved cohort: 1,151 eligible, shows / episodes |
+|---|---:|---:|---:|
+| ≥1,000 | 56 / 213 | 54 / 191 | 46 / 86 |
+| ≥5,000 | 50 / 175 | 49 / 174 | 33 / 72 |
+| ≥10,000 | 39 / 141 | 39 / 141 | 21 / 39 |
+
+At the primary threshold, 49/218 saved eligible shows (22.48%) have exceptional episodes, versus 33/1,151 (2.87%) outside it. A saved-cohort-only analysis would omit 33 of the 82 qualifying shows and 72 of the 246 exceptional episodes.
+
+### Leading shows (primary episode count)
+
+| Show | Exceptional episodes |
+|---|---:|
+| One Piece | 38 |
+| Attack on Titan | 14 |
+| Game of Thrones | 11 |
+| Naruto: Shippuden | 11 |
+| Black Clover | 9 |
+| My Hero Academia | 8 |
+| Better Call Saul | 7 |
+| Mr. Robot | 6 |
+| Person of Interest | 6 |
+| Star Wars: The Clone Wars | 6 |
+
+Examples outside the saved cohort: Black Clover, My Hero Academia, Person of Interest, Star Wars: The Clone Wars, JoJo's Bizarre Adventure, Buffy the Vampire Slayer, Bleach, Community.
+<!-- END SNAPSHOT TABLES -->
 
 ## Definitions
 
@@ -116,7 +157,8 @@ columns into expandable row details instead of requiring horizontal scrolling.
 `update_imdb_exceptional_episodes.yml` runs a weekly refresh on Mondays at 09:17 UTC, plus manual
 **Run workflow** runs on `main`. It downloads the three official bulk datasets, recomputes all
 exports, validates unique IDs, vote cutoffs, cohort totals, percentages, provenance, and a 20%
-eligible-series shrink guard, then commits only result files. Failed downloads or validation leave
+eligible-series shrink guard, regenerates this README's snapshot tables, then commits only result
+files and this README. Failed downloads or validation leave
 the previous published snapshot intact. Raw inputs are temporary and never committed.
 
 A successful data commit explicitly dispatches the site build with `deploy_root=true`, so the
@@ -126,7 +168,9 @@ This does not attempt to refresh live Top 250 membership, which remains a histor
 
 Local refresh: `python analysis/imdb-exceptional-episodes/refresh.py`. Use `--data-dir PATH` to
 reuse downloaded inputs, or `--validate-only analysis/imdb-exceptional-episodes/results` to check a
-saved snapshot. `refresh.py --output-dir PATH` writes to a separate output directory. Fixture tests
+saved snapshot. `refresh.py --output-dir PATH` writes to a separate output directory and leaves
+this README alone. To regenerate the README tables from the committed results without a refresh,
+run `python analysis/imdb-exceptional-episodes/readme.py`. Fixture tests
 run on PRs without downloading the large datasets.
 
 To test the full import on a PR, add the `test-imdb-import` label to a same-repository PR. The

@@ -72,18 +72,18 @@ jobs:
           python-version: "3.12"
       - name: Download, analyze, and validate a complete snapshot
         run: python analysis/imdb-exceptional-episodes/refresh.py
-      - name: Commit validated result files
+      - name: Commit validated result files and README tables
         id: push
         shell: bash
         run: |
           set -euo pipefail
           result_dir=analysis/imdb-exceptional-episodes/results
-          unexpected=$(git diff --name-only | rg -v '^analysis/imdb-exceptional-episodes/results/[^/]+\.(csv|json)$' || true)
+          unexpected=$(git diff --name-only | rg -v '^analysis/imdb-exceptional-episodes/(results/[^/]+\.(csv|json)|README\.md)$' || true)
           if [ -n "$unexpected" ]; then
             echo "Unexpected changes: $unexpected"
             exit 1
           fi
-          git add "$result_dir"
+          git add "$result_dir" analysis/imdb-exceptional-episodes/README.md
           if git diff --cached --quiet; then
             echo 'pushed=false' >> "$GITHUB_OUTPUT"
             exit 0
