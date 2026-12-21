@@ -25,11 +25,36 @@ concurrency:
   cancel-in-progress: ${{ github.event.action != 'closed' }}
 
 jobs:
+  # A PR that only touches CI config, tests, docs or Python helpers can't
+  # change the site, so skip the ~4 minute build and preview for it. Pushes and
+  # manual runs always build.
+  changes:
+    name: Detect site changes
+    if: ${{ !(github.event_name == 'pull_request' && github.event.action == 'closed') }}
+    runs-on: ubuntu-latest
+    outputs:
+      site: ${{ steps.detect.outputs.site }}
+    steps:
+      - uses: actions/checkout@v7
+        if: ${{ github.event_name == 'pull_request' }}
+      - name: Detect
+        id: detect
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          .github/scripts/site-changed.sh
+
   build:
     name: Build site
+    needs: changes
     # Skip on Dependabot PRs: those don't get repo secrets, so we can't auth
     # to Google Sheets, and several Rmds assume sheet data is present.
-    if: ${{ github.actor != 'dependabot[bot]' && !(github.event_name == 'pull_request' && github.event.action == 'closed') }}
+    if: ${{ github.actor != 'dependabot[bot]' && needs.changes.outputs.site == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (PR SHA or current SHA)
@@ -219,6 +244,30 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           STICKY_TAG: pr-preview
           SITE_DIR: _site
+          OUT_FILE: ${{ runner.temp }}/preview-comment.md
+          BODY_FILE: ${{ runner.temp }}/preview-comment.md
+        run: |
+          .github/scripts/pr-preview-comment.sh
+          .github/scripts/sticky-comment.sh
+
+  # No site files changed: still post the changed-files comment, minus preview
+  # links, so every PR gets the same quick way into its diff.
+  comment_no_preview:
+    name: Comment changed files (no preview)
+    needs: changes
+    if: ${{ github.event_name == 'pull_request' && needs.changes.outputs.site == 'false' && github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Comment changed files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          STICKY_TAG: pr-preview
+          NO_PREVIEW: "true"
           OUT_FILE: ${{ runner.temp }}/preview-comment.md
           BODY_FILE: ${{ runner.temp }}/preview-comment.md
         run: |

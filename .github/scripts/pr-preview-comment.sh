@@ -5,15 +5,21 @@
 #
 # Required env:
 #   GH_TOKEN, GITHUB_REPOSITORY, PR_NUMBER
-#   SITE_DIR   - built site directory (the downloaded _site artifact)
 #   OUT_FILE   - where to write the markdown body
+#   SITE_DIR   - built site directory (the downloaded _site artifact); not
+#                needed when NO_PREVIEW=true
+# Optional env:
+#   NO_PREVIEW - "true" when no site files changed and the build was skipped
 set -euo pipefail
 
 : "${GH_TOKEN:?GH_TOKEN is required}"
 : "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is required}"
 : "${PR_NUMBER:?PR_NUMBER is required}"
-: "${SITE_DIR:?SITE_DIR is required}"
 : "${OUT_FILE:?OUT_FILE is required}"
+no_preview="${NO_PREVIEW:-false}"
+if [ "$no_preview" != "true" ]; then
+  : "${SITE_DIR:?SITE_DIR is required}"
+fi
 
 owner="${GITHUB_REPOSITORY%%/*}"
 preview_base="https://${owner}.github.io/pr-${PR_NUMBER}"
@@ -23,12 +29,15 @@ pr_url="https://github.com/${GITHUB_REPOSITORY}/pull/${PR_NUMBER}"
 max_files=300
 
 # Print the site-relative path of the page a source file publishes to, if the
-# build produced one.
+# build produced one. The build copies every file into the site, so only pages
+# and web assets get a link; a raw R script in the preview isn't worth a click.
 rendered_path() {
   local path="$1" candidate
   case "$path" in
     *.Rmd | *.rmd | *.md) candidate="${path%.*}.html" ;;
-    *) candidate="$path" ;;
+    *.html | *.css | *.js | *.png | *.jpg | *.jpeg | *.gif | *.svg | *.webp | *.ico | *.pdf)
+      candidate="$path" ;;
+    *) return 0 ;;
   esac
   if [ -f "${SITE_DIR}/${candidate}" ]; then
     echo "$candidate"
@@ -42,7 +51,11 @@ files_json="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/f
 total="$(jq 'length' <<<"$files_json")"
 
 {
-  echo "🚀 Preview: ${preview_base}/"
+  if [ "$no_preview" = "true" ]; then
+    echo "No site files changed, so the site build and preview were skipped."
+  else
+    echo "🚀 Preview: ${preview_base}/"
+  fi
   echo
   echo "### Changed files (${total})"
   echo
@@ -56,7 +69,7 @@ total="$(jq 'length' <<<"$files_json")"
       diff_link="[diff](${pr_url}/files#diff-${anchor})"
 
       preview_link="-"
-      if [ "$status" != "removed" ]; then
+      if [ "$no_preview" != "true" ] && [ "$status" != "removed" ]; then
         page="$(rendered_path "$file")"
         if [ -n "$page" ]; then
           preview_link="[view](${preview_base}/${page})"

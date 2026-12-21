@@ -20,13 +20,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Same check pages-branch-previews.yml uses to skip the build: without it,
+  # a PR that changes no site files would poll ~14 minutes for a preview that
+  # never gets deployed.
+  changes:
+    name: Detect site changes
+    if: ${{ github.event_name == 'pull_request' && github.actor != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    outputs:
+      site: ${{ steps.detect.outputs.site }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Detect
+        id: detect
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: .github/scripts/site-changed.sh
+
   # ---------------------------------------------------------------------------
   # Mode 1: pull_request -> audit deployed preview URL.
-  # Skips Dependabot PRs (no preview gets deployed for them).
+  # Skips Dependabot PRs (no preview gets deployed for them) and PRs that
+  # change no site files (no build, so no preview).
   # ---------------------------------------------------------------------------
   lighthouse-preview:
     name: Lighthouse (PR preview)
-    if: ${{ github.event_name == 'pull_request' && github.actor != 'dependabot[bot]' }}
+    needs: changes
+    if: ${{ needs.changes.outputs.site == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
