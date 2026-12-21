@@ -131,7 +131,8 @@ manual is a click away on the Actions tab.
 
 - `pages-branch-previews.yml` – main deploy + per-PR preview deploy and
   cleanup. This is what publishes the site (pushes to the `gh-pages`
-  branch).
+  branch). The preview comment lists every changed file with a link to
+  its rendered page (when there is one) and its diff.
 - `pages-rmarkdown.yml` – daily safety-net build with DESCRIPTION /
   `library()` validation and gs4 guard checks. Does **not** deploy
   (deploy is owned by `pages-branch-previews.yml` to avoid Pages
