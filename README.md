@@ -148,8 +148,7 @@ manual is a click away on the Actions tab.
 
 ### Scheduled refreshes (commit to `main`)
 
-- `update_imdb_ratings.yml` – weekly IMDb episode ratings refresh (air
-  dates come from the TVmaze API).
+- `update_imdb_ratings.yml` – weekly IMDb episode ratings refresh.
 - `update_top1000_box_office.yml` – monthly Best Picture + Top 1000 box
   office refresh.
 - `update_top250_with_rt.yml` – monthly Top 250 + Rotten Tomatoes
@@ -265,8 +264,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,695 commits from Dec 2020 to Dec 2026 (726 by me, 969 by scheduled
-bots), touching 3,996,209 lines in total.*
+*1,696 commits from Dec 2020 to Dec 2026 (727 by me, 969 by scheduled
+bots), touching 3,996,234 lines in total.*
 
 ## Setup and Local Development
 
