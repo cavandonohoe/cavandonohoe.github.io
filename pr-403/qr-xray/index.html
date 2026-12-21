@@ -74,6 +74,11 @@ input[type=text]{flex:1;min-width:180px}
 input::placeholder{color:#6b7385}
 .eclpick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
 .intro p.hint{margin:-6px 0 0;font-size:12.5px;color:var(--muted)}
+.exrow{display:flex;align-items:center;gap:6px;margin:3px 0}
+#detail > *{scroll-margin-bottom:90px}
+.exl{width:46px;flex:none;font-size:13px;color:var(--muted)}
+.exn{font-size:12px;color:var(--muted);margin-left:6px}
+.nums span{display:inline-block;width:34px;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:15px}
 .intro p.or{margin:4px 0 -6px;font-size:13px;color:var(--muted)}
 .side{width:430px;flex:none;display:flex;flex-direction:column;gap:22px;min-width:0;min-height:0}
 .panel{padding:0 4px;flex:none}
@@ -919,6 +924,11 @@ function setText(title, html) {
   $("stepText").innerHTML = html;
 }
 const detail = (html) => { $("detail").innerHTML = html; };
+// Bring the newest line of an animated explanation into view (it can be below the fold on phones).
+function revealEnd() {
+  const last = $("detail").lastElementChild;
+  if (last) last.scrollIntoView({block: "nearest", behavior: "smooth"});
+}
 function cellsOfBits(from, len) {
   const s = new Set();
   for (let i = from; i < from + len && i < D.bitCell.length; i++) s.add(D.bitCell[i]);
@@ -1111,24 +1121,44 @@ const STEPS = [
     await sleep(1500);
   }},
   {name: "Unmask", async run() {
-    setText("Peeling off the mask", `A message like "AAAAAAA" could paint huge solid blobs, or even accidentally draw a fake corner square. So the encoder lays a <b>mask</b> over the data: a simple checkerboard-ish rule that flips certain squares. It tries all 8 masks and keeps the one that looks most evenly speckled. This code used <b>mask #${D.mask}</b>: ${MASK_TEXT[D.mask]}. To decode, we apply the same flips again, which undoes them.`);
+    setText("Peeling off the mask", `Raw data can make ugly patterns: big solid blobs, long stripes, even a fake corner square that confuses scanners. So when this code was made, a <b>mask</b> flipped certain squares to break those up. Decoding just flips the same squares again, which puts them back.`);
     const n = D.n, work = Uint8Array.from(D.masked), flip = [];
     V.grid = work;
     const dataSet = new Set(D.order);
     V.focus = dataSet;
     for (const idx of D.order) if (MASKS[D.mask](idx % n, Math.floor(idx / n))) { flip.push(idx); V.tint.set(idx, tint(285, 70)); }
-    detail(`<div class="note">Purple = squares that get flipped (1 becomes 0, 0 becomes 1). Mask rule #${D.mask}: <b>${MASK_TEXT[D.mask]}</b>.</div>
-      <div class="mono" style="margin-top:8px">1 XOR 1 = 0 &nbsp; 0 XOR 1 = 1 &nbsp; (flipping twice = back to the original)</div>`);
-    cap(`Mask #${D.mask}: purple squares get flipped (${MASK_TEXT[D.mask].replace("flip a square ", "")})`);
-    await sleep(2200);
+    const ex = (lab, bits, note) => `<div class="exrow"><span class="exl">${lab}</span>${bitsHtml(bits)}<span class="exn">${note}</span></div>`;
+    const maskDetail = (k) => `<p style="margin:0 0 6px"><b>Example:</b> a run of 7 dark squares, with a checkerboard mask.</p>
+      ${ex("data", "1111111", "solid blob")}
+      ${k >= 1 ? ex("mask", "1010101", "1 = flip") : ""}
+      ${k >= 2 ? ex("result", "0101010", "speckled") : ""}
+      ${k >= 3 ? `<p style="margin:12px 0 0">There are 8 masks (stripes, checkerboards, diagonal-ish shapes). The code maker tried all 8 and scored each one: points off for long runs, solid 2×2 blocks, anything that looks like a corner square, and too much dark or light overall. It kept the best one and wrote its number into the settings label. This code used <b>mask #${D.mask}</b>: ${MASK_TEXT[D.mask]}.</p>
+      <p style="margin:10px 0 0">Flipping a square twice puts it back, so the phone just lays the same mask down again. <span style="color:#c9a2ff">Purple</span> = the squares that get flipped. The corners, rulers, and settings label are never masked, since the phone needs them before it knows which mask to undo.</p>` : ""}
+      ${k >= 4 ? `<p class="note">Looks blobbier now? That's the raw data pattern the mask was hiding.</p>` : ""}`;
+    detail(maskDetail(0));
+    cap("Example: 7 dark squares in a row make a solid blob");
+    await sleep(1300);
+    detail(maskDetail(1));
+    revealEnd();
+    cap("Lay a checkerboard mask over it: <span class=\"k\">1 = flip</span>");
+    await sleep(1300);
+    detail(maskDetail(2));
+    revealEnd();
+    cap("Result: <span class=\"mono\">0101010</span>, no more blob");
+    await sleep(1600);
+    detail(maskDetail(3));
+    revealEnd();
+    cap(`This code used mask #${D.mask}: purple squares get flipped (${MASK_TEXT[D.mask].replace("flip a square ", "")})`);
+    await sleep(2600);
     for (let y = n - 1; y >= 0; y--) {
       for (const idx of flip) if (Math.floor(idx / n) === y) { work[idx] ^= 1; V.tint.delete(idx); }
       cap(`Flipping row ${y + 1}: <span class="k">1 → 0</span>, <span class="k">0 → 1</span>`);
       await sleep(2200 / n);
     }
     V.grid = D.unmasked;
+    detail(maskDetail(4));
     cap(`Mask removed: ${flip.length} squares flipped back. These are the real data bits.`);
-    await sleep(1000);
+    await sleep(1400);
   }},
   {name: "Snake", async run() {
     setText("Reading the snake", "Now the actual data. Reading starts at the <b>bottom-right corner</b> and snakes <b>up two columns at a time</b>, then down the next two, then up, hopping over all the bookkeeping squares. Every <b>8 bits makes one byte</b> (a number from 0 to 255). Each color below is one byte.");
@@ -1168,7 +1198,7 @@ const STEPS = [
   }},
   {name: "Backup", async run() {
     const ecc = D.be * D.nb, dat = D.raw - ecc;
-    setText("Message bytes vs. backup bytes", `Of the ${D.raw} bytes, <b>${dat} carry the message</b> (blue) and <b>${ecc} are backup</b> (orange). The backup bytes are <b>Reed-Solomon</b> error correction: math computed from the message bytes, so if some squares get scratched, smudged, or covered by a logo, the scanner can solve for what's missing (like a sudoku with extra clues). ${ECL_NAME[D.ecl]} (${D.ecl}) protection can rebuild roughly ${ECL[D.ecl].pct}% of the code.${D.source === "camera" && D.fixedBytes ? ` <b>On your scan, ${D.fixedBytes} byte${D.fixedBytes > 1 ? "s" : ""} came in wrong and got rebuilt exactly this way.</b>` : ""}${D.nb > 1 ? ` This code splits its bytes into <b>${D.nb} blocks</b> and shuffles them together, so one big smudge damages a little of each block instead of wiping out one.` : ""}`);
+    setText("Message bytes vs. backup bytes", `Of the ${D.raw} bytes, <b>${dat} carry your message</b> (blue) and <b>${ecc} are backup</b> (orange). The backup is <b>not a copy</b> of the message. It's math computed from all of it (called Reed-Solomon), so the phone can find and fix wrong bytes anywhere, without knowing ahead of time which ones are bad.${D.source === "camera" && D.fixedBytes ? ` <b>On your scan, ${D.fixedBytes} byte${D.fixedBytes > 1 ? "s" : ""} came in wrong and got rebuilt exactly this way.</b>` : ""}${D.nb > 1 ? ` This code splits its bytes into <b>${D.nb} blocks</b> and shuffles them together, so one big smudge damages a little of each block instead of wiping out one.` : ""}`);
     V.grid = D.unmasked;
     V.focus = new Set(D.order);
     D.order.forEach((idx, i) => {
@@ -1178,14 +1208,43 @@ const STEPS = [
     const show = Math.min(D.raw, 160);
     const chips = D.rawCw.slice(0, show).map((b, i) =>
       `<span style="background:${D.info[i].ecc ? "#ffae5c" : "#7fbaff"}">${b}</span>`).join("");
-    detail(`<div class="note">Bytes in the order they were read (as numbers):</div><div class="chips">${chips}${show < D.raw ? " ..." : ""}</div>
-      <p class="note"><span style="color:#7fbaff">■</span> message &nbsp; <span style="color:#ffae5c">■</span> backup${D.order.length > D.raw * 8 ? " &nbsp; <span>■</span> leftover filler squares" : ""}</p>`);
-    cap(`<span style="color:#7fbaff">■ ${dat} message bytes</span> &nbsp; <span style="color:#ffae5c">■ ${ecc} backup bytes</span> (Reed-Solomon)`);
+    const nums = (lab, vals, note = "") => `<div class="exrow"><span class="exl">${lab}</span><span class="nums">${vals.map((v) => `<span${v[1] ? ` style="color:${v[1]};font-weight:800"` : ""}>${v[0]}</span>`).join("")}</span><span class="exn">${note}</span></div>`;
+    const plain = (arr) => arr.map((v) => [v]);
+    const fixable = Math.floor(D.be / 2);
+    const backupDetail = (k) => `<div class="note">Bytes in the order they were read (as numbers):</div><div class="chips">${chips}${show < D.raw ? " ..." : ""}</div>
+      <p class="note"><span style="color:#7fbaff">■</span> message &nbsp; <span style="color:#ffae5c">■</span> backup${D.order.length > D.raw * 8 ? " &nbsp; <span>■</span> leftover filler squares" : ""}</p>
+      ${k >= 1 ? `<p style="margin:14px 0 6px"><b>How the backup works, with a line instead of bytes.</b> Say the message is two numbers, 3 and 5. Treat them as a line, y = 3 + 5x, and send its value at x = 0, 1, 2, 3:</p>
+      ${nums("x", plain([0, 1, 2, 3]))}
+      ${nums("sent", [[3], [8], [13, "#ffae5c"], [18, "#ffae5c"]], "2 message + 2 backup")}` : ""}
+      ${k >= 2 ? nums("read", [[3], [8], [99, "#ff5d73"], [18]], "a smudge") : ""}
+      ${k >= 3 ? `<p style="margin:8px 0 4px">No straight line passes through all four, but exactly one passes through three of them (3, 8, _, 18). So 99 must be wrong, and the right value is <b>13</b>.</p>
+      ${nums("fixed", [[3], [8], [13, "#3ecf8e"], [18]], "found and fixed")}` : ""}
+      ${k >= 4 ? `<p style="margin:12px 0 0">Real QR codes do the same thing with a curve instead of a line, and byte arithmetic that wraps around so every value stays between 0 and 255.</p>
+      <p style="margin:10px 0 0"><b>Rule of thumb:</b> N backup bytes can fix up to N/2 wrong bytes. This code has ${D.be} backup bytes${D.nb > 1 ? ` in each of its ${D.nb} blocks` : ""}, so it can fix up to <b>${fixable}</b> bad bytes${D.nb > 1 ? " per block" : ""}. More damage protection means more backup, which is why it makes the code bigger.</p>
+      <p style="margin:10px 0 0"><b>Damage counts in bytes, not squares.</b> Each byte is a 2-wide strip of 8 squares, and wrecking 1 of them costs the same as wrecking all 8. So one solid logo in the middle is cheap, and specks scattered everywhere are expensive.</p>` : ""}`;
+    detail(backupDetail(0));
+    cap(`<span style="color:#7fbaff">■ ${dat} message bytes</span> &nbsp; <span style="color:#ffae5c">■ ${ecc} backup bytes</span>`);
     await sleep(2200);
     if (D.nb > 1) {
       cap(`Shuffled across ${D.nb} blocks so one smudge can't wipe out a whole block`);
       await sleep(1800);
     }
+    detail(backupDetail(1));
+    revealEnd();
+    cap("Toy version: message 3, 5 → points on a line: <span class=\"mono\">3 8 13 18</span>");
+    await sleep(2600);
+    detail(backupDetail(2));
+    revealEnd();
+    cap("A smudge turns 13 into <span style=\"color:#ff5d73\">99</span>");
+    await sleep(1800);
+    detail(backupDetail(3));
+    revealEnd();
+    cap("Only one line fits 3 of the 4 points, so 99 must be <span style=\"color:#3ecf8e\">13</span>");
+    await sleep(2400);
+    detail(backupDetail(4));
+    revealEnd();
+    cap(`This code can fix up to <span class="k">${fixable}</span> bad bytes${D.nb > 1 ? " per block" : ""}, anywhere`);
+    await sleep(1800);
   }},
   {name: "Header", async run() {
     const seg = D.segs.find((s) => s.type !== "eci");
@@ -1276,9 +1335,7 @@ const STEPS = [
     cap(`✅ <span style="font-weight:800">${esc(D.text.length > 60 ? D.text.slice(0, 60) + "…" : D.text)}</span>`);
     detail(`<div class="note">The message:</div><div class="out">${esc(D.text)}</div>
       ${isUrl ? `<p class="note"><a href="${esc(D.text.trim())}" target="_blank" rel="noopener noreferrer">Open link</a></p>` : ""}
-      <h3 style="margin:16px 0 4px">So can a QR code be a picture?</h3>
-      <p class="note" style="font-size:14px;color:#cfd4de">Almost never directly. The biggest QR code (version 40, 177×177) holds about <b>2,900 bytes</b>, and one phone photo is around <b>3,000,000</b>. When scanning a QR "shows a picture", the code holds a <b>link</b>, and your phone downloads the picture from the internet. A tiny black-and-white icon could technically be packed in as raw bytes, but no phone would know to display it.</p>
-      <p class="note" style="font-size:14px;color:#cfd4de">The pictures you see <i>on</i> QR codes (logos in the middle) work because of those backup bytes: the logo destroys some squares and error correction rebuilds them. Next step tests exactly that.</p>`);
+      <p class="note" style="margin-top:14px">Next: how much of the code can you cover up before it stops scanning?</p>`);
   }},
   {name: "Damage", async run() {
     V.grid = D.masked;
