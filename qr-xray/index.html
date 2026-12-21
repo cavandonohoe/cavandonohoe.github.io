@@ -48,6 +48,13 @@ main{flex:1;min-height:0;display:flex;gap:18px;padding:14px 18px}
 }
 #cv{width:100%;height:100%;display:block}
 #video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
+#stage{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+#tapIcon{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;
+  background:#000a;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
+  transition:opacity .2s;transform:scale(.9)}
+#tapIcon.show{opacity:1;transform:scale(1)}
+#tapIcon.flash{animation:tapflash .6s ease-out}
+@keyframes tapflash{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
 #scanHint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 6px #000;display:none}
 .intro{position:absolute;inset:0;background:var(--panel);display:flex;flex-direction:column;justify-content:safe center;gap:16px;padding:32px;overflow-y:auto}
 .intro h2{margin:0 0 4px;font-size:26px}
@@ -116,6 +123,7 @@ a{color:var(--accent)}
     <canvas id="cv"></canvas>
     <video id="video" playsinline muted></video>
     <div id="scanHint">Looking for a QR code...</div>
+    <div id="tapIcon"></div>
     <div class="intro" id="intro">
       <h2>What's inside a QR code?</h2>
       <p>Point your camera at any QR code (a menu, a poster, one on your phone screen), upload a
@@ -848,11 +856,32 @@ function draw() {
 /* ============================================================
    Step engine
    ============================================================ */
-let token = 0, cur = -1, playing = true, speed = 1;
+let token = 0, cur = -1, paused = false, speed = 1;
+// Like setTimeout, but the clock stops while paused, so pausing freezes the animation mid-step.
 const sleep = (ms) => new Promise((res, rej) => {
   const t = token;
-  setTimeout(() => (t === token ? res() : rej("cancel")), ms / speed);
+  let left = ms, last = performance.now();
+  const tick = () => {
+    if (t !== token) { rej("cancel"); return; }
+    const now = performance.now();
+    if (!paused) left -= (now - last) * speed;
+    last = now;
+    if (left <= 0) res();
+    else setTimeout(tick, Math.min(40, left / speed));
+  };
+  setTimeout(tick, Math.min(40, ms / speed));
 });
+function setPaused(p) {
+  paused = p;
+  $("playBtn").textContent = p ? "Play" : "Pause";
+  const icon = $("tapIcon");
+  icon.innerHTML = p
+    ? '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="#fff"/></svg>';
+  icon.classList.remove("flash");
+  icon.classList.toggle("show", p);
+  if (!p) { void icon.offsetWidth; icon.classList.add("flash"); }
+}
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const bitsHtml = (str) => [...str].map((b) => `<span class="bit b${b}">${b}</span>`).join("");
@@ -893,7 +922,7 @@ async function goto(i) {
   try {
     await STEPS[i].run();
     if (my !== token) return;
-    if (playing && i < STEPS.length - 2) {
+    if (i < STEPS.length - 2) {
       const len = $("stepText").textContent.length;
       await sleep(Math.min(9000, 1800 + len * 22));
       goto(i + 1);
@@ -1258,7 +1287,7 @@ function start(d, source, photo) {
   $("intro").style.display = "none";
   document.body.classList.remove("picking");
   ["prevBtn", "playBtn", "nextBtn", "againBtn"].forEach((id) => { $(id).disabled = false; });
-  playing = true;
+  setPaused(false);
   $("playBtn").textContent = "Pause";
   fitCanvas();
   goto(0);
@@ -1365,13 +1394,14 @@ $("makeBtn").onclick = () => {
   try { fromText(t, $("ecl").value); } catch (err) { $("introMsg").textContent = err.message; }
 };
 $("txt").addEventListener("keydown", (ev) => { if (ev.key === "Enter") $("makeBtn").click(); });
-$("prevBtn").onclick = () => goto(cur - 1);
-$("nextBtn").onclick = () => goto(cur + 1);
-$("playBtn").onclick = () => {
-  playing = !playing;
-  $("playBtn").textContent = playing ? "Pause" : "Play";
-  if (playing) goto(cur);
-};
+$("prevBtn").onclick = () => { setPaused(false); goto(cur - 1); };
+$("nextBtn").onclick = () => { setPaused(false); goto(cur + 1); };
+$("playBtn").onclick = () => setPaused(!paused);
+// Tap the code itself to pause or resume, like a video.
+$("stage").addEventListener("click", () => {
+  if (!D || $("intro").style.display !== "none" || stream) return;
+  setPaused(!paused);
+});
 $("speedBtn").onclick = () => {
   speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
   $("speedBtn").textContent = speed + "x";
@@ -1393,19 +1423,20 @@ $("againBtn").onclick = () => {
   $("stepText").textContent = "The animation walks through exactly what your phone does in the split second after it spots a QR code.";
   detail("");
 };
-$("dots").onclick = (ev) => { const i = ev.target.dataset.i; if (i != null) goto(+i); };
+$("dots").onclick = (ev) => { const i = ev.target.dataset.i; if (i != null) { setPaused(false); goto(+i); } };
 $("detail").addEventListener("click", (ev) => {
   const e = ev.target.dataset && ev.target.dataset.ecl;
   if (!e || !D) return;
   const text = D.text, enc = encode(text, e), d = decodeGrid(enc.grid, enc.n);
   D = d;
   D.source = "text";
+  setPaused(false);
   goto(STEPS.length - 1);
 });
 document.addEventListener("keydown", (ev) => {
   if (!D || ev.target.tagName === "INPUT") return;
-  if (ev.key === "ArrowRight") goto(cur + 1);
-  if (ev.key === "ArrowLeft") goto(cur - 1);
+  if (ev.key === "ArrowRight") { setPaused(false); goto(cur + 1); }
+  if (ev.key === "ArrowLeft") { setPaused(false); goto(cur - 1); }
   if (ev.key === " ") { ev.preventDefault(); $("playBtn").click(); }
 });
 fitCanvas();
