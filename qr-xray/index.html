@@ -66,6 +66,8 @@ button.primary{background:var(--accent);color:#06111f;border-color:var(--accent)
 button:disabled{opacity:.45;cursor:not-allowed}
 input[type=text],select{background:#0f1218;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
 input[type=text]{flex:1;min-width:180px}
+input::placeholder{color:#6b7385}
+.intro p.or{margin:4px 0 -6px;font-size:13px;color:var(--muted)}
 .side{width:430px;flex:none;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;flex:none}
 #stepNum{color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
@@ -132,8 +134,9 @@ a{color:var(--accent)}
         <button class="primary" id="camBtn">Scan with camera</button>
         <label class="btn">Upload an image<input type="file" id="file" accept="image/*" hidden></label>
       </div>
+      <p class="or">or make your own QR code</p>
       <div class="row">
-        <input type="text" id="txt" value="Hello, world!" maxlength="1200">
+        <input type="text" id="txt" placeholder="Type your own message" aria-label="Your message" maxlength="1200">
         <select id="ecl" title="Error correction level">
           <option value="L">L (7%)</option>
           <option value="M" selected>M (15%)</option>
@@ -1390,10 +1393,15 @@ $("file").onchange = (ev) => {
 };
 $("makeBtn").onclick = () => {
   const t = $("txt").value;
-  if (!t) return;
+  if (!t.trim()) {
+    $("introMsg").textContent = "Type a message first, like your name or a link.";
+    $("txt").focus();
+    return;
+  }
   try { fromText(t, $("ecl").value); } catch (err) { $("introMsg").textContent = err.message; }
 };
 $("txt").addEventListener("keydown", (ev) => { if (ev.key === "Enter") $("makeBtn").click(); });
+$("txt").addEventListener("input", () => { $("introMsg").textContent = ""; });
 $("prevBtn").onclick = () => { setPaused(false); goto(cur - 1); };
 $("nextBtn").onclick = () => { setPaused(false); goto(cur + 1); };
 $("playBtn").onclick = () => setPaused(!paused);
