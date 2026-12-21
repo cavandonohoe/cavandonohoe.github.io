@@ -182,7 +182,9 @@ fails the run instead of landing on `main`.
 * `lighthouse.yml` -- two modes: on-PR audit of the deployed preview URL
   with a score comment, plus a post-build audit of the production
   artifact after each successful main build. The PR audit is skipped
-  when no site files changed.
+  when no site files changed, covers the pages the PR changed (plus a
+  default set when shared files change), and waits for the preview of
+  the PR's latest commit.
 * `repo-size.yml` -- weekly + on-PR repo-size report.
 * `scheduled-failure-alert.yml` -- opens an issue when a scheduled
   workflow fails and closes it on the next green run.
