@@ -1,6 +1,66 @@
 {
-  "generated_at": "2026-12-20T20:14:51.035633+00:00",
+  "generated_at": "2026-12-21T23:12:03.511004+00:00",
   "events": [
+    {
+      "date": "2026-12-21",
+      "type": "merged_pr",
+      "title": "deps: bump the npm-minor-patch group in /movie-ranker with 5 updates",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/402"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "merged_pr",
+      "title": "Temp: test the changed-files preview comment (do not merge)",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/406"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "merged_pr",
+      "title": "Skip the site build on PRs that change no site files, cache apt libs",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/407"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "merged_pr",
+      "title": "Show exceptional episodes in a tap card on phones",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/414"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "merged_pr",
+      "title": "Show episode air dates in IMDb heatmap hover",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/412"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "merged_pr",
+      "title": "List each show's exceptional episodes on chart hover",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/411"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "merged_pr",
+      "title": "List changed files in the PR preview comment",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/405"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "merged_pr",
+      "title": "Generate IMDb exceptional episodes README tables from results",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/404"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "merged_pr",
+      "title": "Audit only changed pages in PR Lighthouse, wait for the current preview",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/409"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "merged_pr",
+      "title": "Add QR X-ray: animated step-by-step QR code decoder",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/403"
+    },
     {
       "date": "2026-12-18",
       "type": "merged_pr",
@@ -162,15 +222,28 @@
       "type": "merged_pr",
       "title": "Read IMDb dataset dumps with readr instead of fread",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/372"
-    },
-    {
-      "date": "2026-11-20",
-      "type": "merged_pr",
-      "title": "Align README bar chart x-axes and skip commit links in lychee",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/366"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-21",
+      "items": [
+        {
+          "emoji": "\ud83d\udcbb",
+          "text": "10 PRs merged"
+        },
+        {
+          "emoji": "\ud83c\udfac",
+          "text": "Movie & TV projects updated",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/412"
+        },
+        {
+          "emoji": "\ud83c\udfac",
+          "text": "Movie & TV data refreshed",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/c6d5e9573470a06d0eed93a132718d614d1e349b"
+        }
+      ]
+    },
     {
       "date": "2026-12-20",
       "items": [
@@ -345,16 +418,6 @@
           "emoji": "\ud83c\udfac",
           "text": "Movie & TV projects updated",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/388"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-06",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "1 podcast episode added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/8ea66d9df5343cfb2a87c57b68674b2a635f8fd2"
         }
       ]
     }
