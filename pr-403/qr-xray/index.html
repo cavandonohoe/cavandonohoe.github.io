@@ -18,9 +18,10 @@ header span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden
 main{flex:1;min-height:0;display:flex;gap:18px;padding:14px 18px}
 .left{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .stage{position:relative;flex:none;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px #0008}
+body.picking .stage{background:transparent;box-shadow:none;border-radius:0}
+body.picking #caption{display:none}
 #caption{flex:none;height:52px;width:100%;max-width:900px;display:flex;align-items:center;justify-content:center;
-  background:#000;border:1px solid var(--line);border-radius:12px;padding:0 14px;text-align:center;
-  font-size:clamp(14px,1.9vmin,19px);font-weight:600;color:#fff;overflow:hidden}
+  padding:0 14px;text-align:center;font-size:clamp(14px,1.9vmin,19px);font-weight:600;color:#fff;overflow:hidden}
 #caption .mono{color:#9fd0ff}
 #caption .k{color:#ffd166}
 #caption:empty::before{content:"Captions show up here as it decodes";color:#5c6474;font-weight:500}
@@ -28,23 +29,38 @@ main{flex:1;min-height:0;display:flex;gap:18px;padding:14px 18px}
   header span{display:none}
   main{flex-direction:column;padding:8px;gap:8px}
   .left{flex:none;height:min(100vw,56dvh);gap:6px}
-  #caption{height:44px;font-size:14px;padding:0 8px}
+  #caption{height:44px;font-size:14px;padding:0 4px}
   .side{width:auto!important;flex:1 1 0!important;min-height:0;gap:6px!important;
     overflow-y:auto;overscroll-behavior:contain}
   #detail{flex:none!important;overflow:visible!important}
-  .controls{position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 16px var(--bg)}
+  .controls{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:8px 0 2px!important;box-shadow:0 -10px 14px var(--bg)}
   .controls button{padding:7px 10px}
-  .panel{padding:10px 12px!important;border-radius:12px!important}
+  .panel{padding:0 2px!important}
   #stepTitle{font-size:17px!important;margin:0 0 4px!important}
   #stepText{font-size:13px}
-  .intro{padding:18px!important;gap:10px!important}
+  .intro{padding:16px!important;gap:10px!important}
   .intro h2{font-size:20px!important}
+  .intro p{font-size:14px}
+  .intro .row{gap:8px}
+  .intro .row > button,.intro .row > .btn{flex:1;text-align:center}
+  .eclpick{font-size:13px}
+  .intro input[type=text]{min-width:0;flex-basis:100%}
+  body.picking .side{display:none}
+  body.picking .left{flex:1 1 auto;height:auto}
 }
 #cv{width:100%;height:100%;display:block}
 #video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
+#stage{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+#tapIcon{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;
+  background:#000a;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
+  transition:opacity .2s;transform:scale(.9)}
+#tapIcon.show{opacity:1;transform:scale(1)}
+#tapIcon.flash{animation:tapflash .6s ease-out}
+@keyframes tapflash{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
 #scanHint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 6px #000;display:none}
-.intro{position:absolute;inset:0;background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:32px}
+.intro{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:32px;overflow-y:auto}
 .intro h2{margin:0 0 4px;font-size:26px}
+.intro > *{width:100%;max-width:520px}
 .intro p{margin:0;color:var(--muted)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 button,.btn{background:#232836;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer}
@@ -53,8 +69,12 @@ button.primary{background:var(--accent);color:#06111f;border-color:var(--accent)
 button:disabled{opacity:.45;cursor:not-allowed}
 input[type=text],select{background:#0f1218;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
 input[type=text]{flex:1;min-width:180px}
-.side{width:430px;flex:none;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;flex:none}
+input::placeholder{color:#6b7385}
+.eclpick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
+.intro p.hint{margin:-6px 0 0;font-size:12.5px;color:var(--muted)}
+.intro p.or{margin:4px 0 -6px;font-size:13px;color:var(--muted)}
+.side{width:430px;flex:none;display:flex;flex-direction:column;gap:22px;min-width:0;min-height:0}
+.panel{padding:0 4px;flex:none}
 #stepNum{color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
 #stepTitle{margin:2px 0 6px;font-size:20px}
 #stepText{margin:0;color:#cfd4de;font-size:14px}
@@ -67,9 +87,8 @@ input[type=text]{flex:1;min-width:180px}
 #dots button.on{background:var(--accent)}
 #dots button.done{background:#3d5f86}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#0f1218;border-radius:10px;padding:10px;text-align:center}
-.stat b{display:block;font-size:19px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stat b{display:block;font-size:22px}
 .stat span{color:var(--muted);font-size:12px}
 .tape{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.8;word-break:break-all;color:#cfd4de}
 .tape i{font-style:normal;margin-right:8px;padding:1px 4px;border-radius:4px}
@@ -78,10 +97,10 @@ input[type=text]{flex:1;min-width:180px}
 .bit.b0{background:#0f1218;color:#8a93a3;border:1px solid var(--line)}
 .pv{display:flex}
 .pv span{display:inline-block;width:24px;margin:1px;text-align:center;font-size:10px;color:var(--muted)}
-.card{background:#0f1218;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.card{margin-bottom:10px}
 .eq{margin-top:6px;font-size:15px}
 .ch{display:inline-block;min-width:1.6em;text-align:center;font-size:26px;font-weight:800;color:#fff;background:#2a3550;border-radius:8px;padding:0 8px;vertical-align:middle}
-.out{font-size:19px;font-weight:700;word-break:break-word;background:#0f1218;border-radius:10px;padding:10px 14px;min-height:1.6em}
+.out{font-size:22px;font-weight:700;word-break:break-word;min-height:1.6em}
 .out .cur{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -98,7 +117,7 @@ a{color:var(--accent)}
 .okbad.ok{color:var(--good)}.okbad.bad{color:var(--bad)}
 </style>
 </head>
-<body>
+<body class="picking">
 <header>
   <a class="home" href="/" title="Back to cavandonohoe.github.io">&larr;</a>
   <h1>QR X-ray</h1>
@@ -110,6 +129,7 @@ a{color:var(--accent)}
     <canvas id="cv"></canvas>
     <video id="video" playsinline muted></video>
     <div id="scanHint">Looking for a QR code...</div>
+    <div id="tapIcon"></div>
     <div class="intro" id="intro">
       <h2>What's inside a QR code?</h2>
       <p>Point your camera at any QR code (a menu, a poster, one on your phone screen), upload a
@@ -118,16 +138,22 @@ a{color:var(--accent)}
         <button class="primary" id="camBtn">Scan with camera</button>
         <label class="btn">Upload an image<input type="file" id="file" accept="image/*" hidden></label>
       </div>
+      <p class="or">or make your own QR code</p>
       <div class="row">
-        <input type="text" id="txt" value="Hello, world!" maxlength="1200">
-        <select id="ecl" title="Error correction level">
-          <option value="L">L (7%)</option>
-          <option value="M" selected>M (15%)</option>
-          <option value="Q">Q (25%)</option>
-          <option value="H">H (30%)</option>
-        </select>
+        <input type="text" id="txt" placeholder="Type your own message" aria-label="Your message" maxlength="1200">
+      </div>
+      <div class="row">
+        <label class="eclpick">Damage protection
+          <select id="ecl">
+            <option value="L">Low (L)</option>
+            <option value="M" selected>Medium (M)</option>
+            <option value="Q">High (Q)</option>
+            <option value="H">Max (H)</option>
+          </select>
+        </label>
         <button id="makeBtn">Make + decode</button>
       </div>
+      <p class="hint" id="eclHint"></p>
       <p id="introMsg" class="note"></p>
     </div>
   </div>
@@ -357,10 +383,10 @@ function penalty(g, n) {
   p += (Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
   return p;
 }
-function encode(text, e) {
+function encode(text, e, opts = {}) {
   const bytes = new TextEncoder().encode(text);
   let v;
-  for (v = 1; v <= 40; v++) {
+  for (v = opts.version || 1; v <= 40; v++) {
     const cc = v < 10 ? 8 : 16;
     if (4 + cc + bytes.length * 8 <= dataCodewords(v, e) * 8) break;
   }
@@ -399,6 +425,7 @@ function encode(text, e) {
   });
   let best = null;
   for (let m = 0; m < 8; m++) {
+    if (opts.mask != null && m !== opts.mask) continue;
     const g = Uint8Array.from(base);
     for (const idx of order) if (MASKS[m](idx % n, Math.floor(idx / n))) g[idx] ^= 1;
     const fb = fmtBits(ECL[e].fb, m);
@@ -436,11 +463,86 @@ function labelUtf8(items, bs) {
     i += len;
   }
 }
-// Read a grid of dark/light squares back into text, keeping every intermediate step.
-function decodeGrid(g, n) {
-  const v = (n - 17) / 4;
-  if (!Number.isInteger(v) || v < 1 || v > 40) throw new Error("bad grid size");
-  const fm = buildFM(v);
+// Reed-Solomon error correction (Berlekamp-Massey, Chien search, Forney).
+const GF_EXP = new Uint8Array(512), GF_LOG = new Uint8Array(256);
+(() => {
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    GF_EXP[i] = x;
+    GF_LOG[x] = i;
+    x <<= 1;
+    if (x & 256) x ^= 0x11D;
+  }
+  for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+})();
+const gmul = (a, b) => (a && b ? GF_EXP[GF_LOG[a] + GF_LOG[b]] : 0);
+const gdiv = (a, b) => (a ? GF_EXP[(GF_LOG[a] + 255 - GF_LOG[b]) % 255] : 0);
+const ginv = (a) => GF_EXP[255 - GF_LOG[a]];
+function polyEval(p, x) {
+  let y = p[0];
+  for (let i = 1; i < p.length; i++) y = gmul(y, x) ^ p[i];
+  return y;
+}
+function polyMul(p, q) {
+  const r = new Array(p.length + q.length - 1).fill(0);
+  for (let j = 0; j < q.length; j++) for (let i = 0; i < p.length; i++) r[i + j] ^= gmul(p[i], q[j]);
+  return r;
+}
+const polyScale = (p, x) => p.map((c) => gmul(c, x));
+function polyAdd(p, q) {
+  const r = new Array(Math.max(p.length, q.length)).fill(0);
+  p.forEach((c, i) => { r[i + r.length - p.length] = c; });
+  q.forEach((c, i) => { r[i + r.length - q.length] ^= c; });
+  return r;
+}
+// Returns the corrected block, or null if it has too many errors to fix.
+function rsCorrect(msg, nsym) {
+  const synd = [0];
+  let bad = false;
+  for (let i = 0; i < nsym; i++) {
+    const sv = polyEval(msg, GF_EXP[i]);
+    synd.push(sv);
+    if (sv) bad = true;
+  }
+  if (!bad) return msg.slice();
+  let errLoc = [1], oldLoc = [1];
+  for (let i = 0; i < nsym; i++) {
+    const K = i + 1;
+    let delta = synd[K];
+    for (let j = 1; j < errLoc.length; j++) delta ^= gmul(errLoc[errLoc.length - 1 - j], synd[K - j]);
+    oldLoc = oldLoc.concat([0]);
+    if (delta !== 0) {
+      if (oldLoc.length > errLoc.length) {
+        const newLoc = polyScale(oldLoc, delta);
+        oldLoc = polyScale(errLoc, ginv(delta));
+        errLoc = newLoc;
+      }
+      errLoc = polyAdd(errLoc, polyScale(oldLoc, delta));
+    }
+  }
+  while (errLoc.length && errLoc[0] === 0) errLoc.shift();
+  const errs = errLoc.length - 1, len = msg.length;
+  if (errs * 2 > nsym) return null;
+  const rev = errLoc.slice().reverse(), errPos = [];
+  for (let i = 0; i < len; i++) if (polyEval(rev, GF_EXP[i]) === 0) errPos.push(len - 1 - i);
+  if (errPos.length !== errs) return null;
+  const coefPos = errPos.map((pos) => len - 1 - pos);
+  let eLoc = [1];
+  for (const c of coefPos) eLoc = polyMul(eLoc, [GF_EXP[c], 1]);
+  const prod = polyMul(synd.slice().reverse(), eLoc), m = eLoc.length - 1;
+  const rem = prod.slice(prod.length - (m + 1));
+  const X = coefPos.map((c) => GF_EXP[c]), out = msg.slice();
+  for (let i = 0; i < X.length; i++) {
+    const xiInv = ginv(X[i]);
+    let prime = 1;
+    X.forEach((xj, j) => { if (j !== i) prime = gmul(prime, 1 ^ gmul(xiInv, xj)); });
+    if (prime === 0) return null;
+    out[errPos[i]] ^= gdiv(gmul(X[i], polyEval(rem, xiInv)), prime);
+  }
+  for (let i = 0; i < nsym; i++) if (polyEval(out, GF_EXP[i]) !== 0) return null;
+  return out;
+}
+function readFormat(g, n, fm) {
   const read = (pos) => pos.reduce((acc, [x, y], i) => acc | (g[y * n + x] << i), 0);
   const f1 = read(fm.fmt1), f2 = read(fm.fmt2);
   let best = null;
@@ -448,15 +550,21 @@ function decodeGrid(g, n) {
     const c = fmtBits(d >> 3, d & 7), dist = Math.min(popcount(c ^ f1), popcount(c ^ f2));
     if (!best || dist < best.dist) best = {d, dist, c};
   }
-  if (best.dist > 3) throw new Error("format info unreadable");
-  const e = ECL_BY_FB[best.d >> 3], mask = best.d & 7;
-  const order = zigzag(fm), un = Uint8Array.from(g);
-  for (const idx of order) if (MASKS[mask](idx % n, Math.floor(idx / n))) un[idx] ^= 1;
-  const raw = Math.floor(rawModules(v) / 8), rawCw = [];
+  return {f1, best, ecl: ECL_BY_FB[best.d >> 3], mask: best.d & 7};
+}
+// Read a grid of dark/light squares back into text, keeping every intermediate step.
+function decodeGrid(sampled, n) {
+  const v = (n - 17) / 4;
+  if (!Number.isInteger(v) || v < 1 || v > 40) throw new Error("bad grid size");
+  const fm = buildFM(v), {f1, best, ecl: e, mask} = readFormat(sampled, n, fm);
+  if (best.dist > 3) throw new Error("the settings label (format bits) was unreadable");
+  const order = zigzag(fm), unSampled = Uint8Array.from(sampled);
+  for (const idx of order) if (MASKS[mask](idx % n, Math.floor(idx / n))) unSampled[idx] ^= 1;
+  const raw = Math.floor(rawModules(v) / 8), readCw = [];
   for (let i = 0; i < raw; i++) {
     let b = 0;
-    for (let k = 0; k < 8; k++) b = (b << 1) | un[order[i * 8 + k]];
-    rawCw.push(b);
+    for (let k = 0; k < 8; k++) b = (b << 1) | unSampled[order[i * 8 + k]];
+    readCw.push(b);
   }
   const o = ECL[e].ord, nb = NUM_BLOCKS[o][v], be = ECC_PER_BLOCK[o][v];
   const nShort = nb - raw % nb, shortLen = Math.floor(raw / nb);
@@ -471,6 +579,29 @@ function decodeGrid(g, n) {
       k++;
     }
   }
+  // Fix misread bytes in each block, then redraw a clean grid from the fixed bytes.
+  const rawCw = readCw.slice();
+  let fixedBytes = 0;
+  bd.forEach((b, bi) => {
+    const idxs = b.data.concat(b.ecc), msg = idxs.map((i) => readCw[i]), fixed = rsCorrect(msg, be);
+    if (!fixed) throw new Error(`block ${bi + 1} had too many misread squares to fix`);
+    fixed.forEach((val, j) => { if (val !== msg[j]) { rawCw[idxs[j]] = val; fixedBytes++; } });
+  });
+  const un = Uint8Array.from(fm.val);
+  order.forEach((idx, i) => { un[idx] = i < raw * 8 ? (rawCw[i >> 3] >> (7 - (i & 7))) & 1 : 0; });
+  for (let i = 0; i < 15; i++) {
+    const bit = (best.c >>> i) & 1, [x1, y1] = fm.fmt1[i], [x2, y2] = fm.fmt2[i];
+    un[y1 * n + x1] = bit;
+    un[y2 * n + x2] = bit;
+  }
+  if (v >= 7) {
+    const vb = verBits(v);
+    fm.verPos.forEach((pp, i) => { for (const [x, y] of pp) un[y * n + x] = (vb >>> i) & 1; });
+  }
+  const g = Uint8Array.from(un);
+  for (const idx of order) if (MASKS[mask](idx % n, Math.floor(idx / n))) g[idx] ^= 1;
+  const misread = [];
+  for (let i = 0; i < n * n; i++) if (g[i] !== sampled[i]) misread.push(i);
   const dataIdx = bd.flatMap((b) => b.data);
   const bitCell = [], bits = [];
   for (const ri of dataIdx) {
@@ -533,7 +664,7 @@ function decodeGrid(g, n) {
   return {
     v, n, fm, ecl: e, mask, masked: g, unmasked: un, order, raw, rawCw, info, nb, be,
     dataIdx, bitCell, bits, segs, text, dataEnd: p,
-    fmtRaw1: f1, fmtCode: best.c, fmtFixed: best.dist > 0
+    fmtRaw1: f1, fmtCode: best.c, fmtFixed: best.dist > 0, misread, fixedBytes
   };
 }
 
@@ -579,7 +710,20 @@ function sampleGrid(img, corners, n) {
   }
   const sorted = Array.from(lums).sort((a, b) => a - b);
   const threshold = (sorted[Math.floor(n * n * 0.1)] + sorted[Math.floor(n * n * 0.9)]) / 2;
-  return Uint8Array.from(lums, (l) => (l < threshold ? 1 : 0));
+  const global = Uint8Array.from(lums, (l) => (l < threshold ? 1 : 0));
+  // Local version: compare each square to the average brightness around it, which copes with
+  // glare or a shadow across part of the code.
+  const r = Math.max(3, Math.round(n / 10)), local = new Uint8Array(n * n);
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      let sum = 0, cnt = 0;
+      for (let yy = Math.max(0, y - r); yy <= Math.min(n - 1, y + r); yy++) {
+        for (let xx = Math.max(0, x - r); xx <= Math.min(n - 1, x + r); xx++) { sum += lums[yy * n + xx]; cnt++; }
+      }
+      local[y * n + x] = lums[y * n + x] < (sum / cnt + threshold) / 2 ? 1 : 0;
+    }
+  }
+  return [global, local];
 }
 function warpPhoto(img, corners, n, size = 520) {
   const H = homography(corners), c = document.createElement("canvas");
@@ -649,7 +793,13 @@ function fitCanvas() {
   const left = document.getElementById("left"), capH = document.getElementById("caption").offsetHeight + 10;
   const s = Math.max(200, Math.floor(Math.min(left.clientWidth, left.clientHeight - capH)));
   const stage = document.getElementById("stage");
-  stage.style.width = stage.style.height = s + "px";
+  if (document.body.classList.contains("picking")) {
+    // The start screen isn't a QR code, so let it use the whole area instead of a square.
+    stage.style.width = left.clientWidth + "px";
+    stage.style.height = left.clientHeight + "px";
+  } else {
+    stage.style.width = stage.style.height = s + "px";
+  }
   const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   cv.width = Math.round(r.width * dpr);
   cv.height = Math.round(r.height * dpr);
@@ -724,11 +874,32 @@ function draw() {
 /* ============================================================
    Step engine
    ============================================================ */
-let token = 0, cur = -1, playing = true, speed = 1;
+let token = 0, cur = -1, paused = false, speed = 1;
+// Like setTimeout, but the clock stops while paused, so pausing freezes the animation mid-step.
 const sleep = (ms) => new Promise((res, rej) => {
   const t = token;
-  setTimeout(() => (t === token ? res() : rej("cancel")), ms / speed);
+  let left = ms, last = performance.now();
+  const tick = () => {
+    if (t !== token) { rej("cancel"); return; }
+    const now = performance.now();
+    if (!paused) left -= (now - last) * speed;
+    last = now;
+    if (left <= 0) res();
+    else setTimeout(tick, Math.min(40, left / speed));
+  };
+  setTimeout(tick, Math.min(40, ms / speed));
 });
+function setPaused(p) {
+  paused = p;
+  $("playBtn").textContent = p ? "Play" : "Pause";
+  const icon = $("tapIcon");
+  icon.innerHTML = p
+    ? '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="#fff"/></svg>';
+  icon.classList.remove("flash");
+  icon.classList.toggle("show", p);
+  if (!p) { void icon.offsetWidth; icon.classList.add("flash"); }
+}
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const bitsHtml = (str) => [...str].map((b) => `<span class="bit b${b}">${b}</span>`).join("");
@@ -769,7 +940,7 @@ async function goto(i) {
   try {
     await STEPS[i].run();
     if (my !== token) return;
-    if (playing && i < STEPS.length - 2) {
+    if (i < STEPS.length - 2) {
       const len = $("stepText").textContent.length;
       await sleep(Math.min(9000, 1800 + len * 22));
       goto(i + 1);
@@ -785,7 +956,7 @@ const STEPS = [
     setText("The camera spots it", s === "camera"
       ? "Your camera found the code, figured out where its corners are, and flattened it into a perfect square. Now it checks every little square: <b>dark or light?</b>"
       : s === "rebuilt"
-        ? "The camera read your code, but my square-by-square sampler misjudged a few squares, so this is a clean rebuild of the same message with the same settings. Same idea from here on."
+        ? `The camera read your code, but this page couldn't decode the photo square by square (${esc(D.failReason || "unknown reason")}), so this is a rebuild of the same message with the same size, backup level, and mask. It usually matches your code exactly.`
         : "Here's a QR code holding your text. A phone sees this as a photo, finds the corners, flattens it, then checks every square: <b>dark or light?</b>");
     detail(`<div class="stats">
       <div class="stat"><b>${D.n}×${D.n}</b><span>grid</span></div>
@@ -803,6 +974,17 @@ const STEPS = [
     }
     cap(`A <span class="k">${D.n}×${D.n}</span> grid = <span class="k">${(D.n * D.n).toLocaleString()}</span> squares, each one dark or light`);
     await sleep(1200);
+    const miss = D.misread || [];
+    if (s === "camera" && miss.length) {
+      for (const i of miss) V.tint.set(i, tint(355, 90));
+      const [mx, my] = centroid(miss);
+      label(mx, my, `misread ×${miss.length}`, "#d6304e");
+      cap(`Your camera misread <span class="k">${miss.length}</span> square${miss.length > 1 ? "s" : ""} (red). The backup bytes fixed ${miss.length > 1 ? "them" : "it"}, see step 8.`);
+      await sleep(2600);
+    } else if (s === "camera") {
+      cap("Every square read cleanly from your photo ✓");
+      await sleep(1200);
+    }
   }},
   {name: "Bits", async run() {
     setText("It's just 1s and 0s", `To a computer this is a grid of ${D.n * D.n} squares. <b>Dark = 1, light = 0.</b> That's the whole alphabet. Everything else is about agreeing on <b>which squares to read, in what order, and what the numbers mean.</b>`);
@@ -896,11 +1078,11 @@ const STEPS = [
     V.cursor = null;
     label(4.5, 10.3, "settings", "#1f6fd1");
     await sleep(500);
-    cap(`Unscramble with XOR → backup level <span class="k">${e}</span> (~${ECL[e].pct}%), mask <span class="k">#${D.mask}</span>`);
+    cap(`Unscramble with XOR → <span class="k">${ECL_NAME[e]}</span> damage protection (~${ECL[e].pct}%), mask <span class="k">#${D.mask}</span>`);
     for (const [x, y] of f.fmt2) V.tint.set(y * D.n + x, softTint(212));
     const b = (x, len) => x.toString(2).padStart(len, "0");
     const rows = Object.entries(ECL).map(([k, o]) =>
-      `<tr class="${k === e ? "hi" : ""}"><td>${b(o.fb, 2)}</td><td>${k}</td><td>~${o.pct}% can be damaged and still read</td></tr>`).join("");
+      `<tr class="${k === e ? "hi" : ""}"><td>${b(o.fb, 2)}</td><td>${ECL_NAME[k]} (${k})</td><td>~${o.pct}% can be damaged and still read</td></tr>`).join("");
     detail(`<div class="mono" style="font-size:13px;line-height:2">
       read&nbsp;&nbsp;&nbsp;${bitsHtml(b(D.fmtCode, 15))}<br>
       XOR&nbsp;&nbsp;&nbsp;&nbsp;${bitsHtml("101010000010010")}<br>
@@ -969,7 +1151,7 @@ const STEPS = [
   }},
   {name: "Backup", async run() {
     const ecc = D.be * D.nb, dat = D.raw - ecc;
-    setText("Message bytes vs. backup bytes", `Of the ${D.raw} bytes, <b>${dat} carry the message</b> (blue) and <b>${ecc} are backup</b> (orange). The backup bytes are <b>Reed-Solomon</b> error correction: math computed from the message bytes, so if some squares get scratched, smudged, or covered by a logo, the scanner can solve for what's missing (like a sudoku with extra clues). Level ${D.ecl} can rebuild roughly ${ECL[D.ecl].pct}% of the code.${D.nb > 1 ? ` This code splits its bytes into <b>${D.nb} blocks</b> and shuffles them together, so one big smudge damages a little of each block instead of wiping out one.` : ""}`);
+    setText("Message bytes vs. backup bytes", `Of the ${D.raw} bytes, <b>${dat} carry the message</b> (blue) and <b>${ecc} are backup</b> (orange). The backup bytes are <b>Reed-Solomon</b> error correction: math computed from the message bytes, so if some squares get scratched, smudged, or covered by a logo, the scanner can solve for what's missing (like a sudoku with extra clues). ${ECL_NAME[D.ecl]} (${D.ecl}) protection can rebuild roughly ${ECL[D.ecl].pct}% of the code.${D.source === "camera" && D.fixedBytes ? ` <b>On your scan, ${D.fixedBytes} byte${D.fixedBytes > 1 ? "s" : ""} came in wrong and got rebuilt exactly this way.</b>` : ""}${D.nb > 1 ? ` This code splits its bytes into <b>${D.nb} blocks</b> and shuffles them together, so one big smudge damages a little of each block instead of wiping out one.` : ""}`);
     V.grid = D.unmasked;
     V.focus = new Set(D.order);
     D.order.forEach((idx, i) => {
@@ -1083,8 +1265,8 @@ const STEPS = [
   }},
   {name: "Damage", async run() {
     V.grid = D.masked;
-    setText("How much can you cover up?", `Let's slap a sticker on the middle and grow it until a real QR reader (the open-source <b>jsQR</b> library, nothing from this page) fails. This code is level <b>${D.ecl}</b>; when it's done, try the other levels.`);
-    const btns = () => `<div class="row" style="margin-top:10px">${Object.keys(ECL).map((k) => `<button data-ecl="${k}" ${k === D.ecl ? 'class="primary"' : ""}>Level ${k}</button>`).join("")}</div>`;
+    setText("How much can you cover up?", `Let's slap a sticker on the middle and grow it until a real QR reader (the open-source <b>jsQR</b> library, nothing from this page) fails. This code has <b>${ECL_NAME[D.ecl]} (${D.ecl})</b> damage protection; when it's done, try the others.`);
+    const btns = () => `<div class="row" style="margin-top:10px">${Object.keys(ECL).map((k) => `<button data-ecl="${k}" ${k === D.ecl ? 'class="primary"' : ""}>${ECL_NAME[k]} (${k})</button>`).join("")}</div>`;
     if (typeof jsQR !== "function") { detail(`<p class="note">jsQR didn't load (offline?), so the live damage test is unavailable.</p>`); return; }
     const n = D.n, q = 4, s = 6, W = (n + 2 * q) * s, c = document.createElement("canvas");
     c.width = c.height = W;
@@ -1107,9 +1289,9 @@ const STEPS = [
       lastOk = pct;
       await sleep(pct < 10 ? 380 : 240);
     }
-    cap(`Level <span class="k">${D.ecl}</span> survived <span class="k">${Math.max(0, lastOk)}%</span> covered. Try another level →`);
-    detail(`<div>Level <b>${D.ecl}</b> survived about <b>${Math.max(0, lastOk)}%</b> covered. Try another level:</div>${btns()}
-      <p class="note">That's less than the advertised ${ECL[D.ecl].pct}% because the sticker also eats some of the bookkeeping squares in the middle. Designers who put logos on QR codes pick level H for this reason.</p>`);
+    cap(`<span class="k">${ECL_NAME[D.ecl]}</span> protection survived <span class="k">${Math.max(0, lastOk)}%</span> covered. Try another level →`);
+    detail(`<div><b>${ECL_NAME[D.ecl]} (${D.ecl})</b> protection survived about <b>${Math.max(0, lastOk)}%</b> covered. Try another:</div>${btns()}
+      <p class="note">That's less than the advertised ${ECL[D.ecl].pct}% because the sticker also eats some of the bookkeeping squares in the middle. Designers who put logos on QR codes pick Max (H) for this reason.</p>`);
   }}
 ];
 
@@ -1121,8 +1303,9 @@ function start(d, source, photo) {
   D.source = source;
   D.photo = photo || null;
   $("intro").style.display = "none";
+  document.body.classList.remove("picking");
   ["prevBtn", "playBtn", "nextBtn", "againBtn"].forEach((id) => { $(id).disabled = false; });
-  playing = true;
+  setPaused(false);
   $("playBtn").textContent = "Pause";
   fitCanvas();
   goto(0);
@@ -1135,19 +1318,35 @@ function fromImage(img, code) {
   const loc = code.location;
   const corners = [loc.topLeftCorner, loc.topRightCorner, loc.bottomRightCorner, loc.bottomLeftCorner];
   const n = code.version ? code.version * 4 + 17 : null;
+  let reason = "the reader didn't report the code's size";
   if (n) {
+    let best = null;
+    for (const g of sampleGrid(img, corners, n)) {
+      try {
+        const d = decodeGrid(g, n);
+        if (d.text !== code.data) { reason = "the fixed-up message didn't match"; continue; }
+        if (!best || d.misread.length < best.misread.length) best = d;
+      } catch (err) {
+        reason = err.message;
+      }
+    }
+    if (best) { start(best, "camera", warpPhoto(img, corners, n)); return; }
+    // Last resort: rebuild with the same size, backup level, and mask the scanned code uses,
+    // which usually reproduces the exact same pattern.
     try {
-      const g = sampleGrid(img, corners, n), d = decodeGrid(g, n);
-      if (d.text === code.data) { start(d, "camera", warpPhoto(img, corners, n)); return; }
-      const enc = encode(code.data, d.ecl);
-      start(decodeGrid(enc.grid, enc.n), "rebuilt");
+      const fmt = readFormat(sampleGrid(img, corners, n)[0], n, buildFM(code.version));
+      const enc = encode(code.data, fmt.ecl, {version: code.version, mask: fmt.mask});
+      const d = decodeGrid(enc.grid, enc.n);
+      d.failReason = reason;
+      start(d, "rebuilt", warpPhoto(img, corners, n));
       return;
     } catch (err) {
-      console.warn("sampling failed, rebuilding", err);
+      console.warn("rebuild with scanned settings failed", err);
     }
   }
-  const enc = encode(code.data, "M");
-  start(decodeGrid(enc.grid, enc.n), "rebuilt");
+  const enc = encode(code.data, "M"), d = decodeGrid(enc.grid, enc.n);
+  d.failReason = reason;
+  start(d, "rebuilt");
 }
 let stream = null;
 function stopCamera() {
@@ -1174,7 +1373,7 @@ async function startCamera() {
   const tick = () => {
     if (!stream) return;
     if (vid.readyState >= 2) {
-      const sc = Math.min(1, 800 / vid.videoWidth);
+      const sc = Math.min(1, 1280 / vid.videoWidth);
       c.width = Math.round(vid.videoWidth * sc);
       c.height = Math.round(vid.videoHeight * sc);
       x.drawImage(vid, 0, 0, c.width, c.height);
@@ -1209,17 +1408,30 @@ $("file").onchange = (ev) => {
 };
 $("makeBtn").onclick = () => {
   const t = $("txt").value;
-  if (!t) return;
+  if (!t.trim()) {
+    $("introMsg").textContent = "Type a message first, like your name or a link.";
+    $("txt").focus();
+    return;
+  }
   try { fromText(t, $("ecl").value); } catch (err) { $("introMsg").textContent = err.message; }
 };
 $("txt").addEventListener("keydown", (ev) => { if (ev.key === "Enter") $("makeBtn").click(); });
-$("prevBtn").onclick = () => goto(cur - 1);
-$("nextBtn").onclick = () => goto(cur + 1);
-$("playBtn").onclick = () => {
-  playing = !playing;
-  $("playBtn").textContent = playing ? "Pause" : "Play";
-  if (playing) goto(cur);
-};
+$("txt").addEventListener("input", () => { $("introMsg").textContent = ""; });
+const ECL_NAME = {L: "Low", M: "Medium", Q: "High", H: "Max"};
+function eclHint() {
+  const e = $("ecl").value;
+  $("eclHint").textContent = `${ECL_NAME[e]}: about ${ECL[e].pct}% of the code can get scratched or covered and still scan. More protection makes the code bigger.`;
+}
+$("ecl").addEventListener("change", eclHint);
+eclHint();
+$("prevBtn").onclick = () => { setPaused(false); goto(cur - 1); };
+$("nextBtn").onclick = () => { setPaused(false); goto(cur + 1); };
+$("playBtn").onclick = () => setPaused(!paused);
+// Tap the code itself to pause or resume, like a video.
+$("stage").addEventListener("click", () => {
+  if (!D || $("intro").style.display !== "none" || stream) return;
+  setPaused(!paused);
+});
 $("speedBtn").onclick = () => {
   speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
   $("speedBtn").textContent = speed + "x";
@@ -1232,6 +1444,8 @@ $("againBtn").onclick = () => {
   cur = -1;
   $("dots").innerHTML = "";
   $("intro").style.display = "flex";
+  document.body.classList.add("picking");
+  fitCanvas();
   $("introMsg").textContent = "";
   ["prevBtn", "playBtn", "nextBtn", "againBtn"].forEach((id) => { $(id).disabled = true; });
   $("stepNum").textContent = "Ready";
@@ -1239,19 +1453,20 @@ $("againBtn").onclick = () => {
   $("stepText").textContent = "The animation walks through exactly what your phone does in the split second after it spots a QR code.";
   detail("");
 };
-$("dots").onclick = (ev) => { const i = ev.target.dataset.i; if (i != null) goto(+i); };
+$("dots").onclick = (ev) => { const i = ev.target.dataset.i; if (i != null) { setPaused(false); goto(+i); } };
 $("detail").addEventListener("click", (ev) => {
   const e = ev.target.dataset && ev.target.dataset.ecl;
   if (!e || !D) return;
   const text = D.text, enc = encode(text, e), d = decodeGrid(enc.grid, enc.n);
   D = d;
   D.source = "text";
+  setPaused(false);
   goto(STEPS.length - 1);
 });
 document.addEventListener("keydown", (ev) => {
   if (!D || ev.target.tagName === "INPUT") return;
-  if (ev.key === "ArrowRight") goto(cur + 1);
-  if (ev.key === "ArrowLeft") goto(cur - 1);
+  if (ev.key === "ArrowRight") { setPaused(false); goto(cur + 1); }
+  if (ev.key === "ArrowLeft") { setPaused(false); goto(cur - 1); }
   if (ev.key === " ") { ev.preventDefault(); $("playBtn").click(); }
 });
 fitCanvas();
