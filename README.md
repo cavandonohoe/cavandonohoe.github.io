@@ -265,8 +265,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,699 commits from Dec 2020 to Dec 2026 (728 by me, 971 by scheduled
-bots), touching 4,012,684 lines in total.*
+*1,702 commits from Dec 2020 to Dec 2026 (729 by me, 973 by scheduled
+bots), touching 4,012,742 lines in total.*
 
 ## Setup and Local Development
 
