@@ -42,16 +42,18 @@ runs:
     # System libraries for the compiled packages in renv.lock. Keep this list in
     # sync with the project's dependency tree (units/sf -> gdal/geos/proj/udunits,
     # pdftools -> poppler, magick -> imagemagick, rsvg -> librsvg).
+    # Cached across runs (keyed on this package list), so warm runs skip the
+    # ~40s apt-get update + install. Bump `version` to force a fresh cache.
     - name: Install system dependencies
-      shell: bash
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y \
-          cmake git libcurl4-openssl-dev libfontconfig1-dev libfreetype6-dev \
-          libfribidi-dev libgdal-dev libgeos-dev libgit2-dev libharfbuzz-dev \
-          libicu-dev libjpeg-dev libmagick++-dev libnode-dev libpng-dev \
-          libpoppler-cpp-dev libproj-dev librsvg2-dev libssl-dev libtiff-dev \
-          libudunits2-dev libuv1-dev libwebp-dev libx11-dev libxml2-dev make \
+      uses: awalsh128/cache-apt-pkgs-action@v2.0.4
+      with:
+        version: "1"
+        packages: >-
+          cmake git libcurl4-openssl-dev libfontconfig1-dev libfreetype6-dev
+          libfribidi-dev libgdal-dev libgeos-dev libgit2-dev libharfbuzz-dev
+          libicu-dev libjpeg-dev libmagick++-dev libnode-dev libpng-dev
+          libpoppler-cpp-dev libproj-dev librsvg2-dev libssl-dev libtiff-dev
+          libudunits2-dev libuv1-dev libwebp-dev libx11-dev libxml2-dev make
           pandoc zlib1g-dev
 
     - if: ${{ inputs.restore == 'true' }}

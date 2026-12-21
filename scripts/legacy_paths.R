@@ -61,4 +61,3 @@ for (page in names(redirects)) {
 
 message("legacy_paths: wrote ", length(aliases), " aliases and ",
         length(redirects), " redirects")
-# temp: preview comment test
