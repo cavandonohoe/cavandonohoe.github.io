@@ -29,8 +29,10 @@ main{flex:1;min-height:0;display:flex;gap:18px;padding:14px 18px}
   main{flex-direction:column;padding:8px;gap:8px}
   .left{flex:none;height:min(100vw,56dvh);gap:6px}
   #caption{height:44px;font-size:14px;padding:0 8px}
-  .side{width:auto!important;flex:1 1 0!important;min-height:0;gap:6px!important}
-  #stepText{max-height:6.2em;overflow:auto}
+  .side{width:auto!important;flex:1 1 0!important;min-height:0;gap:6px!important;
+    overflow-y:auto;overscroll-behavior:contain}
+  #detail{flex:none!important;overflow:visible!important}
+  .controls{position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 16px var(--bg)}
   .controls button{padding:7px 10px}
   .panel{padding:10px 12px!important;border-radius:12px!important}
   #stepTitle{font-size:17px!important;margin:0 0 4px!important}
@@ -1081,7 +1083,7 @@ const STEPS = [
   }},
   {name: "Damage", async run() {
     V.grid = D.masked;
-    setText("How much can you cover up?", `Let's slap a sticker on the middle and grow it until a real QR reader (the open-source <b>jsQR</b> library, nothing from this page) fails. This code is level <b>${D.ecl}</b>. Try the other levels below to see the backup bytes earn their keep.`);
+    setText("How much can you cover up?", `Let's slap a sticker on the middle and grow it until a real QR reader (the open-source <b>jsQR</b> library, nothing from this page) fails. This code is level <b>${D.ecl}</b>; when it's done, try the other levels.`);
     const btns = () => `<div class="row" style="margin-top:10px">${Object.keys(ECL).map((k) => `<button data-ecl="${k}" ${k === D.ecl ? 'class="primary"' : ""}>Level ${k}</button>`).join("")}</div>`;
     if (typeof jsQR !== "function") { detail(`<p class="note">jsQR didn't load (offline?), so the live damage test is unavailable.</p>`); return; }
     const n = D.n, q = 4, s = 6, W = (n + 2 * q) * s, c = document.createElement("canvas");
@@ -1100,14 +1102,14 @@ const STEPS = [
       const ok = !!r && r.data === D.text;
       V.cover = side > 0 ? {off, side, ok} : null;
       cap(`Sticker covers <span class="k">${pct}%</span> → ${ok ? '<span style="color:#3ecf8e">✓ still reads</span>' : '<span style="color:#ff5d73">✗ unreadable</span>'}`);
-      detail(`<div>Covered: <b>${pct}%</b> of the code</div><div class="okbad ${ok ? "ok" : "bad"}">${ok ? "✓ still reads" : "✗ can't read it anymore"}</div>${btns()}`);
+      detail(`<div>Covered: <b>${pct}%</b> of the code</div><div class="okbad ${ok ? "ok" : "bad"}">${ok ? "✓ still reads" : "✗ can't read it anymore"}</div>`);
       if (!ok) break;
       lastOk = pct;
       await sleep(pct < 10 ? 380 : 240);
     }
     cap(`Level <span class="k">${D.ecl}</span> survived <span class="k">${Math.max(0, lastOk)}%</span> covered. Try another level →`);
-    detail(`<div>Level <b>${D.ecl}</b> survived about <b>${Math.max(0, lastOk)}%</b> covered.</div>
-      <p class="note">That's less than the advertised ${ECL[D.ecl].pct}% because the sticker also eats some of the bookkeeping squares in the middle. Designers who put logos on QR codes pick level H for this reason.</p>${btns()}`);
+    detail(`<div>Level <b>${D.ecl}</b> survived about <b>${Math.max(0, lastOk)}%</b> covered. Try another level:</div>${btns()}
+      <p class="note">That's less than the advertised ${ECL[D.ecl].pct}% because the sticker also eats some of the bookkeeping squares in the middle. Designers who put logos on QR codes pick level H for this reason.</p>`);
   }}
 ];
 
