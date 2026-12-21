@@ -65,6 +65,21 @@ saved_eligible <- snapshot |>
 saved_unique <- manifest$saved_cohort_unique_shows
 top250_check <- validation |> dplyr::filter(file == "top250_imdb_series.csv")
 stopifnot(nrow(saved_eligible) == 1, nrow(top250_check) == 1, !is.null(manifest$repo_commit))
+# Hover text per show: every primary-cutoff episode, best first.
+episode_hover <- episodes |>
+  dplyr::filter(rating >= 9.7, votes >= 5000) |>
+  dplyr::arrange(series_id, dplyr::desc(rating), dplyr::desc(votes)) |>
+  dplyr::mutate(line = paste0(
+    ifelse(is.na(season) | is.na(episode), "",
+           paste0("S", season, "E", episode, " ")),
+    htmltools::htmlEscape(episode_title), " (", sprintf("%.1f", rating), ")"
+  )) |>
+  dplyr::group_by(series_id) |>
+  dplyr::summarise(episode_lines = paste(line, collapse = "<br>"), .groups = "drop")
+hover_text <- function(d) {
+  lines <- episode_hover$episode_lines[match(d$series_id, episode_hover$series_id)]
+  paste0("<b>", htmltools::htmlEscape(as.character(d$series_title)), "</b><br>", lines)
+}
 source_url <- paste0(
   "https://github.com/cavandonohoe/cavandonohoe.github.io/tree/",
   manifest$repo_commit, "/analysis/imdb-exceptional-episodes"
@@ -116,6 +131,7 @@ I haven't verified today's Top 250 membership because IMDb's live chart blocked 
 
 This is an episode count, so longer shows have more chances to qualify. It is not a ranking of overall show quality.
 The labels show each count and its series-vote total; the full searchable table follows.
+Hover over a bar (or tap it on a phone) to list that show's exceptional episodes.
 On phones, labels sit above thicker bars that use the available chart width.
 
 ```{r leaderboard-chart}
@@ -125,7 +141,9 @@ chart <- plotly::plot_ly(
   leaders, height = 650, x = ~exceptional_episodes, y = ~series_title, type = "bar", orientation = "h",
   text = ~paste0(exceptional_episodes, " exceptional episodes<br>",
                  fmt(series_votes), " series votes"),
-  hoverinfo = "skip", textposition = "outside", textfont = list(size = 11),
+  hovertext = hover_text(leaders), hoverinfo = "text",
+  hoverlabel = list(align = "left", font = list(size = 11)),
+  textposition = "outside", textfont = list(size = 11),
   cliponaxis = FALSE, marker = list(color = "#287d8e")
 )
 plotly::layout(chart, height = 650, dragmode = FALSE, margin = list(l = 190),
@@ -186,6 +204,7 @@ DT::datatable(show_table, rownames = FALSE, extensions = c("Buttons", "Responsiv
 This view divides the primary exceptional-episode count by the show's total episode count.
 Short shows can rank highly with only a few standout episodes. The labels show the numerator, denominator,
 percentage, and how many of the show's episodes have a rating.
+Hover over a bar to list the episodes.
 Shows without an exceptional episode are omitted from this chart and remain in the full table above.
 
 ```{r percentage-chart}
@@ -198,7 +217,9 @@ plotly::plot_ly(
   share_leaders, height = 650, x = ~percent_exceptional, y = ~series_title, type = "bar", orientation = "h",
   text = ~paste0(exceptional_episodes, " / ", linked_episodes, " episodes<br>",
                  sprintf("%.2f", percent_exceptional), "% · ", fmt(rated_episodes), " rated"),
-  hoverinfo = "skip", textposition = "outside", textfont = list(size = 11),
+  hovertext = hover_text(share_leaders), hoverinfo = "text",
+  hoverlabel = list(align = "left", font = list(size = 11)),
+  textposition = "outside", textfont = list(size = 11),
   cliponaxis = FALSE, marker = list(color = "#6b5b95")
 ) |>
   plotly::layout(height = 650, dragmode = FALSE, margin = list(l = 210),
