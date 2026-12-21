@@ -19,6 +19,8 @@ extract_imdb_id <- function(input) {
 # imdb_datasets.R). IMDb's WAF 403s server-side requests to its GraphQL
 # endpoint, so we no longer query it.
 source(here::here("scripts", "web_scraping", "imdb_datasets.R"))
+# Full air dates (IMDb dumps only have the year) come from TVmaze.
+source(here::here("scripts", "web_scraping", "tvmaze_air_dates.R"))
 
 get_imdb_all_episodes <- function(imdb_input) {
   get_imdb_dataset_episodes(extract_imdb_id(imdb_input))
@@ -124,6 +126,8 @@ update_show <- function(name, imdb_input, csv_path,
       }
     }
   }
+
+  fetched <- add_air_dates(fetched, extract_imdb_id(imdb_input), existing)
 
   readr::write_csv(fetched, csv_path)
 
