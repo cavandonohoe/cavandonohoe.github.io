@@ -57,7 +57,7 @@
     {
       "project": "apps",
       "tracked_files": 15,
-      "commits_touching_project": 31,
+      "commits_touching_project": 32,
       "top_extensions": [
         [
           ".json",
@@ -109,12 +109,12 @@
     },
     {
       "project": "css",
-      "tracked_files": 4,
-      "commits_touching_project": 8,
+      "tracked_files": 5,
+      "commits_touching_project": 9,
       "top_extensions": [
         [
           ".css",
-          4
+          5
         ]
       ]
     },
@@ -147,7 +147,7 @@
     {
       "project": "header",
       "tracked_files": 11,
-      "commits_touching_project": 20,
+      "commits_touching_project": 21,
       "top_extensions": [
         [
           ".png",
@@ -174,7 +174,7 @@
     {
       "project": "images",
       "tracked_files": 20,
-      "commits_touching_project": 212,
+      "commits_touching_project": 214,
       "top_extensions": [
         [
           ".jpg",
@@ -190,6 +190,17 @@
         ],
         [
           ".webp",
+          1
+        ]
+      ]
+    },
+    {
+      "project": "js",
+      "tracked_files": 1,
+      "commits_touching_project": 1,
+      "top_extensions": [
+        [
+          ".js",
           1
         ]
       ]
