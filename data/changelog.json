@@ -1,6 +1,24 @@
 {
-  "generated_at": "2026-12-22T21:38:28.335814+00:00",
+  "generated_at": "2026-12-23T21:27:58.031298+00:00",
   "events": [
+    {
+      "date": "2026-12-23",
+      "type": "merged_pr",
+      "title": "deps: bump hono from 4.13.18 to 4.13.28 in /tools/tohs-apps-script",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/417"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "merged_pr",
+      "title": "Move Detour Finder to Archive",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/418"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "merged_pr",
+      "title": "Advance podcast cutoff to December 8 and reconcile saved queue",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/419"
+    },
     {
       "date": "2026-12-22",
       "type": "merged_pr",
@@ -220,12 +238,6 @@
     {
       "date": "2026-11-23",
       "type": "merged_pr",
-      "title": "deps: bump @supabase/supabase-js from 2.119.0 to 2.119.2 in /movie-ranker in the npm-minor-patch group",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/368"
-    },
-    {
-      "date": "2026-11-23",
-      "type": "merged_pr",
       "title": "Read IMDb episode data from official datasets instead of GraphQL",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/371"
     },
@@ -237,6 +249,25 @@
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-23",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "5 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/6a98b74adb73d6ddc56fc730d84e43941b587343"
+        },
+        {
+          "emoji": "\ud83d\udcbb",
+          "text": "3 PRs merged"
+        },
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "Podcast + Spotify experience improved",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/419"
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "items": [
@@ -415,21 +446,6 @@
           "emoji": "\ud83c\udfa7",
           "text": "4 podcast episodes added",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/ee1bbdf5ebb16d9fe9198185f8fc7a8c701945d8"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "6 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/864262ee3ee7f4a7c4760808643b22dbc87e5b9f"
-        },
-        {
-          "emoji": "\ud83d\udcc4",
-          "text": "CV rebuilt from the latest source data",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/390"
         }
       ]
     }
