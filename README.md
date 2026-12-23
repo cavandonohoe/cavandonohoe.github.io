@@ -178,7 +178,9 @@ manual is a click away on the Actions tab.
   then redeploys the podcast dashboard on Posit Connect Cloud.
 - `update_tohs_reunion.yml` – hourly TOHS reunion sheet snapshot.
 - `update_page_views.yml` – daily GA4 pull that reorders the homepage
-  Projects grid by traffic.
+  Projects grid by traffic. `js/popularity.js` reads the same ranking to
+  put heat dots on the Projects dropdown and a “Top 5” badge on the top
+  cards.
 - `year-in-review.yml` – daily current-year developer review, plus a Jan
   1 snapshot of the year that just ended.
 - `activity-art.yml` – daily 30-day commit activity SVG.
@@ -265,8 +267,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,725 commits from Dec 2020 to Dec 2026 (733 by me, 992 by scheduled
-bots), touching 4,013,724 lines in total.*
+*1,730 commits from Dec 2020 to Dec 2026 (733 by me, 997 by scheduled
+bots), touching 4,013,831 lines in total.*
 
 ## Setup and Local Development
 
