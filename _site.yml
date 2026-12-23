@@ -68,8 +68,6 @@ navbar:
       - text: "--- Visualizations ---"
       - text: "Saved Podcast Episodes"
         href: https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/
-      - text: "Detour Finder"
-        href: detour-finder/index.html
       - text: "QR X-ray: How a QR Code Becomes Words"
         href: qr-xray/index.html
       - text: "When Were Confederate Statues Erected?"
@@ -103,6 +101,8 @@ navbar:
         href: covid_cases_nostalgia.html
       - text: "Why I Own Google"
         href: why_google.html
+      - text: "Detour Finder"
+        href: detour-finder/index.html
     - text: "Learn R"
       icon: fa-graduation-cap
       menu:

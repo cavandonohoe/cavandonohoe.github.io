@@ -67,8 +67,6 @@ Check out my website at <https://cavandonohoe.github.io>
 - [Saved Podcast
   Episodes](https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/)
   (Shiny)
-- [Detour
-  Finder](https://cavandonohoe.github.io/detour-finder/index.html)
 - [QR X-ray: How a QR Code Becomes
   Words](https://cavandonohoe.github.io/qr-xray/index.html)
 - [When Were Confederate Statues
@@ -123,6 +121,8 @@ Check out my website at <https://cavandonohoe.github.io>
 - [Covid Cases: Then &
   Now](https://cavandonohoe.github.io/covid_cases_nostalgia.html)
 - [Why I Own Google](https://cavandonohoe.github.io/why_google.html)
+- [Detour
+  Finder](https://cavandonohoe.github.io/detour-finder/index.html)
 
 ## Automation
 
@@ -265,8 +265,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,713 commits from Dec 2020 to Dec 2026 (731 by me, 982 by scheduled
-bots), touching 4,013,466 lines in total.*
+*1,721 commits from Dec 2020 to Dec 2026 (731 by me, 990 by scheduled
+bots), touching 4,013,634 lines in total.*
 
 ## Setup and Local Development
 
