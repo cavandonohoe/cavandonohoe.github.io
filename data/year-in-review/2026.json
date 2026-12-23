@@ -1,12 +1,12 @@
 {
   "year": 2026,
-  "commits": 394,
-  "pull_requests": 314,
+  "commits": 395,
+  "pull_requests": 315,
   "repositories_touched": 4,
-  "lines_added": 537918,
+  "lines_added": 537920,
   "most_used_language": "R",
   "language_lines_added": {
-    "R": 28940,
+    "R": 28942,
     "Python": 4901,
     "HTML": 3747,
     "JavaScript": 2935,
@@ -4379,8 +4379,13 @@
       {
         "repository": "cavandonohoe/cavandonohoe.github.io",
         "path": "scripts/web_scraping/imdb_season_episode_ratings_plot.R",
-        "lines_added": 5,
+        "lines_added": 7,
         "commits": [
+          {
+            "sha": "7acd5babc9f1db987f70908591272f559afc69f5",
+            "date": "2026-12-22",
+            "lines_added": 2
+          },
           {
             "sha": "c6d5e9573470a06d0eed93a132718d614d1e349b",
             "date": "2026-12-21",
@@ -5007,7 +5012,7 @@
     23,
     108,
     37,
-    29
+    30
   ],
   "daily_activity": [
     {
@@ -5567,12 +5572,12 @@
     },
     {
       "date": "2026-12-22",
-      "commits": 1,
-      "lines_added": 6
+      "commits": 2,
+      "lines_added": 8
     }
   ],
   "biggest_project": "cavandonohoe.github.io",
-  "biggest_project_commits": 330,
+  "biggest_project_commits": 331,
   "repositories": [
     "cavandonohoe/cavandonohoe",
     "cavandonohoe/cavandonohoe.github.io",
@@ -5580,12 +5585,12 @@
     "cavandonohoe/rent-vs-buy"
   ],
   "repository_commits": {
-    "cavandonohoe/cavandonohoe.github.io": 330,
+    "cavandonohoe/cavandonohoe.github.io": 331,
     "cavandonohoe/rent-vs-buy": 32,
     "cavandonohoe/confederate_statues": 21,
     "cavandonohoe/cavandonohoe": 11
   },
   "scope": "Author-matched commits on the default branch of public, non-fork repositories owned by the user, including archived projects. Dates use UTC; bot-authored or bot-committed commits, deploy commits, and other authors are excluded. Moved files count only changed lines. Language totals use .gitattributes Linguist overrides plus built-in generated, vendored, dependency, build, docs, minified, and raw HTML input patterns. Overall lines added still include all files. PRs count public pull requests the user authored and merged into their own repositories during the year, when available.",
   "is_partial_year": true,
-  "generated_at": "2026-12-22T16:06:25.026227+00:00"
+  "generated_at": "2026-12-23T15:57:32.052294+00:00"
 }
