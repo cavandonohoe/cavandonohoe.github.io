@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Site Traffic</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P51TN2DWZM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-P51TN2DWZM', {
+    'anonymize_ip': true
+  });
+</script>
+<!-- Popularity markers on the Projects dropdown and homepage cards -->
+<link rel="stylesheet" href="css/popularity.css">
+<script src="js/popularity.js" defer></script>
+<!-- Favicons and app icons -->
+<link rel="apple-touch-icon" sizes="180x180" href="header/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="header/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="header/favicon-16x16.png">
+<link rel="manifest" href="header/site.webmanifest">
+<link rel="mask-icon" href="header/safari-pinned-tab.svg" color="#5bbad5">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+<!-- Dark mode + site-wide styling -->
+<style>
+:root {
+  --bg-color: #fff;
+  --text-color: #333;
+  --card-bg: #f8f9fa;
+  --card-border: #dee2e6;
+  --card-shadow: rgba(0,0,0,0.08);
+  --link-color: #337ab7;
+  --code-bg: #f5f5f5;
+  --table-stripe: #f9f9f9;
+  --accordion-bg: #337ab7;
+  --accordion-hover: #286090;
+  --muted-text: #777;
+  --footer-text: #ccc;
+  --well-bg: #f5f5f5;
+}
+
+[data-theme="dark"] {
+  --bg-color: #1a1a2e;
+  --text-color: #e0e0e0;
+  --card-bg: #16213e;
+  --card-border: #0f3460;
+  --card-shadow: rgba(0,0,0,0.3);
+  --link-color: #64b5f6;
+  --code-bg: #16213e;
+  --table-stripe: #16213e;
+  --accordion-bg: #0f3460;
+  --accordion-hover: #1a4a8a;
+  --muted-text: #aaa;
+  --footer-text: #999;
+  --well-bg: #16213e;
+}
+
+body {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="dark"] .container-fluid,
+[data-theme="dark"] .container {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+[data-theme="dark"] h1, [data-theme="dark"] h2,
+[data-theme="dark"] h3, [data-theme="dark"] h4 {
+  color: var(--text-color) !important;
+}
+
+[data-theme="dark"] a { color: var(--link-color); }
+[data-theme="dark"] code { background-color: var(--code-bg); color: #e0e0e0; }
+[data-theme="dark"] pre { background-color: var(--code-bg); border-color: var(--card-border); }
+[data-theme="dark"] .well { background-color: var(--well-bg); border-color: var(--card-border); }
+[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) { background-color: var(--table-stripe); }
+[data-theme="dark"] .table { color: var(--text-color); }
+[data-theme="dark"] img { opacity: 0.9; }
+
+.dark-mode-toggle {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px 12px;
+  margin-top: 8px;
+  color: #9d9d9d;
+  transition: color 0.2s;
+}
+.dark-mode-toggle:hover { color: #fff; }
+
+/* Long navbar menus: the navbar is fixed, so a dropdown taller than the
+   viewport can't be reached by scrolling the page. Let it scroll itself. */
+@media (min-width: 768px) {
+  .navbar-fixed-top .dropdown-menu {
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+/* Collapsed (mobile) menu: Bootstrap caps it at 340px; use the full screen. */
+@media (max-width: 767px) {
+  .navbar-fixed-top .navbar-collapse {
+    max-height: calc(100vh - 50px);
+    max-height: calc(100dvh - 50px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Hamburger icon morphs into an X while the menu is open.
+     Bootstrap drops .collapsed from the button when the menu opens. */
+  .navbar-toggle .icon-bar {
+    transition: transform 0.3s ease, opacity 0.2s ease;
+    transform-origin: center;
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Menu items fade and slide in as the menu opens. */
+  .navbar-collapse.collapsing .navbar-nav > li,
+  .navbar-collapse.in .navbar-nav > li {
+    animation: navItemIn 0.3s ease both;
+  }
+  .navbar-collapse .navbar-nav > li:nth-child(2) { animation-delay: 0.03s; }
+  .navbar-collapse .navbar-nav > li:nth-child(3) { animation-delay: 0.06s; }
+  .navbar-collapse .navbar-nav > li:nth-child(4) { animation-delay: 0.09s; }
+  .navbar-collapse .navbar-nav > li:nth-child(5) { animation-delay: 0.12s; }
+  .navbar-collapse .navbar-nav > li:nth-child(6) { animation-delay: 0.15s; }
+  .navbar-collapse .navbar-nav > li:nth-child(n+7) { animation-delay: 0.18s; }
+}
+@keyframes navItemIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar-toggle .icon-bar { transition: none; }
+  .navbar-collapse .navbar-nav > li { animation: none !important; }
+}
+
+/* Live homepage activity */
+.live-activity-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 1.5em;
+  margin: 1em 0 1.25em;
+  box-shadow: 0 4px 18px var(--card-shadow);
+}
+.live-activity-topline {
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  margin-bottom: 1.25em;
+}
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2da44e;
+  box-shadow: 0 0 0 4px rgba(45,164,78,.12);
+  margin-right: 7px;
+}
+.live-updated { float: right; font-weight: 400; letter-spacing: normal; text-transform: none; }
+.live-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; }
+.live-stat { border-right: 1px solid var(--card-border); }
+.live-stat:last-child { border-right: 0; }
+.live-stat strong { display: block; font-size: 2em; line-height: 1; color: var(--text-color); }
+.live-stat span { display: block; margin-top: .45em; color: var(--muted-text); font-size: .85em; }
+.live-art-wrap { margin-top: 1.3em; border-top: 1px solid var(--card-border); padding-top: 1em; }
+.live-activity-art { width: 100%; height: auto; display: block; opacity: 1 !important; }
+.live-explainer { color: var(--muted-text); font-size: .86em; margin: .8em 0 0; }
+.recent-activity {
+  margin: 1em 0 2em;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 1.2em 1.35em;
+  box-shadow: 0 2px 10px var(--card-shadow);
+}
+.recent-activity-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; border-bottom: 1px solid var(--card-border); padding-bottom: .75em; margin-bottom: .2em; }
+.recent-activity-heading h3 { margin: 0; }
+.recent-activity-heading > span { color: var(--muted-text); font-size: .82em; }
+.activity-day { display: grid; grid-template-columns: 78px 1fr; gap: 1em; padding: .9em 0; border-bottom: 1px solid var(--card-border); }
+.activity-day:last-child { border-bottom: 0; padding-bottom: .2em; }
+.activity-date { font-size: .78em; font-weight: 800; letter-spacing: .08em; color: var(--muted-text); padding-top: .15em; }
+.activity-day ul { list-style: none; padding: 0; margin: 0; }
+.activity-day li { padding: .2em 0; line-height: 1.45; }
+.activity-day li a { color: var(--text-color); text-decoration: none; }
+.activity-day li a:hover { color: var(--link-color); text-decoration: underline; }
+.activity-emoji { display: inline-block; width: 1.8em; margin-right: .15em; }
+@media (max-width: 600px) {
+  .live-stat-grid { grid-template-columns: 1fr; }
+  .live-stat { border-right: 0; border-bottom: 1px solid var(--card-border); padding-bottom: .8em; }
+  .live-stat:last-child { border-bottom: 0; }
+  .live-updated { float: none; display: block; margin-top: .4em; }
+  .recent-activity-heading { display: block; }
+  .recent-activity-heading > span { display: block; margin-top: .3em; }
+  .activity-day { grid-template-columns: 1fr; gap: .35em; }
+  .activity-date { padding-top: 0; }
+}
+
+/* Project cards */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2em;
+  margin: 1.5em 0;
+}
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 1.4em;
+  text-decoration: none !important;
+  color: var(--text-color) !important;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: block;
+  box-shadow: 0 2px 8px var(--card-shadow);
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px var(--card-shadow);
+  text-decoration: none !important;
+}
+.project-card .card-icon { font-size: 2em; margin-bottom: 0.4em; }
+.project-card h3 { font-size: 1.05em; margin: 0 0 0.4em 0; color: var(--link-color) !important; }
+.project-card p { font-size: 0.88em; color: var(--muted-text); margin: 0; line-height: 1.4; }
+
+.gh-contrib-link { display: block; text-decoration: none !important; margin: 1.2em 0 1.8em 0; }
+.gh-contrib-chart { display: block; width: 100%; max-width: 740px; height: auto; margin: 0 auto; padding: 1em; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; box-shadow: 0 2px 8px var(--card-shadow); transition: box-shadow 0.2s; }
+.gh-contrib-link:hover .gh-contrib-chart { box-shadow: 0 6px 20px var(--card-shadow); }
+[data-theme="dark"] .gh-contrib-chart { opacity: 1; }
+.float { margin-bottom: 2.5em; }
+.figcaption { font-size: 0.88em; font-style: italic; color: var(--muted-text); text-align: center; margin-top: 0.5em; line-height: 1.4; }
+.data-timestamp { display: inline-block; background: var(--well-bg); border: 1px solid var(--card-border); border-radius: 4px; padding: 3px 10px; font-size: 0.82em; color: var(--muted-text); margin-bottom: 1em; }
+details.table-accordion { margin: 1em 0; }
+details.table-accordion > summary { display: block; width: 100%; padding: 14px 20px; font-size: 1.1em; font-weight: 600; color: #fff; background: var(--accordion-bg); border: none; border-radius: 6px; cursor: pointer; list-style: none; text-align: center; transition: background 0.2s ease; }
+details.table-accordion > summary::-webkit-details-marker { display: none; }
+details.table-accordion > summary::before { content: "\25B6\00a0\00a0"; font-size: 0.85em; }
+details.table-accordion[open] > summary { border-radius: 6px 6px 0 0; background: var(--accordion-hover); }
+details.table-accordion[open] > summary::before { content: "\25BC\00a0\00a0"; }
+details.table-accordion > summary:hover { background: var(--accordion-hover); }
+</style>
+<script>
+(function() {
+  var saved = localStorage.getItem('theme') || 'light';
+  if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+})();
+</script>
+<!-- Meta tags for SEO and social sharing -->
+<meta name="description" content="Cavan Donohoe - Data Scientist. Personal website showcasing data science projects, R tutorials, and professional experience.">
+<meta name="keywords" content="data science, R programming, data analysis, R Markdown, Cavan Donohoe">
+<meta name="author" content="Cavan Donohoe">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cavandonohoe.github.io/">
+<meta property="og:title" content="Cavan Donohoe - Data Scientist">
+<meta property="og:description" content="Data Scientist passionate about making workflows easier through automation and reproducible analysis.">
+<meta property="og:image" content="https://cavandonohoe.github.io/header/android-chrome-512x512.png">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://cavandonohoe.github.io/">
+<meta property="twitter:title" content="Cavan Donohoe - Data Scientist">
+<meta property="twitter:description" content="Data Scientist passionate about making workflows easier through automation and reproducible analysis.">
+<meta property="twitter:image" content="https://cavandonohoe.github.io/header/android-chrome-512x512.png">
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Cavan Donohoe</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">
+    <span class="fa fa-home"></span>
+     
+    Home
+  </a>
+</li>
+<li>
+  <a href="about.html">
+    <span class="fa fa-info"></span>
+     
+    About Me
+  </a>
+</li>
+<li>
+  <a href="services.html">
+    <span class="fa fa-wrench"></span>
+     
+    Services
+  </a>
+</li>
+<li>
+  <a href="cv.html">
+    <span class="fa fa-id-card"></span>
+     
+    CV
+  </a>
+</li>
+<li>
+  <a href="publications.html">
+    <span class="fa fa-book"></span>
+     
+    Publications
+  </a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-laptop"></span>
+     
+    Projects
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li class="dropdown-header">--- Movies &amp; TV ---</li>
+    <li>
+      <a href="imdb_exceptional_episodes.html">Exceptional IMDb Episodes</a>
+    </li>
+    <li>
+      <a href="imdb_top_250_tv_series.html">IMDb TV Series</a>
+    </li>
+    <li>
+      <a href="imdb_rating_plot.html">IMDb Rating Plot by Season and Episode</a>
+    </li>
+    <li>
+      <a href="tv_decline_leaderboard.html">Did They Quit While They Were Ahead?</a>
+    </li>
+    <li>
+      <a href="top_250_imdb_with_rt.html">Top 250 IMDb Movies with Rotten Tomato Scores</a>
+    </li>
+    <li>
+      <a href="best_picture_nominees.html">Best Picture Nominees</a>
+    </li>
+    <li>
+      <a href="best_pic_vs_top_1000.html">Best Picture and Top 1000 Box Office</a>
+    </li>
+    <li>
+      <a href="director_box_office_trajectory.html">Director Box Office Trajectory</a>
+    </li>
+    <li>
+      <a href="my_imdb.html">My IMDb Ratings</a>
+    </li>
+    <li class="dropdown-header">--- Sports &amp; Personal ---</li>
+    <li>
+      <a href="avca_all_americans.html">AVCA Men's Volleyball All-Americans</a>
+    </li>
+    <li>
+      <a href="firefighter_schedule.html">Jason, Owen, and Wyett's Firefighter Schedule</a>
+    </li>
+    <li>
+      <a href="google_maps_saved_places.html">Google Maps: Want To Go + Favorites</a>
+    </li>
+    <li>
+      <a href="la_times_101.html">L.A. Times 101 Restaurant Tracker</a>
+    </li>
+    <li>
+      <a href="my_travels.html">Get Bloggy With It</a>
+    </li>
+    <li>
+      <a href="tohs_reunion.html">TOHS Class of 2012 Reunion</a>
+    </li>
+    <li>
+      <a href="site_traffic.html">Site Traffic</a>
+    </li>
+    <li class="dropdown-header">--- Visualizations ---</li>
+    <li>
+      <a href="https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/">Saved Podcast Episodes</a>
+    </li>
+    <li>
+      <a href="qr-xray/index.html">QR X-ray: How a QR Code Becomes Words</a>
+    </li>
+    <li>
+      <a href="confederate_statues.html">When Were Confederate Statues Erected?</a>
+    </li>
+    <li>
+      <a href="maze-art.html">Animated Procedural Maze</a>
+    </li>
+    <li>
+      <a href="sierpinski_triangle.html">Sierpinski Triangle</a>
+    </li>
+    <li>
+      <a href="airplane_boarding.html">Airplane Boarding Simulation</a>
+    </li>
+    <li class="dropdown-header">--- Real Estate &amp; Finance ---</li>
+    <li>
+      <a href="us_rental_markets.html">US Rental Investment Markets</a>
+    </li>
+    <li>
+      <a href="rental_desk.html">Rental Desk: Live Scoreboard</a>
+    </li>
+    <li>
+      <a href="la_real_estate.html">LA Neighborhoods: Price per Sq Ft</a>
+    </li>
+    <li>
+      <a href="la_housing_heatmap.html">LA Housing Prices: Animated Heat Map</a>
+    </li>
+    <li>
+      <a href="https://cavandonohoe-rent-vs-buy.share.connect.posit.cloud/">Rent vs. Buy Calculator</a>
+    </li>
+    <li class="dropdown-header">--- Data Science &amp; Clinical ---</li>
+    <li>
+      <a href="sdtm_with_r.html">SDTM with R</a>
+    </li>
+    <li>
+      <a href="agent_experiments.html">Teams of AI Agents</a>
+    </li>
+    <li class="dropdown-header">--- Archive ---</li>
+    <li>
+      <a href="sp500.html">S&amp;P 500 Perspective</a>
+    </li>
+    <li>
+      <a href="covid_cases_nostalgia.html">Covid Cases: Then &amp; Now</a>
+    </li>
+    <li>
+      <a href="why_google.html">Why I Own Google</a>
+    </li>
+    <li>
+      <a href="detour-finder/index.html">Detour Finder</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-graduation-cap"></span>
+     
+    Learn R
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="learn_r.html">Course Overview</a>
+    </li>
+    <li class="dropdown-header">--- Lessons ---</li>
+    <li>
+      <a href="intro_to_r.html">1. Introduction to R</a>
+    </li>
+    <li>
+      <a href="basic_operations_r.html">2. Basic Operations</a>
+    </li>
+    <li>
+      <a href="data_manipulation_r.html">3. Data Manipulation</a>
+    </li>
+    <li>
+      <a href="data_visualization_r.html">4. Data Visualization</a>
+    </li>
+    <li>
+      <a href="statistics_with_r.html">5. Statistics with R</a>
+    </li>
+    <li>
+      <a href="rmarkdown_r.html">6. Reproducible Reports with R Markdown</a>
+    </li>
+    <li>
+      <a href="capstone_r.html">7. Capstone Project</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Site Traffic</h1>
+
+</div>
+
+
+<meta property="og:title" content="Site Traffic">
+<meta property="og:description"
+  content="Visitors, page views, top pages, and traffic sources, refreshed daily.">
+<meta property="og:url" content="https://cavandonohoe.github.io/site_traffic.html">
+<meta property="og:type" content="article">
+<style type="text/css">
+.traffic-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px; margin: 16px 0 24px; }
+.traffic-tile { border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; }
+.traffic-tile .label { font-size: 0.85em; color: #555; margin: 0; }
+.traffic-tile .value { font-size: 1.8em; font-weight: 600; margin: 2px 0; }
+.traffic-tile .sub { font-size: 0.8em; color: #555; margin: 0; }
+.traffic-bars { width: 100%; max-width: 640px; border-collapse: collapse; margin-bottom: 24px; }
+.traffic-bars td { padding: 4px 8px; vertical-align: middle; }
+.traffic-bars td.num { text-align: right; white-space: nowrap; width: 80px; }
+.traffic-bars .bar { background: #3b6ea5; height: 12px; border-radius: 2px; }
+.traffic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px; }
+</style>
+<p>How many people visit this site, what they read, and how they got
+here. The numbers come from Google Analytics and refresh every morning.
+Everything here is aggregated: no individual visitors, cities, or
+referrer URLs.</p>
+<span class="data-timestamp">Data last updated: December 24, 2026
+(through the previous day)</span>
+<div class="traffic-tiles">
+<div class="traffic-tile">
+<p class="label">
+Visitors, last 30 days
+</p>
+<p class="value">
+179
+</p>
+<p class="sub">
+56 in the last 7 days
+</p>
+</div>
+<div class="traffic-tile">
+<p class="label">
+Page views, last 30 days
+</p>
+<p class="value">
+303
+</p>
+<p class="sub">
+110 in the last 7 days
+</p>
+</div>
+<div class="traffic-tile">
+<p class="label">
+Sessions, last 30 days
+</p>
+<p class="value">
+230
+</p>
+<p class="sub">
+78 in the last 7 days
+</p>
+</div>
+<div class="traffic-tile">
+<p class="label">
+Page views, last 365 days
+</p>
+<p class="value">
+2,440
+</p>
+<p class="sub">
+1,525 visitors
+</p>
+</div>
+</div>
+<div id="daily-page-views" class="section level2">
+<h2>Daily page views</h2>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-8a59a2306c0e38990c01" style="width:864px;height:384px;"></div>
+<script type="application/json" data-for="htmlwidget-8a59a2306c0e38990c01">{"x":{"data":[{"orientation":"v","width":[0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519,0.90000000000145519],"base":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"x":[20447,20448,20449,20450,20451,20452,20453,20454,20455,20456,20457,20458,20459,20460,20461,20462,20463,20464,20465,20466,20467,20468,20469,20470,20471,20472,20473,20474,20475,20476,20477,20478,20479,20480,20481,20482,20483,20484,20485,20486,20487,20488,20489,20490,20491,20492,20493,20494,20495,20496,20497,20498,20499,20500,20501,20502,20503,20504,20505,20506,20507,20508,20509,20510,20511,20512,20513,20514,20515,20516,20517,20518,20519,20520,20521,20522,20523,20524,20525,20526,20527,20528,20529,20530,20531,20532,20533,20534,20535,20536,20537,20538,20539,20540,20541,20542,20543,20544,20545,20546,20547,20548,20549,20550,20551,20552,20553,20554,20555,20556,20557,20558,20559,20560,20561,20562,20563,20564,20565,20566,20567,20568,20569,20570,20571,20572,20573,20574,20575,20576,20577,20578,20579,20580,20581,20582,20583,20584,20585,20586,20587,20588,20589,20590,20591,20592,20593,20594,20595,20596,20597,20598,20599,20600,20601,20602,20603,20604,20605,20606,20607,20608,20609,20610,20611,20612,20613,20614,20615,20616,20617,20618,20619,20620,20621,20622,20623,20624,20625,20626,20627,20628,20629,20630,20631,20632,20633,20634,20635,20636,20637,20638,20639,20640,20641,20642,20643,20644,20645,20646,20647,20648,20649,20650,20651,20652,20653,20654,20655,20656,20657,20658,20659,20660,20661,20662,20663,20664,20665,20666,20667,20668,20669,20670,20671,20672,20673,20674,20675,20676,20677,20678,20679,20680,20681,20682,20683,20684,20685,20686,20687,20688,20689,20690,20691,20692,20693,20694,20695,20696,20697,20698,20699,20700,20701,20702,20703,20704,20705,20706,20707,20708,20709,20710,20711,20712,20713,20714,20715,20716,20717,20718,20719,20720,20721,20722,20723,20724,20725,20726,20727,20728,20729,20730,20731,20732,20733,20734,20735,20736,20737,20738,20739,20740,20741,20742,20743,20744,20745,20746,20747,20748,20749,20750,20751,20752,20753,20754,20755,20756,20757,20758,20759,20760,20761,20762,20763,20764,20765,20766,20767,20768,20769,20770,20771,20772,20773,20774,20775,20776,20777,20778,20779,20780,20781,20782,20783,20784,20785,20786,20787,20788,20789,20790,20791,20792,20793,20794,20795,20796,20797,20798,20799,20800,20801,20802,20803,20804,20805,20806,20807,20808,20809,20810],"y":[2,2,0,10,3,2,1,8,7,29,13,5,3,2,2,1,9,0,7,1,0,0,2,0,1,8,1,8,4,6,0,0,0,1,0,0,2,2,7,16,3,2,0,1,0,2,1,1,5,1,1,3,9,4,5,8,2,1,1,5,1,1,1,2,1,1,2,2,3,4,2,3,2,1,2,3,3,5,9,4,3,3,7,2,16,1,1,2,1,6,18,6,3,2,6,8,2,0,5,2,4,5,12,7,1,4,2,3,0,3,3,3,0,0,2,2,2,2,2,1,8,1,3,3,2,3,0,3,1,2,3,1,0,0,1,0,0,0,5,0,0,1,1,3,0,1,2,2,12,9,8,16,12,19,2,1,0,0,9,0,0,1,1,1,8,15,1,0,4,10,3,4,11,1,4,2,1,1,0,16,0,1,0,1,6,6,12,1,10,2,0,0,6,9,4,12,6,3,0,15,15,9,6,13,2,1,0,14,4,3,1,1,0,5,15,21,2,6,5,9,7,20,9,17,6,2,5,2,12,8,1,29,7,7,1,12,0,3,5,14,2,5,11,8,9,2,8,14,5,12,5,3,3,12,3,9,12,1,1,1,5,0,1,14,8,9,6,5,5,5,11,15,13,3,3,2,11,12,9,18,11,5,14,21,30,29,5,11,12,18,8,23,63,21,7,5,5,6,19,34,5,8,4,2,15,16,6,33,38,12,19,11,15,12,6,14,11,4,6,14,7,20,11,8,24,13,14,35,19,4,38,13,3,14,4,1,0,6,8,4,29,10,14,26,10,4,4,11,6,7,5,8,6,2,3,12,13,12,8,7,9,43,5,26],"text":["Dec 25, 2025<br>2 page views<br>2 visitors","Dec 26, 2025<br>2 page views<br>2 visitors","Dec 27, 2025<br>0 page views<br>0 visitors","Dec 28, 2025<br>10 page views<br>4 visitors","Dec 29, 2025<br>3 page views<br>1 visitors","Dec 30, 2025<br>2 page views<br>1 visitors","Dec 31, 2025<br>1 page views<br>1 visitors","Jan 01, 2026<br>8 page views<br>6 visitors","Jan 02, 2026<br>7 page views<br>5 visitors","Jan 03, 2026<br>29 page views<br>12 visitors","Jan 04, 2026<br>13 page views<br>5 visitors","Jan 05, 2026<br>5 page views<br>4 visitors","Jan 06, 2026<br>3 page views<br>1 visitors","Jan 07, 2026<br>2 page views<br>2 visitors","Jan 08, 2026<br>2 page views<br>2 visitors","Jan 09, 2026<br>1 page views<br>1 visitors","Jan 10, 2026<br>9 page views<br>3 visitors","Jan 11, 2026<br>0 page views<br>0 visitors","Jan 12, 2026<br>7 page views<br>6 visitors","Jan 13, 2026<br>1 page views<br>1 visitors","Jan 14, 2026<br>0 page views<br>0 visitors","Jan 15, 2026<br>0 page views<br>0 visitors","Jan 16, 2026<br>2 page views<br>2 visitors","Jan 17, 2026<br>0 page views<br>0 visitors","Jan 18, 2026<br>1 page views<br>1 visitors","Jan 19, 2026<br>8 page views<br>6 visitors","Jan 20, 2026<br>1 page views<br>1 visitors","Jan 21, 2026<br>8 page views<br>8 visitors","Jan 22, 2026<br>4 page views<br>4 visitors","Jan 23, 2026<br>6 page views<br>6 visitors","Jan 24, 2026<br>0 page views<br>0 visitors","Jan 25, 2026<br>0 page views<br>0 visitors","Jan 26, 2026<br>0 page views<br>0 visitors","Jan 27, 2026<br>1 page views<br>1 visitors","Jan 28, 2026<br>0 page views<br>0 visitors","Jan 29, 2026<br>0 page views<br>0 visitors","Jan 30, 2026<br>2 page views<br>1 visitors","Jan 31, 2026<br>2 page views<br>1 visitors","Feb 01, 2026<br>7 page views<br>5 visitors","Feb 02, 2026<br>16 page views<br>6 visitors","Feb 03, 2026<br>3 page views<br>3 visitors","Feb 04, 2026<br>2 page views<br>2 visitors","Feb 05, 2026<br>0 page views<br>0 visitors","Feb 06, 2026<br>1 page views<br>1 visitors","Feb 07, 2026<br>0 page views<br>0 visitors","Feb 08, 2026<br>2 page views<br>2 visitors","Feb 09, 2026<br>1 page views<br>0 visitors","Feb 10, 2026<br>1 page views<br>0 visitors","Feb 11, 2026<br>5 page views<br>4 visitors","Feb 12, 2026<br>1 page views<br>1 visitors","Feb 13, 2026<br>1 page views<br>1 visitors","Feb 14, 2026<br>3 page views<br>3 visitors","Feb 15, 2026<br>9 page views<br>5 visitors","Feb 16, 2026<br>4 page views<br>2 visitors","Feb 17, 2026<br>5 page views<br>4 visitors","Feb 18, 2026<br>8 page views<br>8 visitors","Feb 19, 2026<br>2 page views<br>2 visitors","Feb 20, 2026<br>1 page views<br>1 visitors","Feb 21, 2026<br>1 page views<br>1 visitors","Feb 22, 2026<br>5 page views<br>5 visitors","Feb 23, 2026<br>1 page views<br>1 visitors","Feb 24, 2026<br>1 page views<br>1 visitors","Feb 25, 2026<br>1 page views<br>1 visitors","Feb 26, 2026<br>2 page views<br>2 visitors","Feb 27, 2026<br>1 page views<br>1 visitors","Feb 28, 2026<br>1 page views<br>1 visitors","Mar 01, 2026<br>2 page views<br>2 visitors","Mar 02, 2026<br>2 page views<br>2 visitors","Mar 03, 2026<br>3 page views<br>3 visitors","Mar 04, 2026<br>4 page views<br>4 visitors","Mar 05, 2026<br>2 page views<br>2 visitors","Mar 06, 2026<br>3 page views<br>3 visitors","Mar 07, 2026<br>2 page views<br>2 visitors","Mar 08, 2026<br>1 page views<br>1 visitors","Mar 09, 2026<br>2 page views<br>2 visitors","Mar 10, 2026<br>3 page views<br>3 visitors","Mar 11, 2026<br>3 page views<br>3 visitors","Mar 12, 2026<br>5 page views<br>4 visitors","Mar 13, 2026<br>9 page views<br>6 visitors","Mar 14, 2026<br>4 page views<br>3 visitors","Mar 15, 2026<br>3 page views<br>3 visitors","Mar 16, 2026<br>3 page views<br>3 visitors","Mar 17, 2026<br>7 page views<br>5 visitors","Mar 18, 2026<br>2 page views<br>2 visitors","Mar 19, 2026<br>16 page views<br>4 visitors","Mar 20, 2026<br>1 page views<br>1 visitors","Mar 21, 2026<br>1 page views<br>1 visitors","Mar 22, 2026<br>2 page views<br>2 visitors","Mar 23, 2026<br>1 page views<br>1 visitors","Mar 24, 2026<br>6 page views<br>5 visitors","Mar 25, 2026<br>18 page views<br>8 visitors","Mar 26, 2026<br>6 page views<br>6 visitors","Mar 27, 2026<br>3 page views<br>2 visitors","Mar 28, 2026<br>2 page views<br>2 visitors","Mar 29, 2026<br>6 page views<br>5 visitors","Mar 30, 2026<br>8 page views<br>6 visitors","Mar 31, 2026<br>2 page views<br>2 visitors","Apr 01, 2026<br>0 page views<br>0 visitors","Apr 02, 2026<br>5 page views<br>5 visitors","Apr 03, 2026<br>2 page views<br>2 visitors","Apr 04, 2026<br>4 page views<br>4 visitors","Apr 05, 2026<br>5 page views<br>3 visitors","Apr 06, 2026<br>12 page views<br>8 visitors","Apr 07, 2026<br>7 page views<br>7 visitors","Apr 08, 2026<br>1 page views<br>1 visitors","Apr 09, 2026<br>4 page views<br>4 visitors","Apr 10, 2026<br>2 page views<br>1 visitors","Apr 11, 2026<br>3 page views<br>2 visitors","Apr 12, 2026<br>0 page views<br>0 visitors","Apr 13, 2026<br>3 page views<br>3 visitors","Apr 14, 2026<br>3 page views<br>3 visitors","Apr 15, 2026<br>3 page views<br>3 visitors","Apr 16, 2026<br>0 page views<br>0 visitors","Apr 17, 2026<br>0 page views<br>0 visitors","Apr 18, 2026<br>2 page views<br>2 visitors","Apr 19, 2026<br>2 page views<br>2 visitors","Apr 20, 2026<br>2 page views<br>2 visitors","Apr 21, 2026<br>2 page views<br>2 visitors","Apr 22, 2026<br>2 page views<br>2 visitors","Apr 23, 2026<br>1 page views<br>1 visitors","Apr 24, 2026<br>8 page views<br>6 visitors","Apr 25, 2026<br>1 page views<br>1 visitors","Apr 26, 2026<br>3 page views<br>1 visitors","Apr 27, 2026<br>3 page views<br>3 visitors","Apr 28, 2026<br>2 page views<br>1 visitors","Apr 29, 2026<br>3 page views<br>1 visitors","Apr 30, 2026<br>0 page views<br>0 visitors","May 01, 2026<br>3 page views<br>3 visitors","May 02, 2026<br>1 page views<br>1 visitors","May 03, 2026<br>2 page views<br>2 visitors","May 04, 2026<br>3 page views<br>1 visitors","May 05, 2026<br>1 page views<br>1 visitors","May 06, 2026<br>0 page views<br>0 visitors","May 07, 2026<br>0 page views<br>0 visitors","May 08, 2026<br>1 page views<br>1 visitors","May 09, 2026<br>0 page views<br>0 visitors","May 10, 2026<br>0 page views<br>0 visitors","May 11, 2026<br>0 page views<br>0 visitors","May 12, 2026<br>5 page views<br>5 visitors","May 13, 2026<br>0 page views<br>0 visitors","May 14, 2026<br>0 page views<br>0 visitors","May 15, 2026<br>1 page views<br>1 visitors","May 16, 2026<br>1 page views<br>1 visitors","May 17, 2026<br>3 page views<br>2 visitors","May 18, 2026<br>0 page views<br>0 visitors","May 19, 2026<br>1 page views<br>1 visitors","May 20, 2026<br>2 page views<br>2 visitors","May 21, 2026<br>2 page views<br>2 visitors","May 22, 2026<br>12 page views<br>12 visitors","May 23, 2026<br>9 page views<br>5 visitors","May 24, 2026<br>8 page views<br>2 visitors","May 25, 2026<br>16 page views<br>11 visitors","May 26, 2026<br>12 page views<br>10 visitors","May 27, 2026<br>19 page views<br>19 visitors","May 28, 2026<br>2 page views<br>1 visitors","May 29, 2026<br>1 page views<br>1 visitors","May 30, 2026<br>0 page views<br>0 visitors","May 31, 2026<br>0 page views<br>0 visitors","Jun 01, 2026<br>9 page views<br>9 visitors","Jun 02, 2026<br>0 page views<br>0 visitors","Jun 03, 2026<br>0 page views<br>0 visitors","Jun 04, 2026<br>1 page views<br>1 visitors","Jun 05, 2026<br>1 page views<br>1 visitors","Jun 06, 2026<br>1 page views<br>1 visitors","Jun 07, 2026<br>8 page views<br>3 visitors","Jun 08, 2026<br>15 page views<br>14 visitors","Jun 09, 2026<br>1 page views<br>1 visitors","Jun 10, 2026<br>0 page views<br>0 visitors","Jun 11, 2026<br>4 page views<br>3 visitors","Jun 12, 2026<br>10 page views<br>5 visitors","Jun 13, 2026<br>3 page views<br>1 visitors","Jun 14, 2026<br>4 page views<br>3 visitors","Jun 15, 2026<br>11 page views<br>11 visitors","Jun 16, 2026<br>1 page views<br>1 visitors","Jun 17, 2026<br>4 page views<br>2 visitors","Jun 18, 2026<br>2 page views<br>1 visitors","Jun 19, 2026<br>1 page views<br>1 visitors","Jun 20, 2026<br>1 page views<br>1 visitors","Jun 21, 2026<br>0 page views<br>0 visitors","Jun 22, 2026<br>16 page views<br>14 visitors","Jun 23, 2026<br>0 page views<br>0 visitors","Jun 24, 2026<br>1 page views<br>1 visitors","Jun 25, 2026<br>0 page views<br>0 visitors","Jun 26, 2026<br>1 page views<br>1 visitors","Jun 27, 2026<br>6 page views<br>5 visitors","Jun 28, 2026<br>6 page views<br>3 visitors","Jun 29, 2026<br>12 page views<br>11 visitors","Jun 30, 2026<br>1 page views<br>1 visitors","Jul 01, 2026<br>10 page views<br>6 visitors","Jul 02, 2026<br>2 page views<br>1 visitors","Jul 03, 2026<br>0 page views<br>0 visitors","Jul 04, 2026<br>0 page views<br>0 visitors","Jul 05, 2026<br>6 page views<br>2 visitors","Jul 06, 2026<br>9 page views<br>9 visitors","Jul 07, 2026<br>4 page views<br>3 visitors","Jul 08, 2026<br>12 page views<br>9 visitors","Jul 09, 2026<br>6 page views<br>5 visitors","Jul 10, 2026<br>3 page views<br>3 visitors","Jul 11, 2026<br>0 page views<br>0 visitors","Jul 12, 2026<br>15 page views<br>2 visitors","Jul 13, 2026<br>15 page views<br>13 visitors","Jul 14, 2026<br>9 page views<br>5 visitors","Jul 15, 2026<br>6 page views<br>4 visitors","Jul 16, 2026<br>13 page views<br>9 visitors","Jul 17, 2026<br>2 page views<br>2 visitors","Jul 18, 2026<br>1 page views<br>1 visitors","Jul 19, 2026<br>0 page views<br>0 visitors","Jul 20, 2026<br>14 page views<br>11 visitors","Jul 21, 2026<br>4 page views<br>4 visitors","Jul 22, 2026<br>3 page views<br>3 visitors","Jul 23, 2026<br>1 page views<br>1 visitors","Jul 24, 2026<br>1 page views<br>0 visitors","Jul 25, 2026<br>0 page views<br>0 visitors","Jul 26, 2026<br>5 page views<br>5 visitors","Jul 27, 2026<br>15 page views<br>12 visitors","Jul 28, 2026<br>21 page views<br>10 visitors","Jul 29, 2026<br>2 page views<br>0 visitors","Jul 30, 2026<br>6 page views<br>5 visitors","Jul 31, 2026<br>5 page views<br>5 visitors","Aug 01, 2026<br>9 page views<br>7 visitors","Aug 02, 2026<br>7 page views<br>4 visitors","Aug 03, 2026<br>20 page views<br>14 visitors","Aug 04, 2026<br>9 page views<br>5 visitors","Aug 05, 2026<br>17 page views<br>6 visitors","Aug 06, 2026<br>6 page views<br>4 visitors","Aug 07, 2026<br>2 page views<br>2 visitors","Aug 08, 2026<br>5 page views<br>4 visitors","Aug 09, 2026<br>2 page views<br>2 visitors","Aug 10, 2026<br>12 page views<br>12 visitors","Aug 11, 2026<br>8 page views<br>6 visitors","Aug 12, 2026<br>1 page views<br>1 visitors","Aug 13, 2026<br>29 page views<br>14 visitors","Aug 14, 2026<br>7 page views<br>5 visitors","Aug 15, 2026<br>7 page views<br>5 visitors","Aug 16, 2026<br>1 page views<br>0 visitors","Aug 17, 2026<br>12 page views<br>12 visitors","Aug 18, 2026<br>0 page views<br>0 visitors","Aug 19, 2026<br>3 page views<br>3 visitors","Aug 20, 2026<br>5 page views<br>4 visitors","Aug 21, 2026<br>14 page views<br>11 visitors","Aug 22, 2026<br>2 page views<br>2 visitors","Aug 23, 2026<br>5 page views<br>3 visitors","Aug 24, 2026<br>11 page views<br>10 visitors","Aug 25, 2026<br>8 page views<br>7 visitors","Aug 26, 2026<br>9 page views<br>9 visitors","Aug 27, 2026<br>2 page views<br>2 visitors","Aug 28, 2026<br>8 page views<br>4 visitors","Aug 29, 2026<br>14 page views<br>11 visitors","Aug 30, 2026<br>5 page views<br>4 visitors","Aug 31, 2026<br>12 page views<br>11 visitors","Sep 01, 2026<br>5 page views<br>3 visitors","Sep 02, 2026<br>3 page views<br>1 visitors","Sep 03, 2026<br>3 page views<br>3 visitors","Sep 04, 2026<br>12 page views<br>10 visitors","Sep 05, 2026<br>3 page views<br>3 visitors","Sep 06, 2026<br>9 page views<br>8 visitors","Sep 07, 2026<br>12 page views<br>11 visitors","Sep 08, 2026<br>1 page views<br>1 visitors","Sep 09, 2026<br>1 page views<br>1 visitors","Sep 10, 2026<br>1 page views<br>0 visitors","Sep 11, 2026<br>5 page views<br>5 visitors","Sep 12, 2026<br>0 page views<br>0 visitors","Sep 13, 2026<br>1 page views<br>1 visitors","Sep 14, 2026<br>14 page views<br>13 visitors","Sep 15, 2026<br>8 page views<br>7 visitors","Sep 16, 2026<br>9 page views<br>5 visitors","Sep 17, 2026<br>6 page views<br>6 visitors","Sep 18, 2026<br>5 page views<br>5 visitors","Sep 19, 2026<br>5 page views<br>3 visitors","Sep 20, 2026<br>5 page views<br>5 visitors","Sep 21, 2026<br>11 page views<br>11 visitors","Sep 22, 2026<br>15 page views<br>11 visitors","Sep 23, 2026<br>13 page views<br>7 visitors","Sep 24, 2026<br>3 page views<br>3 visitors","Sep 25, 2026<br>3 page views<br>3 visitors","Sep 26, 2026<br>2 page views<br>2 visitors","Sep 27, 2026<br>11 page views<br>5 visitors","Sep 28, 2026<br>12 page views<br>11 visitors","Sep 29, 2026<br>9 page views<br>4 visitors","Sep 30, 2026<br>18 page views<br>6 visitors","Oct 01, 2026<br>11 page views<br>8 visitors","Oct 02, 2026<br>5 page views<br>4 visitors","Oct 03, 2026<br>14 page views<br>4 visitors","Oct 04, 2026<br>21 page views<br>3 visitors","Oct 05, 2026<br>30 page views<br>14 visitors","Oct 06, 2026<br>29 page views<br>10 visitors","Oct 07, 2026<br>5 page views<br>5 visitors","Oct 08, 2026<br>11 page views<br>6 visitors","Oct 09, 2026<br>12 page views<br>8 visitors","Oct 10, 2026<br>18 page views<br>11 visitors","Oct 11, 2026<br>8 page views<br>8 visitors","Oct 12, 2026<br>23 page views<br>16 visitors","Oct 13, 2026<br>63 page views<br>29 visitors","Oct 14, 2026<br>21 page views<br>17 visitors","Oct 15, 2026<br>7 page views<br>6 visitors","Oct 16, 2026<br>5 page views<br>2 visitors","Oct 17, 2026<br>5 page views<br>3 visitors","Oct 18, 2026<br>6 page views<br>4 visitors","Oct 19, 2026<br>19 page views<br>18 visitors","Oct 20, 2026<br>34 page views<br>33 visitors","Oct 21, 2026<br>5 page views<br>5 visitors","Oct 22, 2026<br>8 page views<br>7 visitors","Oct 23, 2026<br>4 page views<br>4 visitors","Oct 24, 2026<br>2 page views<br>2 visitors","Oct 25, 2026<br>15 page views<br>7 visitors","Oct 26, 2026<br>16 page views<br>15 visitors","Oct 27, 2026<br>6 page views<br>3 visitors","Oct 28, 2026<br>33 page views<br>24 visitors","Oct 29, 2026<br>38 page views<br>28 visitors","Oct 30, 2026<br>12 page views<br>10 visitors","Oct 31, 2026<br>19 page views<br>12 visitors","Nov 01, 2026<br>11 page views<br>9 visitors","Nov 02, 2026<br>15 page views<br>15 visitors","Nov 03, 2026<br>12 page views<br>10 visitors","Nov 04, 2026<br>6 page views<br>5 visitors","Nov 05, 2026<br>14 page views<br>10 visitors","Nov 06, 2026<br>11 page views<br>11 visitors","Nov 07, 2026<br>4 page views<br>4 visitors","Nov 08, 2026<br>6 page views<br>6 visitors","Nov 09, 2026<br>14 page views<br>13 visitors","Nov 10, 2026<br>7 page views<br>6 visitors","Nov 11, 2026<br>20 page views<br>15 visitors","Nov 12, 2026<br>11 page views<br>10 visitors","Nov 13, 2026<br>8 page views<br>7 visitors","Nov 14, 2026<br>24 page views<br>12 visitors","Nov 15, 2026<br>13 page views<br>7 visitors","Nov 16, 2026<br>14 page views<br>14 visitors","Nov 17, 2026<br>35 page views<br>20 visitors","Nov 18, 2026<br>19 page views<br>6 visitors","Nov 19, 2026<br>4 page views<br>3 visitors","Nov 20, 2026<br>38 page views<br>20 visitors","Nov 21, 2026<br>13 page views<br>10 visitors","Nov 22, 2026<br>3 page views<br>2 visitors","Nov 23, 2026<br>14 page views<br>14 visitors","Nov 24, 2026<br>4 page views<br>5 visitors","Nov 25, 2026<br>1 page views<br>1 visitors","Nov 26, 2026<br>0 page views<br>0 visitors","Nov 27, 2026<br>6 page views<br>4 visitors","Nov 28, 2026<br>8 page views<br>8 visitors","Nov 29, 2026<br>4 page views<br>4 visitors","Nov 30, 2026<br>29 page views<br>18 visitors","Dec 01, 2026<br>10 page views<br>9 visitors","Dec 02, 2026<br>14 page views<br>6 visitors","Dec 03, 2026<br>26 page views<br>7 visitors","Dec 04, 2026<br>10 page views<br>8 visitors","Dec 05, 2026<br>4 page views<br>4 visitors","Dec 06, 2026<br>4 page views<br>3 visitors","Dec 07, 2026<br>11 page views<br>11 visitors","Dec 08, 2026<br>6 page views<br>5 visitors","Dec 09, 2026<br>7 page views<br>6 visitors","Dec 10, 2026<br>5 page views<br>2 visitors","Dec 11, 2026<br>8 page views<br>8 visitors","Dec 12, 2026<br>6 page views<br>5 visitors","Dec 13, 2026<br>2 page views<br>2 visitors","Dec 14, 2026<br>3 page views<br>2 visitors","Dec 15, 2026<br>12 page views<br>12 visitors","Dec 16, 2026<br>13 page views<br>7 visitors","Dec 17, 2026<br>12 page views<br>7 visitors","Dec 18, 2026<br>8 page views<br>7 visitors","Dec 19, 2026<br>7 page views<br>5 visitors","Dec 20, 2026<br>9 page views<br>7 visitors","Dec 21, 2026<br>43 page views<br>23 visitors","Dec 22, 2026<br>5 page views<br>3 visitors","Dec 23, 2026<br>26 page views<br>7 visitors"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(157,183,213,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[20447,20448,20449,20450,20451,20452,20453,20454,20455,20456,20457,20458,20459,20460,20461,20462,20463,20464,20465,20466,20467,20468,20469,20470,20471,20472,20473,20474,20475,20476,20477,20478,20479,20480,20481,20482,20483,20484,20485,20486,20487,20488,20489,20490,20491,20492,20493,20494,20495,20496,20497,20498,20499,20500,20501,20502,20503,20504,20505,20506,20507,20508,20509,20510,20511,20512,20513,20514,20515,20516,20517,20518,20519,20520,20521,20522,20523,20524,20525,20526,20527,20528,20529,20530,20531,20532,20533,20534,20535,20536,20537,20538,20539,20540,20541,20542,20543,20544,20545,20546,20547,20548,20549,20550,20551,20552,20553,20554,20555,20556,20557,20558,20559,20560,20561,20562,20563,20564,20565,20566,20567,20568,20569,20570,20571,20572,20573,20574,20575,20576,20577,20578,20579,20580,20581,20582,20583,20584,20585,20586,20587,20588,20589,20590,20591,20592,20593,20594,20595,20596,20597,20598,20599,20600,20601,20602,20603,20604,20605,20606,20607,20608,20609,20610,20611,20612,20613,20614,20615,20616,20617,20618,20619,20620,20621,20622,20623,20624,20625,20626,20627,20628,20629,20630,20631,20632,20633,20634,20635,20636,20637,20638,20639,20640,20641,20642,20643,20644,20645,20646,20647,20648,20649,20650,20651,20652,20653,20654,20655,20656,20657,20658,20659,20660,20661,20662,20663,20664,20665,20666,20667,20668,20669,20670,20671,20672,20673,20674,20675,20676,20677,20678,20679,20680,20681,20682,20683,20684,20685,20686,20687,20688,20689,20690,20691,20692,20693,20694,20695,20696,20697,20698,20699,20700,20701,20702,20703,20704,20705,20706,20707,20708,20709,20710,20711,20712,20713,20714,20715,20716,20717,20718,20719,20720,20721,20722,20723,20724,20725,20726,20727,20728,20729,20730,20731,20732,20733,20734,20735,20736,20737,20738,20739,20740,20741,20742,20743,20744,20745,20746,20747,20748,20749,20750,20751,20752,20753,20754,20755,20756,20757,20758,20759,20760,20761,20762,20763,20764,20765,20766,20767,20768,20769,20770,20771,20772,20773,20774,20775,20776,20777,20778,20779,20780,20781,20782,20783,20784,20785,20786,20787,20788,20789,20790,20791,20792,20793,20794,20795,20796,20797,20798,20799,20800,20801,20802,20803,20804,20805,20806,20807,20808,20809,20810],"y":[null,null,null,null,null,null,2.8571428571428568,3.7142857142857135,4.4285714285714279,8.5714285714285712,9,9.2857142857142847,9.428571428571427,9.5714285714285694,8.7142857142857135,7.8571428571428559,4.9999999999999991,3.1428571428571423,3.4285714285714279,3.1428571428571423,2.8571428571428568,2.5714285714285712,2.7142857142857144,1.4285714285714286,1.5714285714285714,1.714285714285714,1.714285714285714,2.8571428571428568,3.4285714285714284,3.9999999999999996,3.9999999999999996,3.8571428571428568,2.714285714285714,2.7142857142857144,1.5714285714285714,1,0.42857142857142855,0.71428571428571419,1.714285714285714,3.9999999999999996,4.2857142857142856,4.5714285714285712,4.5714285714285712,4.4285714285714279,4.1428571428571423,3.4285714285714284,1.2857142857142856,0.99999999999999989,1.4285714285714284,1.5714285714285712,1.5714285714285712,1.9999999999999996,2.9999999999999996,3.4285714285714284,3.9999999999999991,4.4285714285714288,4.5714285714285712,4.5714285714285712,4.2857142857142856,3.7142857142857135,3.2857142857142856,2.714285714285714,1.714285714285714,1.714285714285714,1.714285714285714,1.714285714285714,1.2857142857142856,1.4285714285714284,1.714285714285714,2.1428571428571423,2.1428571428571423,2.4285714285714284,2.5714285714285712,2.4285714285714284,2.4285714285714284,2.4285714285714288,2.2857142857142856,2.714285714285714,3.5714285714285707,3.8571428571428563,4.1428571428571423,4.2857142857142847,4.8571428571428577,4.7142857142857144,6.2857142857142847,5.1428571428571423,4.7142857142857144,4.5714285714285712,4.2857142857142856,4.1428571428571423,6.4285714285714279,5.0000000000000009,5.2857142857142856,5.4285714285714279,6,6.9999999999999991,6.4285714285714279,3.8571428571428568,3.714285714285714,3.5714285714285712,3.8571428571428568,3.714285714285714,4.2857142857142856,5,5.1428571428571423,4.9999999999999991,5,4.8571428571428568,4.1428571428571423,2.8571428571428568,2.2857142857142851,2.5714285714285712,2,1.7142857142857142,1.5714285714285714,1.8571428571428572,1.7142857142857142,1.5714285714285714,1.4285714285714284,1.5714285714285712,2.7142857142857135,2.5714285714285707,2.714285714285714,2.8571428571428568,2.8571428571428568,2.9999999999999996,2.8571428571428568,2.1428571428571428,2.1428571428571428,1.9999999999999998,2,1.8571428571428572,1.4285714285714286,1.4285714285714286,1.1428571428571428,0.99999999999999989,0.71428571428571419,0.2857142857142857,0.85714285714285698,0.85714285714285698,0.85714285714285698,0.85714285714285698,0.99999999999999989,1.4285714285714284,1.4285714285714284,0.85714285714285698,1.1428571428571428,1.4285714285714284,2.9999999999999996,4.1428571428571423,4.8571428571428568,7.1428571428571423,8.7142857142857153,11.142857142857142,11.142857142857141,9.5714285714285694,8.2857142857142847,7.1428571428571423,6.1428571428571423,4.4285714285714279,1.714285714285714,1.5714285714285712,1.5714285714285712,1.7142857142857142,2.8571428571428568,3.714285714285714,3.8571428571428568,3.8571428571428568,4.2857142857142856,5.5714285714285721,5.8571428571428559,5.2857142857142856,4.7142857142857144,4.7142857142857135,5.2857142857142847,4.9999999999999991,3.714285714285714,3.4285714285714279,2.8571428571428568,3.5714285714285707,3.4285714285714279,2.9999999999999996,2.714285714285714,2.714285714285714,3.4285714285714284,4.2857142857142856,3.714285714285714,3.8571428571428568,5.1428571428571423,5.4285714285714279,5.2857142857142847,4.4285714285714279,4.4285714285714279,3.9999999999999996,4.4285714285714279,4.7142857142857135,5.2857142857142847,5.7142857142857135,5.7142857142857135,6.9999999999999991,7.8571428571428568,8.5714285714285712,7.7142857142857144,8.7142857142857135,8.5714285714285712,8.7142857142857135,6.5714285714285712,6.4285714285714279,5.7142857142857135,5.2857142857142856,3.5714285714285712,3.4285714285714284,3.2857142857142856,4,4.1428571428571423,6.5714285714285721,6.4285714285714297,7.1428571428571423,7.7142857142857144,8.9999999999999982,9.2857142857142865,10,8.2857142857142847,10.428571428571429,10.428571428571425,10,9.428571428571427,8.7142857142857135,7.5714285714285712,7.428571428571427,5.1428571428571423,8.4285714285714288,9.1428571428571423,9.4285714285714288,9.2857142857142847,9.2857142857142847,8.1428571428571423,8.428571428571427,5,6,5.2857142857142856,5.8571428571428577,5.7142857142857144,6.8571428571428577,7.7142857142857144,7.2857142857142856,6.4285714285714279,8.1428571428571406,8.1428571428571423,8.2857142857142847,7.8571428571428559,6.9999999999999991,7.1428571428571423,7.7142857142857144,6.1428571428571423,6.7142857142857144,6.7142857142857144,6.1428571428571423,5.8571428571428568,5.5714285714285712,4.5714285714285712,4.1428571428571423,2.9999999999999996,3.2857142857142851,4.2857142857142865,5.4285714285714297,6.1428571428571432,6.1428571428571432,6.8571428571428568,7.428571428571427,7,8,8.5714285714285712,8.1428571428571423,7.8571428571428568,7.4285714285714279,8.2857142857142847,8.428571428571427,7.5714285714285712,8.2857142857142847,9.4285714285714288,9.7142857142857153,11.428571428571427,12.857142857142856,15.428571428571427,18.285714285714285,16.428571428571427,16.428571428571427,17.428571428571427,18,16.142857142857142,15.142857142857141,20,22.285714285714288,21.714285714285715,20.714285714285715,18.857142857142858,18.571428571428569,18,13.857142857142856,11.571428571428569,11.714285714285712,11.571428571428569,11.142857142857142,12.428571428571427,12,7.9999999999999991,12,16.285714285714285,17.428571428571427,19.857142857142854,19.285714285714285,19.142857142857142,20,16.142857142857139,12.714285714285712,12.571428571428569,10.428571428571427,9.7142857142857135,9.5714285714285712,8.8571428571428577,10.857142857142856,10.428571428571427,10,12.857142857142858,13.857142857142858,13.857142857142854,17.857142857142858,17.714285714285715,16.714285714285715,20.999999999999996,19.428571428571427,18,18,13.571428571428569,10.999999999999998,10.428571428571427,5.8571428571428568,5.1428571428571432,5.2857142857142856,7.428571428571427,8.2857142857142847,10.142857142857142,13.857142857142856,14.428571428571427,13.857142857142856,13.857142857142856,11.285714285714285,10.714285714285714,9.7142857142857135,6.7142857142857135,6.4285714285714279,6.7142857142857135,6.4285714285714279,5.2857142857142847,6.1428571428571432,6.9999999999999991,8,7.9999999999999991,8.1428571428571423,9.1428571428571423,14.857142857142854,13.857142857142856,15.71428571428571],"text":["7-day average: NA","7-day average: NA","7-day average: NA","7-day average: NA","7-day average: NA","7-day average: NA","7-day average: 2.9","7-day average: 3.7","7-day average: 4.4","7-day average: 8.6","7-day average: 9.0","7-day average: 9.3","7-day average: 9.4","7-day average: 9.6","7-day average: 8.7","7-day average: 7.9","7-day average: 5.0","7-day average: 3.1","7-day average: 3.4","7-day average: 3.1","7-day average: 2.9","7-day average: 2.6","7-day average: 2.7","7-day average: 1.4","7-day average: 1.6","7-day average: 1.7","7-day average: 1.7","7-day average: 2.9","7-day average: 3.4","7-day average: 4.0","7-day average: 4.0","7-day average: 3.9","7-day average: 2.7","7-day average: 2.7","7-day average: 1.6","7-day average: 1.0","7-day average: 0.4","7-day average: 0.7","7-day average: 1.7","7-day average: 4.0","7-day average: 4.3","7-day average: 4.6","7-day average: 4.6","7-day average: 4.4","7-day average: 4.1","7-day average: 3.4","7-day average: 1.3","7-day average: 1.0","7-day average: 1.4","7-day average: 1.6","7-day average: 1.6","7-day average: 2.0","7-day average: 3.0","7-day average: 3.4","7-day average: 4.0","7-day average: 4.4","7-day average: 4.6","7-day average: 4.6","7-day average: 4.3","7-day average: 3.7","7-day average: 3.3","7-day average: 2.7","7-day average: 1.7","7-day average: 1.7","7-day average: 1.7","7-day average: 1.7","7-day average: 1.3","7-day average: 1.4","7-day average: 1.7","7-day average: 2.1","7-day average: 2.1","7-day average: 2.4","7-day average: 2.6","7-day average: 2.4","7-day average: 2.4","7-day average: 2.4","7-day average: 2.3","7-day average: 2.7","7-day average: 3.6","7-day average: 3.9","7-day average: 4.1","7-day average: 4.3","7-day average: 4.9","7-day average: 4.7","7-day average: 6.3","7-day average: 5.1","7-day average: 4.7","7-day average: 4.6","7-day average: 4.3","7-day average: 4.1","7-day average: 6.4","7-day average: 5.0","7-day average: 5.3","7-day average: 5.4","7-day average: 6.0","7-day average: 7.0","7-day average: 6.4","7-day average: 3.9","7-day average: 3.7","7-day average: 3.6","7-day average: 3.9","7-day average: 3.7","7-day average: 4.3","7-day average: 5.0","7-day average: 5.1","7-day average: 5.0","7-day average: 5.0","7-day average: 4.9","7-day average: 4.1","7-day average: 2.9","7-day average: 2.3","7-day average: 2.6","7-day average: 2.0","7-day average: 1.7","7-day average: 1.6","7-day average: 1.9","7-day average: 1.7","7-day average: 1.6","7-day average: 1.4","7-day average: 1.6","7-day average: 2.7","7-day average: 2.6","7-day average: 2.7","7-day average: 2.9","7-day average: 2.9","7-day average: 3.0","7-day average: 2.9","7-day average: 2.1","7-day average: 2.1","7-day average: 2.0","7-day average: 2.0","7-day average: 1.9","7-day average: 1.4","7-day average: 1.4","7-day average: 1.1","7-day average: 1.0","7-day average: 0.7","7-day average: 0.3","7-day average: 0.9","7-day average: 0.9","7-day average: 0.9","7-day average: 0.9","7-day average: 1.0","7-day average: 1.4","7-day average: 1.4","7-day average: 0.9","7-day average: 1.1","7-day average: 1.4","7-day average: 3.0","7-day average: 4.1","7-day average: 4.9","7-day average: 7.1","7-day average: 8.7","7-day average: 11.1","7-day average: 11.1","7-day average: 9.6","7-day average: 8.3","7-day average: 7.1","7-day average: 6.1","7-day average: 4.4","7-day average: 1.7","7-day average: 1.6","7-day average: 1.6","7-day average: 1.7","7-day average: 2.9","7-day average: 3.7","7-day average: 3.9","7-day average: 3.9","7-day average: 4.3","7-day average: 5.6","7-day average: 5.9","7-day average: 5.3","7-day average: 4.7","7-day average: 4.7","7-day average: 5.3","7-day average: 5.0","7-day average: 3.7","7-day average: 3.4","7-day average: 2.9","7-day average: 3.6","7-day average: 3.4","7-day average: 3.0","7-day average: 2.7","7-day average: 2.7","7-day average: 3.4","7-day average: 4.3","7-day average: 3.7","7-day average: 3.9","7-day average: 5.1","7-day average: 5.4","7-day average: 5.3","7-day average: 4.4","7-day average: 4.4","7-day average: 4.0","7-day average: 4.4","7-day average: 4.7","7-day average: 5.3","7-day average: 5.7","7-day average: 5.7","7-day average: 7.0","7-day average: 7.9","7-day average: 8.6","7-day average: 7.7","7-day average: 8.7","7-day average: 8.6","7-day average: 8.7","7-day average: 6.6","7-day average: 6.4","7-day average: 5.7","7-day average: 5.3","7-day average: 3.6","7-day average: 3.4","7-day average: 3.3","7-day average: 4.0","7-day average: 4.1","7-day average: 6.6","7-day average: 6.4","7-day average: 7.1","7-day average: 7.7","7-day average: 9.0","7-day average: 9.3","7-day average: 10.0","7-day average: 8.3","7-day average: 10.4","7-day average: 10.4","7-day average: 10.0","7-day average: 9.4","7-day average: 8.7","7-day average: 7.6","7-day average: 7.4","7-day average: 5.1","7-day average: 8.4","7-day average: 9.1","7-day average: 9.4","7-day average: 9.3","7-day average: 9.3","7-day average: 8.1","7-day average: 8.4","7-day average: 5.0","7-day average: 6.0","7-day average: 5.3","7-day average: 5.9","7-day average: 5.7","7-day average: 6.9","7-day average: 7.7","7-day average: 7.3","7-day average: 6.4","7-day average: 8.1","7-day average: 8.1","7-day average: 8.3","7-day average: 7.9","7-day average: 7.0","7-day average: 7.1","7-day average: 7.7","7-day average: 6.1","7-day average: 6.7","7-day average: 6.7","7-day average: 6.1","7-day average: 5.9","7-day average: 5.6","7-day average: 4.6","7-day average: 4.1","7-day average: 3.0","7-day average: 3.3","7-day average: 4.3","7-day average: 5.4","7-day average: 6.1","7-day average: 6.1","7-day average: 6.9","7-day average: 7.4","7-day average: 7.0","7-day average: 8.0","7-day average: 8.6","7-day average: 8.1","7-day average: 7.9","7-day average: 7.4","7-day average: 8.3","7-day average: 8.4","7-day average: 7.6","7-day average: 8.3","7-day average: 9.4","7-day average: 9.7","7-day average: 11.4","7-day average: 12.9","7-day average: 15.4","7-day average: 18.3","7-day average: 16.4","7-day average: 16.4","7-day average: 17.4","7-day average: 18.0","7-day average: 16.1","7-day average: 15.1","7-day average: 20.0","7-day average: 22.3","7-day average: 21.7","7-day average: 20.7","7-day average: 18.9","7-day average: 18.6","7-day average: 18.0","7-day average: 13.9","7-day average: 11.6","7-day average: 11.7","7-day average: 11.6","7-day average: 11.1","7-day average: 12.4","7-day average: 12.0","7-day average: 8.0","7-day average: 12.0","7-day average: 16.3","7-day average: 17.4","7-day average: 19.9","7-day average: 19.3","7-day average: 19.1","7-day average: 20.0","7-day average: 16.1","7-day average: 12.7","7-day average: 12.6","7-day average: 10.4","7-day average: 9.7","7-day average: 9.6","7-day average: 8.9","7-day average: 10.9","7-day average: 10.4","7-day average: 10.0","7-day average: 12.9","7-day average: 13.9","7-day average: 13.9","7-day average: 17.9","7-day average: 17.7","7-day average: 16.7","7-day average: 21.0","7-day average: 19.4","7-day average: 18.0","7-day average: 18.0","7-day average: 13.6","7-day average: 11.0","7-day average: 10.4","7-day average: 5.9","7-day average: 5.1","7-day average: 5.3","7-day average: 7.4","7-day average: 8.3","7-day average: 10.1","7-day average: 13.9","7-day average: 14.4","7-day average: 13.9","7-day average: 13.9","7-day average: 11.3","7-day average: 10.7","7-day average: 9.7","7-day average: 6.7","7-day average: 6.4","7-day average: 6.7","7-day average: 6.4","7-day average: 5.3","7-day average: 6.1","7-day average: 7.0","7-day average: 8.0","7-day average: 8.0","7-day average: 8.1","7-day average: 9.1","7-day average: 14.9","7-day average: 13.9","7-day average: 15.7"],"type":"scatter","mode":"lines","line":{"width":3.0236220472440949,"color":"rgba(59,110,165,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":22.648401826484026,"l":37.260273972602747},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[20428.355,20828.645],"tickmode":"array","ticktext":["Jan 2026","Apr 2026","Jul 2026","Oct 2026","Jan 2027"],"tickvals":[20454,20544,20635,20727,20819],"categoryorder":"array","categoryarray":["Jan 2026","Apr 2026","Jul 2026","Oct 2026","Jan 2027"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-3.1500000000000004,66.150000000000006],"tickmode":"array","ticktext":["0","20","40","60"],"tickvals":[-4.4408920985006262e-16,20,40,60],"categoryorder":"array","categoryarray":["0","20","40","60"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Page views","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.689497716894984}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"source":"A","attrs":{"17ab7e7e935a":{"x":{},"y":{},"text":{},"type":"bar"},"17ab611d5201":{"x":{},"y":{},"text":{}}},"cur_data":"17ab7e7e935a","visdat":{"17ab7e7e935a":["function (y) ","x"],"17ab611d5201":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<div id="most-viewed-pages-last-30-days" class="section level2">
+<h2>Most viewed pages, last 30 days</h2>
+<table class="traffic-bars">
+<caption class="sr-only">Page views by page, last 30 days</caption>
+<tbody>
+<tr>
+<td>
+<a href="index.html">Home</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 100.0%;"></div>
+</td>
+<td class="num">83</td>
+</tr>
+<tr>
+<td>
+<a href="imdb_rating_plot.html">IMDb Rating Plot by Season and Episode</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 30.1%;"></div>
+</td>
+<td class="num">25</td>
+</tr>
+<tr>
+<td>
+<a href="imdb_exceptional_episodes.html">Exceptional IMDb Episodes</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 28.9%;"></div>
+</td>
+<td class="num">24</td>
+</tr>
+<tr>
+<td>
+<a href="director_box_office_trajectory.html">Director Box Office Trajectory</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 15.7%;"></div>
+</td>
+<td class="num">13</td>
+</tr>
+<tr>
+<td>
+<a href="la_times_101.html">L.A. Times 101 Restaurant Tracker</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 15.7%;"></div>
+</td>
+<td class="num">13</td>
+</tr>
+<tr>
+<td>
+<a href="sdtm_with_r.html">SDTM with R</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 15.7%;"></div>
+</td>
+<td class="num">13</td>
+</tr>
+<tr>
+<td>
+<a href="about.html">About Me</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 10.8%;"></div>
+</td>
+<td class="num">9</td>
+</tr>
+<tr>
+<td>
+<a href="imdb_top_250_tv_series.html">IMDb TV Series</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 10.8%;"></div>
+</td>
+<td class="num">9</td>
+</tr>
+<tr>
+<td>
+<a href="services.html">Services</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 10.8%;"></div>
+</td>
+<td class="num">9</td>
+</tr>
+<tr>
+<td>
+<a href="publications.html">Publications</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 9.6%;"></div>
+</td>
+<td class="num">8</td>
+</tr>
+<tr>
+<td>
+<a href="firefighter_schedule.html">Jason, Owen, and Wyett's Firefighter Schedule</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 8.4%;"></div>
+</td>
+<td class="num">7</td>
+</tr>
+<tr>
+<td>
+<a href="sp500.html">S&amp;P 500 Perspective</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 8.4%;"></div>
+</td>
+<td class="num">7</td>
+</tr>
+<tr>
+<td>
+<a href="agent_experiments.html">Teams of AI Agents</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 7.2%;"></div>
+</td>
+<td class="num">6</td>
+</tr>
+<tr>
+<td>
+<a href="learn_r.html">Course Overview</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 7.2%;"></div>
+</td>
+<td class="num">6</td>
+</tr>
+<tr>
+<td>
+<a href="sierpinski_triangle.html">Sierpinski Triangle</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 7.2%;"></div>
+</td>
+<td class="num">6</td>
+</tr>
+<tr>
+<td>
+<a href="top_250_imdb_with_rt.html">Top 250 IMDb Movies with Rotten Tomato Scores</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 7.2%;"></div>
+</td>
+<td class="num">6</td>
+</tr>
+<tr>
+<td>
+<a href="us_rental_markets.html">US Rental Investment Markets</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 7.2%;"></div>
+</td>
+<td class="num">6</td>
+</tr>
+<tr>
+<td>
+<a href="best_picture_nominees.html">Best Picture Nominees</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 6.0%;"></div>
+</td>
+<td class="num">5</td>
+</tr>
+<tr>
+<td>
+<a href="la_housing_heatmap.html">LA Housing Prices: Animated Heat Map</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 6.0%;"></div>
+</td>
+<td class="num">5</td>
+</tr>
+<tr>
+<td>
+<a href="la_real_estate.html">LA Neighborhoods: Price per Sq Ft</a>
+</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 6.0%;"></div>
+</td>
+<td class="num">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="where-visitors-come-from-last-30-days" class="section level2">
+<h2>Where visitors come from, last 30 days</h2>
+<div class="traffic-grid">
+<div>
+<h3>Channel (sessions)</h3>
+<table class="traffic-bars">
+<caption class="sr-only">Sessions by channel</caption>
+<tbody>
+<tr>
+<td>Direct</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 100.0%;"></div>
+</td>
+<td class="num">183</td>
+</tr>
+<tr>
+<td>Referral</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 9.8%;"></div>
+</td>
+<td class="num">18</td>
+</tr>
+<tr>
+<td>AI Assistant</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 7.1%;"></div>
+</td>
+<td class="num">13</td>
+</tr>
+<tr>
+<td>Organic Social</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 4.4%;"></div>
+</td>
+<td class="num">8</td>
+</tr>
+<tr>
+<td>Organic Search</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 3.8%;"></div>
+</td>
+<td class="num">7</td>
+</tr>
+<tr>
+<td>Unassigned</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 0.5%;"></div>
+</td>
+<td class="num">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<h3>Country (visitors)</h3>
+<table class="traffic-bars">
+<caption class="sr-only">Visitors by country</caption>
+<tbody>
+<tr>
+<td>United States</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 100.0%;"></div>
+</td>
+<td class="num">84</td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 66.7%;"></div>
+</td>
+<td class="num">56</td>
+</tr>
+<tr>
+<td>United Kingdom</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 10.7%;"></div>
+</td>
+<td class="num">9</td>
+</tr>
+<tr>
+<td>China</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 7.1%;"></div>
+</td>
+<td class="num">6</td>
+</tr>
+<tr>
+<td>(not set)</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 4.8%;"></div>
+</td>
+<td class="num">4</td>
+</tr>
+<tr>
+<td>Brazil</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 3.6%;"></div>
+</td>
+<td class="num">3</td>
+</tr>
+<tr>
+<td>India</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 3.6%;"></div>
+</td>
+<td class="num">3</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 2.4%;"></div>
+</td>
+<td class="num">2</td>
+</tr>
+<tr>
+<td>Türkiye</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 2.4%;"></div>
+</td>
+<td class="num">2</td>
+</tr>
+<tr>
+<td>Belarus</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 1.2%;"></div>
+</td>
+<td class="num">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<h3>Device (visitors)</h3>
+<table class="traffic-bars">
+<caption class="sr-only">Visitors by device</caption>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 100.0%;"></div>
+</td>
+<td class="num">156</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td style="width: 40%;">
+<div class="bar" style="width: 16.7%;"></div>
+</td>
+<td class="num">26</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="shiny-apps" class="section level2">
+<h2>Shiny apps</h2>
+<p>The externally hosted apps run on Posit Connect Cloud, which reports
+usage separately from Google Analytics.</p>
+<table class="table table-condensed" style="max-width: 640px;">
+<thead>
+<tr>
+<th style="text-align:left;">
+App
+</th>
+<th style="text-align:left;">
+Month
+</th>
+<th style="text-align:right;">
+Active hours
+</th>
+<th style="text-align:right;">
+Peak connections
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+podcast-dashboard
+</td>
+<td style="text-align:left;">
+December 2026
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0.1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+rent-vs-buy
+</td>
+<td style="text-align:left;">
+December 2026
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.6
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+podcast-dashboard
+</td>
+<td style="text-align:left;">
+November 2026
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+0.1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+rent-vs-buy
+</td>
+<td style="text-align:left;">
+November 2026
+</td>
+<td style="text-align:right;">
+13
+</td>
+<td style="text-align:right;">
+0.3
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+podcast-dashboard
+</td>
+<td style="text-align:left;">
+October 2026
+</td>
+<td style="text-align:right;">
+15
+</td>
+<td style="text-align:right;">
+0.6
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+rent-vs-buy
+</td>
+<td style="text-align:left;">
+October 2026
+</td>
+<td style="text-align:right;">
+11
+</td>
+<td style="text-align:right;">
+0.5
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+podcast-dashboard
+</td>
+<td style="text-align:left;">
+September 2026
+</td>
+<td style="text-align:right;">
+17
+</td>
+<td style="text-align:right;">
+0.7
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+rent-vs-buy
+</td>
+<td style="text-align:left;">
+September 2026
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+0.3
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<link rel="stylesheet" href="css/footer.css">
+<footer id="footer_stuff" class="band full" role="contentinfo">
+  <div class="bandContent">
+    <p id="full_send">Feel free to contact me:</p>
+    <nav id="logos" aria-label="Social media and contact links">
+      <a href="mailto:cavandonohoe@gmail.com" aria-label="Email Cavan Donohoe"><i class="fa fa-envelope" style="font-size:22px"></i></a>
+      <a href="https://www.instagram.com/cavandonohoe" aria-label="Instagram profile" rel="noopener noreferrer"><i class="fa fa-instagram" style="font-size:22px"></i></a>
+      <a href="https://www.facebook.com/cavandonohoe" aria-label="Facebook profile" rel="noopener noreferrer"><i class="fa fa-facebook" style="font-size:22px"></i></a>
+      <a href="https://github.com/cavandonohoe" aria-label="GitHub profile" rel="noopener noreferrer"><i class="fa fa-github" style="font-size:22px"></i></a>
+      <a href="https://www.linkedin.com/in/cavan-donohoe/" aria-label="LinkedIn profile" rel="noopener noreferrer"><i class="fa fa-linkedin" style="font-size:22px"></i></a>
+      <a href="tel:+18054043321" aria-label="Phone number"><i class="fa fa-phone" style="font-size:22px"></i></a>
+    </nav>
+    <p class="project-support">
+      <a href="https://venmo.com/code?user_id=1662511258533888515&amp;created=1791508472" target="_blank" rel="noopener noreferrer" aria-label="Support my projects on Venmo (opens in a new tab)">Support my projects <span aria-hidden="true">☕</span></a>
+      <span class="project-support-note">Enjoyed a tool or analysis? Contributions are optional and appreciated.</span>
+    </p>
+  </div>
+</footer>
+<script>
+(function() {
+  function addLabel(el, label) {
+    if (!el) return;
+    if (el.hasAttribute('aria-label') && el.getAttribute('aria-label').trim()) return;
+    if (el.hasAttribute('title') && el.getAttribute('title').trim()) return;
+    el.setAttribute('aria-label', label);
+  }
+
+  function labelNavbarToggle() {
+    var toggles = document.querySelectorAll('button.navbar-toggle');
+    for (var i = 0; i < toggles.length; i++) {
+      addLabel(toggles[i], 'Toggle navigation');
+    }
+  }
+
+  function labelPlotlyModebar() {
+    var anchors = document.querySelectorAll('.modebar-container a, [id^="modebar-"] a');
+    for (var i = 0; i < anchors.length; i++) {
+      var a = anchors[i];
+      if ((a.hasAttribute('aria-label') && a.getAttribute('aria-label').trim()) ||
+          (a.hasAttribute('title') && a.getAttribute('title').trim())) {
+        // already labeled — but H91 still wants id/name on empty anchors,
+        // so ensure that too.
+      } else {
+        var dataTitle = a.getAttribute('data-title') || '';
+        var label = dataTitle.trim() || 'Plot toolbar action';
+        a.setAttribute('aria-label', label);
+      }
+      // H91 considers an empty anchor accessible if it has id or name.
+      // Give every modebar anchor a stable, unique id derived from the
+      // parent modebar id + position so HTML_CodeSniffer stops flagging.
+      if (!a.id) {
+        var parent = a.closest('[id^="modebar-"]');
+        var base = parent ? parent.id : 'modebar';
+        var idx = Array.prototype.indexOf.call(parent ? parent.querySelectorAll('a') : [a], a);
+        a.id = base + '-btn-' + (idx >= 0 ? idx : i);
+      }
+      if (!a.getAttribute('name')) a.setAttribute('name', a.id);
+    }
+  }
+
+  function dedupePlotlySymbolIds() {
+    // Plotly inlines an SVG icon set per chart that defines <g id="symbol">,
+    // so pages with two charts trip F77 (duplicate id). Drop the id on every
+    // occurrence after the first; nothing on the page references #symbol.
+    // Restrict to the known offender so we don't accidentally rename
+    // legitimate duplicates elsewhere.
+    var symbols = document.querySelectorAll('[id="symbol"]');
+    for (var i = 1; i < symbols.length; i++) {
+      symbols[i].removeAttribute('id');
+    }
+  }
+
+  function labelDataTablesControls() {
+    var inputs = document.querySelectorAll(
+      '.dataTables_wrapper input[type="search"], .dataTables_wrapper input[type="text"], ' +
+      'table.dataTable thead input[type="search"], table.dataTable thead input[type="text"]'
+    );
+    for (var i = 0; i < inputs.length; i++) {
+      var input = inputs[i];
+      if ((input.hasAttribute('aria-label') && input.getAttribute('aria-label').trim()) ||
+          (input.hasAttribute('title') && input.getAttribute('title').trim())) continue;
+      var placeholder = input.getAttribute('placeholder') || '';
+      var label = placeholder.trim() || 'Search';
+      var th = input.closest('th, td');
+      var col = th ? (th.getAttribute('aria-label') || th.textContent || '').trim() : '';
+      if (col) label = col + ' search';
+      input.setAttribute('aria-label', label);
+    }
+
+    var selects = document.querySelectorAll(
+      '.dataTables_wrapper select, table.dataTable thead select'
+    );
+    for (var j = 0; j < selects.length; j++) {
+      var sel = selects[j];
+      if ((sel.hasAttribute('aria-label') && sel.getAttribute('aria-label').trim()) ||
+          (sel.hasAttribute('title') && sel.getAttribute('title').trim())) continue;
+      var th2 = sel.closest('th, td');
+      var col2 = th2 ? (th2.getAttribute('aria-label') || th2.textContent || '').trim() : '';
+      sel.setAttribute('aria-label', col2 ? col2 + ' filter' : 'Column filter');
+    }
+  }
+
+  function fixGtRowGroupHeadings() {
+    // gt renders each row-group label as a full-width <th> row in <tbody>.
+    // HTML_CodeSniffer (H43) then counts every group <th> as a header for
+    // every cell beneath it in the column, which no headers attribute can
+    // satisfy. Render the label as a styled <td> instead (gt's CSS keys on
+    // the .gt_group_heading class, so it looks the same) and drop the group
+    // id from the cells' headers so they reference only their column.
+    var tables = document.querySelectorAll('table.gt_table');
+    for (var t = 0; t < tables.length; t++) {
+      var groups = tables[t].querySelectorAll('th.gt_group_heading');
+      if (!groups.length) continue;
+      var groupIds = [];
+      for (var i = 0; i < groups.length; i++) {
+        var th = groups[i];
+        var td = document.createElement('td');
+        for (var a = 0; a < th.attributes.length; a++) {
+          var attr = th.attributes[a];
+          if (attr.name !== 'scope') td.setAttribute(attr.name, attr.value);
+        }
+        while (th.firstChild) td.appendChild(th.firstChild);
+        th.parentNode.replaceChild(td, th);
+        if (td.id) groupIds.push(td.id);
+      }
+      var cells = tables[t].querySelectorAll('td[headers]');
+      for (var c = 0; c < cells.length; c++) {
+        var kept = cells[c].getAttribute('headers').split(/\s+/).filter(function(tok) {
+          return tok && groupIds.indexOf(tok) === -1;
+        });
+        cells[c].setAttribute('headers', kept.join(' '));
+      }
+    }
+  }
+
+  function addLeafletLayersSubmit() {
+    // Leaflet's layers control is a <form> of checkboxes/radios that apply on
+    // change, so it has no submit button (H32.2). Add a hidden no-op one and
+    // block real submission so pressing Enter can't reload the page.
+    var forms = document.querySelectorAll('form.leaflet-control-layers-list');
+    for (var i = 0; i < forms.length; i++) {
+      var form = forms[i];
+      if (form.querySelector('[type="submit"]')) continue;
+      var btn = document.createElement('button');
+      btn.type = 'submit';
+      btn.hidden = true;
+      btn.textContent = 'Apply layers';
+      form.appendChild(btn);
+      form.addEventListener('submit', function(e) { e.preventDefault(); });
+    }
+  }
+
+  function applyA11yShims() {
+    labelNavbarToggle();
+    labelPlotlyModebar();
+    labelDataTablesControls();
+    dedupePlotlySymbolIds();
+    fixGtRowGroupHeadings();
+    addLeafletLayersSubmit();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyA11yShims);
+  } else {
+    applyA11yShims();
+  }
+
+  // Plotly and DataTables can re-render after initial load; reapply on a short
+  // delay and observe further DOM changes so dynamically-inserted controls
+  // also get labelled before the pa11y wait window expires.
+  setTimeout(applyA11yShims, 250);
+  setTimeout(applyA11yShims, 1000);
+
+  if (typeof MutationObserver !== 'undefined') {
+    var observer = new MutationObserver(function() { applyA11yShims(); });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+<script>
+(function() {
+  var btn = document.createElement('button');
+  btn.className = 'dark-mode-toggle';
+  btn.setAttribute('aria-label', 'Toggle dark mode');
+  btn.innerHTML = localStorage.getItem('theme') === 'dark' ? '☀️' : '🌙';
+  btn.onclick = function() {
+    var current = document.documentElement.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    btn.innerHTML = next === 'dark' ? '☀️' : '🌙';
+  };
+  var navbar = document.querySelector('.navbar-right') || document.querySelector('.navbar-nav');
+  if (navbar) {
+    var li = document.createElement('li');
+    li.appendChild(btn);
+    navbar.appendChild(li);
+  }
+})();
+</script>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
