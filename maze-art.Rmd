@@ -1,0 +1,21 @@
+---
+title: "Procedural Maze Art"
+output:
+  html_document:
+    includes:
+      in_header: header/header.html
+      after_body: include_footer.html
+lang: "en"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, results = "asis")
+```
+
+A connected maze generated with randomized depth-first search and rendered as luminous
+geometric outlines. Inspired by a floor-plan installation; not a reconstruction of its
+optimization model.
+
+```{r maze-shell, echo=FALSE}
+htmltools::HTML(readr::read_file("scripts/maze_art/maze_art.html"))
+```
