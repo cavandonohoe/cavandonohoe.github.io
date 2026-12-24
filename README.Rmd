@@ -52,6 +52,7 @@ Check out my website at [https://cavandonohoe.github.io](https://cavandonohoe.gi
 * [L.A. Times 101 Restaurant Tracker](https://cavandonohoe.github.io/la_times_101.html)
 * [Get Bloggy With It (travel blog)](https://cavandonohoe.github.io/my_travels.html)
 * [TOHS Class of 2012 Reunion](https://cavandonohoe.github.io/tohs_reunion.html)
+* [Site Traffic](https://cavandonohoe.github.io/site_traffic.html)
 
 ### Visualizations
 
@@ -148,6 +149,8 @@ manual is a click away on the Actions tab.
 * `update_page_views.yml` -- daily GA4 pull that reorders the homepage
   Projects grid by traffic. `js/popularity.js` reads the same ranking to put
   heat dots on the Projects dropdown and a "Top 5" badge on the top cards.
+  It also writes aggregate counts to `data/site_traffic.json` for the
+  Site Traffic page.
 * `year-in-review.yml` -- daily current-year developer review, plus a
   Jan 1 snapshot of the year that just ended.
 * `activity-art.yml` -- daily 30-day commit activity SVG.
