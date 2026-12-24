@@ -1,0 +1,2140 @@
+{
+  "source": "Google Analytics 4",
+  "updated": "2026-12-24",
+  "note": "Through yesterday. PR-preview pages excluded.",
+  "totals": {
+    "d7": {
+      "activeUsers": 55,
+      "sessions": 75,
+      "screenPageViews": 97
+    },
+    "d30": {
+      "activeUsers": 187,
+      "sessions": 233,
+      "screenPageViews": 291
+    },
+    "d365": {
+      "activeUsers": 1520,
+      "sessions": 1952,
+      "screenPageViews": 2420
+    }
+  },
+  "daily": [
+    {
+      "date": "2025-12-23",
+      "activeUsers": 3,
+      "sessions": 4,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2025-12-25",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2025-12-26",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2025-12-28",
+      "activeUsers": 4,
+      "sessions": 5,
+      "screenPageViews": 10
+    },
+    {
+      "date": "2025-12-29",
+      "activeUsers": 1,
+      "sessions": 2,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2025-12-30",
+      "activeUsers": 1,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2025-12-31",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-01-01",
+      "activeUsers": 6,
+      "sessions": 7,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-01-02",
+      "activeUsers": 5,
+      "sessions": 6,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-01-03",
+      "activeUsers": 12,
+      "sessions": 16,
+      "screenPageViews": 29
+    },
+    {
+      "date": "2026-01-04",
+      "activeUsers": 5,
+      "sessions": 9,
+      "screenPageViews": 13
+    },
+    {
+      "date": "2026-01-05",
+      "activeUsers": 4,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-01-06",
+      "activeUsers": 1,
+      "sessions": 2,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-01-07",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-01-08",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-01-09",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-01-10",
+      "activeUsers": 3,
+      "sessions": 6,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-01-12",
+      "activeUsers": 6,
+      "sessions": 7,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-01-13",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-01-16",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-01-18",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-01-19",
+      "activeUsers": 6,
+      "sessions": 7,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-01-20",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-01-21",
+      "activeUsers": 8,
+      "sessions": 8,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-01-22",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-01-23",
+      "activeUsers": 6,
+      "sessions": 6,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-01-27",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-01-30",
+      "activeUsers": 1,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-01-31",
+      "activeUsers": 1,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-02-01",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-02-02",
+      "activeUsers": 6,
+      "sessions": 8,
+      "screenPageViews": 16
+    },
+    {
+      "date": "2026-02-03",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-02-04",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-02-05",
+      "activeUsers": 0,
+      "sessions": 1,
+      "screenPageViews": 0
+    },
+    {
+      "date": "2026-02-06",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-08",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-02-09",
+      "activeUsers": 0,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-10",
+      "activeUsers": 0,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-11",
+      "activeUsers": 4,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-02-12",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-13",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-14",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-02-15",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-02-16",
+      "activeUsers": 2,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-02-17",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-02-18",
+      "activeUsers": 8,
+      "sessions": 8,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-02-19",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-02-20",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-21",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-22",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-02-23",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-24",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-25",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-26",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-02-27",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-02-28",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-03-01",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-03-02",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-03-03",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-03-04",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-03-05",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-03-06",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-03-07",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-03-08",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-03-09",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-03-10",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-03-11",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-03-12",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-03-13",
+      "activeUsers": 6,
+      "sessions": 8,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-03-14",
+      "activeUsers": 3,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-03-15",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-03-16",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-03-17",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-03-18",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-03-19",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 16
+    },
+    {
+      "date": "2026-03-20",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-03-21",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-03-22",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-03-23",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-03-24",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-03-25",
+      "activeUsers": 8,
+      "sessions": 12,
+      "screenPageViews": 18
+    },
+    {
+      "date": "2026-03-26",
+      "activeUsers": 6,
+      "sessions": 6,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-03-27",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-03-28",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-03-29",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-03-30",
+      "activeUsers": 6,
+      "sessions": 6,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-03-31",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-04-02",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-04-03",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-04-04",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-04-05",
+      "activeUsers": 3,
+      "sessions": 4,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-04-06",
+      "activeUsers": 8,
+      "sessions": 12,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-04-07",
+      "activeUsers": 7,
+      "sessions": 7,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-04-08",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-04-09",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-04-10",
+      "activeUsers": 1,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-04-11",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-04-13",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-04-14",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-04-15",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-04-18",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-04-19",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-04-20",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-04-21",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-04-22",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-04-23",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-04-24",
+      "activeUsers": 6,
+      "sessions": 6,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-04-25",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-04-26",
+      "activeUsers": 1,
+      "sessions": 2,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-04-27",
+      "activeUsers": 3,
+      "sessions": 4,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-04-28",
+      "activeUsers": 1,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-04-29",
+      "activeUsers": 1,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-05-01",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-05-02",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-05-03",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-05-04",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-05-05",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-05-07",
+      "activeUsers": 0,
+      "sessions": 1,
+      "screenPageViews": 0
+    },
+    {
+      "date": "2026-05-08",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-05-12",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-05-15",
+      "activeUsers": 1,
+      "sessions": 2,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-05-16",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-05-17",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-05-19",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-05-20",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-05-21",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-05-22",
+      "activeUsers": 12,
+      "sessions": 12,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-05-23",
+      "activeUsers": 5,
+      "sessions": 7,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-05-24",
+      "activeUsers": 2,
+      "sessions": 3,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-05-25",
+      "activeUsers": 11,
+      "sessions": 12,
+      "screenPageViews": 16
+    },
+    {
+      "date": "2026-05-26",
+      "activeUsers": 10,
+      "sessions": 10,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-05-27",
+      "activeUsers": 19,
+      "sessions": 19,
+      "screenPageViews": 19
+    },
+    {
+      "date": "2026-05-28",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-05-29",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-06-01",
+      "activeUsers": 9,
+      "sessions": 9,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-06-04",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-06-05",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-06-06",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-06-07",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-06-08",
+      "activeUsers": 14,
+      "sessions": 14,
+      "screenPageViews": 15
+    },
+    {
+      "date": "2026-06-09",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-06-11",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-06-12",
+      "activeUsers": 5,
+      "sessions": 8,
+      "screenPageViews": 10
+    },
+    {
+      "date": "2026-06-13",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-06-14",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-06-15",
+      "activeUsers": 11,
+      "sessions": 11,
+      "screenPageViews": 11
+    },
+    {
+      "date": "2026-06-16",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-06-17",
+      "activeUsers": 2,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-06-18",
+      "activeUsers": 1,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-06-19",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-06-20",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-06-22",
+      "activeUsers": 14,
+      "sessions": 15,
+      "screenPageViews": 16
+    },
+    {
+      "date": "2026-06-23",
+      "activeUsers": 0,
+      "sessions": 1,
+      "screenPageViews": 0
+    },
+    {
+      "date": "2026-06-24",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-06-26",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-06-27",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-06-28",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-06-29",
+      "activeUsers": 11,
+      "sessions": 11,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-06-30",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-07-01",
+      "activeUsers": 6,
+      "sessions": 7,
+      "screenPageViews": 10
+    },
+    {
+      "date": "2026-07-02",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-07-05",
+      "activeUsers": 2,
+      "sessions": 4,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-07-06",
+      "activeUsers": 9,
+      "sessions": 9,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-07-07",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-07-08",
+      "activeUsers": 9,
+      "sessions": 11,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-07-09",
+      "activeUsers": 5,
+      "sessions": 6,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-07-10",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-07-12",
+      "activeUsers": 2,
+      "sessions": 5,
+      "screenPageViews": 15
+    },
+    {
+      "date": "2026-07-13",
+      "activeUsers": 13,
+      "sessions": 14,
+      "screenPageViews": 15
+    },
+    {
+      "date": "2026-07-14",
+      "activeUsers": 5,
+      "sessions": 7,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-07-15",
+      "activeUsers": 4,
+      "sessions": 5,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-07-16",
+      "activeUsers": 9,
+      "sessions": 9,
+      "screenPageViews": 13
+    },
+    {
+      "date": "2026-07-17",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-07-18",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-07-20",
+      "activeUsers": 11,
+      "sessions": 12,
+      "screenPageViews": 14
+    },
+    {
+      "date": "2026-07-21",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-07-22",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-07-23",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-07-24",
+      "activeUsers": 0,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-07-26",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-07-27",
+      "activeUsers": 12,
+      "sessions": 13,
+      "screenPageViews": 15
+    },
+    {
+      "date": "2026-07-28",
+      "activeUsers": 10,
+      "sessions": 16,
+      "screenPageViews": 21
+    },
+    {
+      "date": "2026-07-29",
+      "activeUsers": 0,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-07-30",
+      "activeUsers": 5,
+      "sessions": 6,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-07-31",
+      "activeUsers": 5,
+      "sessions": 6,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-08-01",
+      "activeUsers": 7,
+      "sessions": 8,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-08-02",
+      "activeUsers": 4,
+      "sessions": 5,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-08-03",
+      "activeUsers": 14,
+      "sessions": 14,
+      "screenPageViews": 20
+    },
+    {
+      "date": "2026-08-04",
+      "activeUsers": 5,
+      "sessions": 7,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-08-05",
+      "activeUsers": 6,
+      "sessions": 9,
+      "screenPageViews": 17
+    },
+    {
+      "date": "2026-08-06",
+      "activeUsers": 4,
+      "sessions": 5,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-08-07",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-08-08",
+      "activeUsers": 4,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-08-09",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-08-10",
+      "activeUsers": 12,
+      "sessions": 12,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-08-11",
+      "activeUsers": 6,
+      "sessions": 6,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-08-12",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-08-13",
+      "activeUsers": 14,
+      "sessions": 15,
+      "screenPageViews": 29
+    },
+    {
+      "date": "2026-08-14",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-08-15",
+      "activeUsers": 5,
+      "sessions": 7,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-08-16",
+      "activeUsers": 0,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-08-17",
+      "activeUsers": 12,
+      "sessions": 12,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-08-19",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-08-20",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-08-21",
+      "activeUsers": 11,
+      "sessions": 12,
+      "screenPageViews": 14
+    },
+    {
+      "date": "2026-08-22",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-08-23",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-08-24",
+      "activeUsers": 10,
+      "sessions": 10,
+      "screenPageViews": 11
+    },
+    {
+      "date": "2026-08-25",
+      "activeUsers": 7,
+      "sessions": 7,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-08-26",
+      "activeUsers": 9,
+      "sessions": 9,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-08-27",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-08-28",
+      "activeUsers": 4,
+      "sessions": 6,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-08-29",
+      "activeUsers": 11,
+      "sessions": 13,
+      "screenPageViews": 14
+    },
+    {
+      "date": "2026-08-30",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-08-31",
+      "activeUsers": 11,
+      "sessions": 11,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-09-01",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-09-02",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-09-03",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-09-04",
+      "activeUsers": 10,
+      "sessions": 10,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-09-05",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-09-06",
+      "activeUsers": 8,
+      "sessions": 9,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-09-07",
+      "activeUsers": 11,
+      "sessions": 12,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-09-08",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-09-09",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-09-10",
+      "activeUsers": 0,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-09-11",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-09-13",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-09-14",
+      "activeUsers": 13,
+      "sessions": 14,
+      "screenPageViews": 14
+    },
+    {
+      "date": "2026-09-15",
+      "activeUsers": 7,
+      "sessions": 7,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-09-16",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-09-17",
+      "activeUsers": 6,
+      "sessions": 6,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-09-18",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-09-19",
+      "activeUsers": 3,
+      "sessions": 4,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-09-20",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-09-21",
+      "activeUsers": 11,
+      "sessions": 11,
+      "screenPageViews": 11
+    },
+    {
+      "date": "2026-09-22",
+      "activeUsers": 11,
+      "sessions": 11,
+      "screenPageViews": 15
+    },
+    {
+      "date": "2026-09-23",
+      "activeUsers": 7,
+      "sessions": 10,
+      "screenPageViews": 13
+    },
+    {
+      "date": "2026-09-24",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-09-25",
+      "activeUsers": 3,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-09-26",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-09-27",
+      "activeUsers": 5,
+      "sessions": 9,
+      "screenPageViews": 11
+    },
+    {
+      "date": "2026-09-28",
+      "activeUsers": 11,
+      "sessions": 12,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-09-29",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-09-30",
+      "activeUsers": 6,
+      "sessions": 9,
+      "screenPageViews": 18
+    },
+    {
+      "date": "2026-10-01",
+      "activeUsers": 8,
+      "sessions": 11,
+      "screenPageViews": 11
+    },
+    {
+      "date": "2026-10-02",
+      "activeUsers": 4,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-10-03",
+      "activeUsers": 4,
+      "sessions": 6,
+      "screenPageViews": 14
+    },
+    {
+      "date": "2026-10-04",
+      "activeUsers": 3,
+      "sessions": 7,
+      "screenPageViews": 21
+    },
+    {
+      "date": "2026-10-05",
+      "activeUsers": 14,
+      "sessions": 22,
+      "screenPageViews": 30
+    },
+    {
+      "date": "2026-10-06",
+      "activeUsers": 10,
+      "sessions": 17,
+      "screenPageViews": 29
+    },
+    {
+      "date": "2026-10-07",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-10-08",
+      "activeUsers": 6,
+      "sessions": 10,
+      "screenPageViews": 11
+    },
+    {
+      "date": "2026-10-09",
+      "activeUsers": 8,
+      "sessions": 12,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-10-10",
+      "activeUsers": 11,
+      "sessions": 14,
+      "screenPageViews": 18
+    },
+    {
+      "date": "2026-10-11",
+      "activeUsers": 8,
+      "sessions": 8,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-10-12",
+      "activeUsers": 16,
+      "sessions": 18,
+      "screenPageViews": 23
+    },
+    {
+      "date": "2026-10-13",
+      "activeUsers": 29,
+      "sessions": 34,
+      "screenPageViews": 63
+    },
+    {
+      "date": "2026-10-14",
+      "activeUsers": 17,
+      "sessions": 18,
+      "screenPageViews": 21
+    },
+    {
+      "date": "2026-10-15",
+      "activeUsers": 6,
+      "sessions": 7,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-10-16",
+      "activeUsers": 2,
+      "sessions": 3,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-10-17",
+      "activeUsers": 3,
+      "sessions": 4,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-10-18",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-10-19",
+      "activeUsers": 18,
+      "sessions": 18,
+      "screenPageViews": 19
+    },
+    {
+      "date": "2026-10-20",
+      "activeUsers": 33,
+      "sessions": 34,
+      "screenPageViews": 34
+    },
+    {
+      "date": "2026-10-21",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-10-22",
+      "activeUsers": 7,
+      "sessions": 8,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-10-23",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-10-24",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-10-25",
+      "activeUsers": 7,
+      "sessions": 7,
+      "screenPageViews": 15
+    },
+    {
+      "date": "2026-10-26",
+      "activeUsers": 15,
+      "sessions": 17,
+      "screenPageViews": 16
+    },
+    {
+      "date": "2026-10-27",
+      "activeUsers": 3,
+      "sessions": 5,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-10-28",
+      "activeUsers": 24,
+      "sessions": 27,
+      "screenPageViews": 33
+    },
+    {
+      "date": "2026-10-29",
+      "activeUsers": 28,
+      "sessions": 30,
+      "screenPageViews": 38
+    },
+    {
+      "date": "2026-10-30",
+      "activeUsers": 10,
+      "sessions": 11,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-10-31",
+      "activeUsers": 12,
+      "sessions": 14,
+      "screenPageViews": 19
+    },
+    {
+      "date": "2026-11-01",
+      "activeUsers": 9,
+      "sessions": 10,
+      "screenPageViews": 11
+    },
+    {
+      "date": "2026-11-02",
+      "activeUsers": 15,
+      "sessions": 15,
+      "screenPageViews": 15
+    },
+    {
+      "date": "2026-11-03",
+      "activeUsers": 10,
+      "sessions": 10,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-11-04",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-11-05",
+      "activeUsers": 10,
+      "sessions": 10,
+      "screenPageViews": 14
+    },
+    {
+      "date": "2026-11-06",
+      "activeUsers": 11,
+      "sessions": 11,
+      "screenPageViews": 11
+    },
+    {
+      "date": "2026-11-07",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-11-08",
+      "activeUsers": 6,
+      "sessions": 6,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-11-09",
+      "activeUsers": 13,
+      "sessions": 14,
+      "screenPageViews": 14
+    },
+    {
+      "date": "2026-11-10",
+      "activeUsers": 6,
+      "sessions": 6,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-11-11",
+      "activeUsers": 15,
+      "sessions": 17,
+      "screenPageViews": 20
+    },
+    {
+      "date": "2026-11-12",
+      "activeUsers": 10,
+      "sessions": 10,
+      "screenPageViews": 11
+    },
+    {
+      "date": "2026-11-13",
+      "activeUsers": 7,
+      "sessions": 7,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-11-14",
+      "activeUsers": 12,
+      "sessions": 14,
+      "screenPageViews": 24
+    },
+    {
+      "date": "2026-11-15",
+      "activeUsers": 7,
+      "sessions": 11,
+      "screenPageViews": 13
+    },
+    {
+      "date": "2026-11-16",
+      "activeUsers": 14,
+      "sessions": 14,
+      "screenPageViews": 14
+    },
+    {
+      "date": "2026-11-17",
+      "activeUsers": 20,
+      "sessions": 23,
+      "screenPageViews": 35
+    },
+    {
+      "date": "2026-11-18",
+      "activeUsers": 6,
+      "sessions": 10,
+      "screenPageViews": 19
+    },
+    {
+      "date": "2026-11-19",
+      "activeUsers": 3,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-11-20",
+      "activeUsers": 20,
+      "sessions": 24,
+      "screenPageViews": 38
+    },
+    {
+      "date": "2026-11-21",
+      "activeUsers": 10,
+      "sessions": 14,
+      "screenPageViews": 13
+    },
+    {
+      "date": "2026-11-22",
+      "activeUsers": 2,
+      "sessions": 3,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-11-23",
+      "activeUsers": 14,
+      "sessions": 14,
+      "screenPageViews": 14
+    },
+    {
+      "date": "2026-11-24",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-11-25",
+      "activeUsers": 1,
+      "sessions": 1,
+      "screenPageViews": 1
+    },
+    {
+      "date": "2026-11-27",
+      "activeUsers": 4,
+      "sessions": 5,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-11-28",
+      "activeUsers": 8,
+      "sessions": 8,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-11-29",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-11-30",
+      "activeUsers": 18,
+      "sessions": 20,
+      "screenPageViews": 29
+    },
+    {
+      "date": "2026-12-01",
+      "activeUsers": 9,
+      "sessions": 9,
+      "screenPageViews": 10
+    },
+    {
+      "date": "2026-12-02",
+      "activeUsers": 6,
+      "sessions": 9,
+      "screenPageViews": 14
+    },
+    {
+      "date": "2026-12-03",
+      "activeUsers": 7,
+      "sessions": 10,
+      "screenPageViews": 26
+    },
+    {
+      "date": "2026-12-04",
+      "activeUsers": 8,
+      "sessions": 9,
+      "screenPageViews": 10
+    },
+    {
+      "date": "2026-12-05",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-12-06",
+      "activeUsers": 3,
+      "sessions": 4,
+      "screenPageViews": 4
+    },
+    {
+      "date": "2026-12-07",
+      "activeUsers": 11,
+      "sessions": 11,
+      "screenPageViews": 11
+    },
+    {
+      "date": "2026-12-08",
+      "activeUsers": 5,
+      "sessions": 6,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-12-09",
+      "activeUsers": 6,
+      "sessions": 7,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-12-10",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 5
+    },
+    {
+      "date": "2026-12-11",
+      "activeUsers": 8,
+      "sessions": 8,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-12-12",
+      "activeUsers": 5,
+      "sessions": 6,
+      "screenPageViews": 6
+    },
+    {
+      "date": "2026-12-13",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 2
+    },
+    {
+      "date": "2026-12-14",
+      "activeUsers": 2,
+      "sessions": 2,
+      "screenPageViews": 3
+    },
+    {
+      "date": "2026-12-15",
+      "activeUsers": 12,
+      "sessions": 12,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-12-16",
+      "activeUsers": 7,
+      "sessions": 8,
+      "screenPageViews": 13
+    },
+    {
+      "date": "2026-12-17",
+      "activeUsers": 7,
+      "sessions": 11,
+      "screenPageViews": 12
+    },
+    {
+      "date": "2026-12-18",
+      "activeUsers": 7,
+      "sessions": 8,
+      "screenPageViews": 8
+    },
+    {
+      "date": "2026-12-19",
+      "activeUsers": 5,
+      "sessions": 7,
+      "screenPageViews": 7
+    },
+    {
+      "date": "2026-12-20",
+      "activeUsers": 7,
+      "sessions": 9,
+      "screenPageViews": 9
+    },
+    {
+      "date": "2026-12-21",
+      "activeUsers": 23,
+      "sessions": 27,
+      "screenPageViews": 43
+    },
+    {
+      "date": "2026-12-22",
+      "activeUsers": 3,
+      "sessions": 5,
+      "screenPageViews": 5
+    }
+  ],
+  "top_pages_30d": [
+    {
+      "page": "",
+      "views": 71
+    },
+    {
+      "page": "imdb_exceptional_episodes",
+      "views": 23
+    },
+    {
+      "page": "imdb_rating_plot",
+      "views": 22
+    },
+    {
+      "page": "director_box_office_trajectory",
+      "views": 15
+    },
+    {
+      "page": "sdtm_with_r",
+      "views": 14
+    },
+    {
+      "page": "la_times_101",
+      "views": 13
+    },
+    {
+      "page": "about",
+      "views": 10
+    },
+    {
+      "page": "imdb_top_250_tv_series",
+      "views": 10
+    },
+    {
+      "page": "services",
+      "views": 10
+    },
+    {
+      "page": "publications",
+      "views": 9
+    },
+    {
+      "page": "sp500",
+      "views": 8
+    },
+    {
+      "page": "firefighter_schedule",
+      "views": 7
+    },
+    {
+      "page": "learn_r",
+      "views": 7
+    },
+    {
+      "page": "us_rental_markets",
+      "views": 7
+    },
+    {
+      "page": "best_picture_nominees",
+      "views": 6
+    },
+    {
+      "page": "sierpinski_triangle",
+      "views": 6
+    },
+    {
+      "page": "top_250_imdb_with_rt",
+      "views": 6
+    },
+    {
+      "page": "google_maps_saved_places",
+      "views": 5
+    },
+    {
+      "page": "la_housing_heatmap",
+      "views": 5
+    },
+    {
+      "page": "la_real_estate",
+      "views": 5
+    }
+  ],
+  "channels_30d": [
+    {
+      "sessionDefaultChannelGroup": "Direct",
+      "sessions": 192
+    },
+    {
+      "sessionDefaultChannelGroup": "Referral",
+      "sessions": 14
+    },
+    {
+      "sessionDefaultChannelGroup": "AI Assistant",
+      "sessions": 11
+    },
+    {
+      "sessionDefaultChannelGroup": "Organic Social",
+      "sessions": 8
+    },
+    {
+      "sessionDefaultChannelGroup": "Organic Search",
+      "sessions": 7
+    },
+    {
+      "sessionDefaultChannelGroup": "Unassigned",
+      "sessions": 1
+    }
+  ],
+  "countries_30d": [
+    {
+      "country": "United States",
+      "activeUsers": 92
+    },
+    {
+      "country": "Singapore",
+      "activeUsers": 59
+    },
+    {
+      "country": "China",
+      "activeUsers": 6
+    },
+    {
+      "country": "United Kingdom",
+      "activeUsers": 6
+    },
+    {
+      "country": "(not set)",
+      "activeUsers": 4
+    },
+    {
+      "country": "Brazil",
+      "activeUsers": 3
+    },
+    {
+      "country": "Germany",
+      "activeUsers": 2
+    },
+    {
+      "country": "India",
+      "activeUsers": 2
+    },
+    {
+      "country": "Türkiye",
+      "activeUsers": 2
+    },
+    {
+      "country": "Belarus",
+      "activeUsers": 1
+    }
+  ],
+  "devices_30d": [
+    {
+      "deviceCategory": "desktop",
+      "activeUsers": 166
+    },
+    {
+      "deviceCategory": "mobile",
+      "activeUsers": 24
+    }
+  ]
+}
