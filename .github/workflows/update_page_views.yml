@@ -2,9 +2,11 @@ name: Refresh project card traffic ranking
 
 # Reorders the homepage Projects grid by what visitors actually use. Pulls
 # 30 days of GA4 page views plus outbound clicks (for externally hosted apps)
-# via scripts/update_page_views.R and commits only the rank order of page
-# keys to data/page_views.json; raw counts are never committed. index.Rmd keeps
-# the pinned cards first and sorts the rest by that ranking.
+# via scripts/update_page_views.R and commits the rank order of page keys to
+# data/page_views.json. index.Rmd keeps the pinned cards first and sorts the
+# rest by that ranking. The same run writes site-level aggregate counts to
+# data/site_traffic.json, which site_traffic.Rmd renders as the public
+# Site Traffic page.
 #
 # Setup (one time):
 #   - repo variable GA4_PROPERTY_ID: numeric GA4 property id (Admin > Property
@@ -23,6 +25,7 @@ on:
       - "scripts/update_page_views.R"
       - "scripts/project_cards.R"
       - "tests/testthat/test-project_cards.R"
+      - "site_traffic.Rmd"
 
 permissions:
   contents: read
@@ -76,12 +79,21 @@ jobs:
         if: steps.config.outputs.ready == 'true'
         run: |
           set -euo pipefail
-          unexpected="$(git status --porcelain | grep -Ev ' data/page_views\.json$' || true)"
+          unexpected="$(git status --porcelain | grep -Ev ' data/(page_views|site_traffic)\.json$' || true)"
           if [ -n "$unexpected" ]; then
             echo "ERROR: unexpected changes:"
             echo "$unexpected"
             exit 1
           fi
+      - name: Upload traffic data for PR preview
+        if: steps.config.outputs.ready == 'true' && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-traffic
+          path: |
+            data/page_views.json
+            data/site_traffic.json
+          retention-days: 3
       - name: Commit and publish
         if: >-
           steps.config.outputs.ready == 'true' &&
@@ -90,14 +102,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          git add data/page_views.json
+          git add data/page_views.json data/site_traffic.json
           if git diff --cached --quiet; then
-            echo "Ranking unchanged; nothing to publish."
+            echo "Traffic data unchanged; nothing to publish."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update project card traffic ranking"
+          git commit -m "Update site traffic numbers and card ranking"
           git pull --rebase origin main
           git push origin HEAD:main
           # Pushes made with GITHUB_TOKEN do not trigger other workflows, so

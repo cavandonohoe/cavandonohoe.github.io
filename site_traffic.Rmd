@@ -1,0 +1,221 @@
+---
+title: "Site Traffic"
+editor_options:
+  chunk_output_type: console
+output:
+  html_document:
+    includes:
+      in_header: header/header.html
+      after_body: include_footer.html
+lang: "en"
+---
+
+```{r og-meta, echo=FALSE, results='asis'}
+cat('
+<meta property="og:title" content="Site Traffic">
+<meta property="og:description"
+  content="Visitors, page views, top pages, and traffic sources, refreshed daily.">
+<meta property="og:url" content="https://cavandonohoe.github.io/site_traffic.html">
+<meta property="og:type" content="article">
+')
+```
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+traffic_path <- here::here("data", "site_traffic.json")
+traffic <- if (file.exists(traffic_path)) {
+  jsonlite::fromJSON(traffic_path)
+} else {
+  NULL
+}
+shiny <- readr::read_csv(here::here("data", "shiny_traffic.csv"), show_col_types = FALSE)
+fmt <- function(x) format(round(x), big.mark = ",", trim = TRUE)
+```
+
+```{css}
+.traffic-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px; margin: 16px 0 24px; }
+.traffic-tile { border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; }
+.traffic-tile .label { font-size: 0.85em; color: #555; margin: 0; }
+.traffic-tile .value { font-size: 1.8em; font-weight: 600; margin: 2px 0; }
+.traffic-tile .sub { font-size: 0.8em; color: #555; margin: 0; }
+.traffic-bars { width: 100%; max-width: 640px; border-collapse: collapse; margin-bottom: 24px; }
+.traffic-bars td { padding: 4px 8px; vertical-align: middle; }
+.traffic-bars td.num { text-align: right; white-space: nowrap; width: 80px; }
+.traffic-bars .bar { background: #3b6ea5; height: 12px; border-radius: 2px; }
+.traffic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px; }
+```
+
+How many people visit this site, what they read, and how they got here. The
+numbers come from Google Analytics and refresh every morning. Everything here
+is aggregated: no individual visitors, cities, or referrer URLs.
+
+```{r no-data, results='asis'}
+if (is.null(traffic)) {
+  cat(
+    "<p><em>Traffic numbers will appear here after the next daily",
+    "refresh.</em></p>"
+  )
+}
+```
+
+```{r tiles, results='asis', eval=!is.null(traffic)}
+cat(sprintf(
+  '<span class="data-timestamp">Data last updated: %s (through the previous day)</span>\n',
+  format(as.Date(traffic$updated), "%B %d, %Y")
+))
+tile <- function(label, value, sub) {
+  sprintf(
+    '<div class="traffic-tile"><p class="label">%s</p><p class="value">%s</p>%s</div>',
+    label, fmt(value), sprintf('<p class="sub">%s</p>', sub)
+  )
+}
+t <- traffic$totals
+cat(
+  '<div class="traffic-tiles">',
+  tile("Visitors, last 30 days", t$d30$activeUsers,
+    sprintf("%s in the last 7 days", fmt(t$d7$activeUsers))),
+  tile("Page views, last 30 days", t$d30$screenPageViews,
+    sprintf("%s in the last 7 days", fmt(t$d7$screenPageViews))),
+  tile("Sessions, last 30 days", t$d30$sessions,
+    sprintf("%s in the last 7 days", fmt(t$d7$sessions))),
+  tile("Page views, last 365 days", t$d365$screenPageViews,
+    sprintf("%s visitors", fmt(t$d365$activeUsers))),
+  "</div>",
+  sep = ""
+)
+```
+
+```{r daily-heading, results='asis', eval=!is.null(traffic)}
+cat("## Daily page views\n")
+```
+
+```{r daily, eval=!is.null(traffic) && NROW(traffic$daily) > 0, fig.width=9, fig.height=4}
+daily <- traffic$daily
+daily$date <- as.Date(daily$date)
+all_days <- data.frame(date = seq(min(daily$date), max(daily$date), by = "day"))
+daily <- merge(all_days, daily, all.x = TRUE)
+daily[is.na(daily)] <- 0
+daily$avg7 <- as.numeric(stats::filter(daily$screenPageViews, rep(1 / 7, 7), sides = 1))
+p <- ggplot2::ggplot(daily, ggplot2::aes(x = date)) +
+  ggplot2::geom_col(
+    ggplot2::aes(
+      y = screenPageViews,
+      text = sprintf("%s<br>%s page views<br>%s visitors",
+        format(date, "%b %d, %Y"), fmt(screenPageViews), fmt(activeUsers))
+    ),
+    fill = "#9db7d5"
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = avg7, group = 1, text = sprintf("7-day average: %.1f", avg7)),
+    color = "#3b6ea5", linewidth = 0.8, na.rm = TRUE
+  ) +
+  ggplot2::labs(x = NULL, y = "Page views") +
+  ggplot2::theme_minimal()
+plotly::ggplotly(p, tooltip = "text") |>
+  plotly::config(displayModeBar = FALSE)
+```
+
+```{r bars-helper}
+bar_table <- function(labels, values, caption) {
+  if (length(values) == 0) return(htmltools::p(htmltools::em("No data yet.")))
+  top <- max(values)
+  rows <- lapply(seq_along(values), function(i) {
+    htmltools::tags$tr(
+      htmltools::tags$td(labels[[i]]),
+      htmltools::tags$td(
+        style = "width: 40%;",
+        htmltools::div(
+          class = "bar",
+          style = sprintf("width: %.1f%%;", 100 * values[[i]] / top)
+        )
+      ),
+      htmltools::tags$td(class = "num", fmt(values[[i]]))
+    )
+  })
+  htmltools::tags$table(
+    class = "traffic-bars",
+    htmltools::tags$caption(class = "sr-only", caption),
+    htmltools::tags$tbody(rows)
+  )
+}
+# Map page keys to their navbar labels so the list reads like the menu.
+source(here::here("scripts", "project_cards.R"))
+nav_items <- function(x) {
+  if (!is.list(x)) return(list())
+  if (!is.null(x$href) && !is.null(x$text)) return(list(c(x$href, x$text)))
+  do.call(c, lapply(x, nav_items))
+}
+nav <- do.call(rbind, nav_items(yaml::read_yaml(here::here("_site.yml"))$navbar))
+nav_titles <- stats::setNames(nav[, 2], card_key(nav[, 1]))
+page_label <- function(key) {
+  href <- ifelse(grepl("^https?://", key), key,
+    ifelse(key == "", "index.html", ifelse(grepl("/$", key), key, paste0(key, ".html"))))
+  text <- ifelse(key == "", "Home", key)
+  titled <- key != "" & key %in% names(nav_titles)
+  text[titled] <- nav_titles[key[titled]]
+  lapply(seq_along(key), function(i) htmltools::a(href = href[i], text[i]))
+}
+```
+
+```{r top-pages-heading, results='asis', eval=!is.null(traffic)}
+cat("## Most viewed pages, last 30 days\n")
+```
+
+```{r top-pages, eval=!is.null(traffic)}
+tp <- traffic$top_pages_30d
+bar_table(page_label(tp$page), tp$views, "Page views by page, last 30 days")
+```
+
+```{r breakdown-heading, results='asis', eval=!is.null(traffic)}
+cat("## Where visitors come from, last 30 days\n")
+```
+
+```{r breakdowns, eval=!is.null(traffic)}
+ch <- traffic$channels_30d
+co <- traffic$countries_30d
+dv <- traffic$devices_30d
+htmltools::div(
+  class = "traffic-grid",
+  htmltools::div(
+    htmltools::h3("Channel (sessions)"),
+    bar_table(as.list(ch$sessionDefaultChannelGroup), ch$sessions, "Sessions by channel")
+  ),
+  htmltools::div(
+    htmltools::h3("Country (visitors)"),
+    bar_table(as.list(co$country), co$activeUsers, "Visitors by country")
+  ),
+  htmltools::div(
+    htmltools::h3("Device (visitors)"),
+    bar_table(as.list(tools::toTitleCase(dv$deviceCategory)), dv$activeUsers,
+      "Visitors by device")
+  )
+)
+```
+
+## Shiny apps
+
+The externally hosted apps run on Posit Connect Cloud, which reports usage
+separately from Google Analytics.
+
+```{r shiny, results='asis'}
+shiny$month <- format(as.Date(shiny$date), "%Y-%m")
+by_app <- stats::aggregate(
+  cbind(active_hours, peak_connections) ~ app + month,
+  data = shiny,
+  FUN = function(x) c(sum = sum(x), max = max(x))
+)
+monthly <- data.frame(
+  app = by_app$app,
+  month = by_app$month,
+  active_hours = by_app$active_hours[, "sum"],
+  peak = by_app$peak_connections[, "max"]
+)
+monthly <- monthly[order(monthly$month, monthly$app, decreasing = c(TRUE, FALSE),
+  method = "radix"), ]
+monthly$month <- format(as.Date(paste0(monthly$month, "-01")), "%B %Y")
+names(monthly) <- c("App", "Month", "Active hours", "Peak connections")
+knitr::kable(monthly, row.names = FALSE, digits = 1, format = "html",
+  table.attr = 'class="table table-condensed" style="max-width: 640px;"')
+```
