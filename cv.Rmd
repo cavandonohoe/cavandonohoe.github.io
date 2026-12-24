@@ -5,6 +5,8 @@ date: "`r Sys.Date()`"
 output:
   pagedown::html_resume:
     self_contained: true
+    includes:
+      in_header: header/ga.html
     css:
       - ./css/cv.css
       - resume

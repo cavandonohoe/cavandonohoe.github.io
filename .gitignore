@@ -65,6 +65,7 @@ Thumbs.db
 /*.html
 *.html
 !/include_footer.html
+!/header/ga.html
 !scripts/airplane_boarding/airplane_boarding.html
 # Standalone JS app pages (hand-authored, must be tracked/deployed)
 !/wc-momentum/index.html
