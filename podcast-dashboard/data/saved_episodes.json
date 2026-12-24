@@ -3,11 +3,11 @@
     "generated_at": "2026-09-27",
     "export_n_episodes": 322,
     "source": "Spotify Account Data export + Spotify Web API incremental refresh",
-    "n_episodes": 650,
+    "n_episodes": 653,
     "previous_only_count": 42,
-    "api_refreshed_at": "2026-12-23",
-    "api_saved_count": 8,
-    "n_removed": 593,
+    "api_refreshed_at": "2026-12-24",
+    "api_saved_count": 10,
+    "n_removed": 594,
     "n_unavailable": 28
   },
   "episodes": [
@@ -7233,7 +7233,7 @@
       "url": "https://open.spotify.com/episode/5TzWphPaZO4PSvTsjkAhml",
       "desc": "Districts across the country are facing shortages of school bus drivers. Can technology help? Zachary Crockett takes a seat in the back. This episode was originally published on June 15th, 2025. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
       "api_seen": true,
-      "api_misses": 1
+      "removed_at": "2026-12-24"
     },
     {
       "id": "4V4ynUixm3CyBvQkFqDlFz",
@@ -7505,7 +7505,8 @@
       "release": "2026-12-08",
       "url": "https://open.spotify.com/episode/1YpQWXqC11oGZtYeK1QVQX",
       "desc": "The history and ongoing practice of being a hermit is rife with contradictions. Yet people still do it. Today, Chuck and Josh go into the cave to figure it all out.See omnystudio.com/listener for privacy information.",
-      "api_seen": true
+      "api_seen": true,
+      "api_misses": 1
     },
     {
       "id": "1tGiCACEEItrPtyqoTdHqj",
@@ -8251,6 +8252,42 @@
       "release": "2026-12-23",
       "url": "https://open.spotify.com/episode/2DRhtmX8YPZ2RUmzttyFI7",
       "desc": "This old lawsuit turned out to predict a lot about how business would behave in 2026. The fight was over the following: Are Santa suits clothing? This is a serious question that affects all kinds of businesses. Yes, really. We did a show in 2015 about this case. Back then, tariffs were the forgotten distant cousin of the economy. The fight sounded almost quaint. But a lot has changed in a decade. And after tariffs took center stage for thousands of businesses, many of them turned to the types of tricks and maneuvers we covered in this episode. So, on today’s show, an update on the battle over Santa suits. And how it has, in part, reshaped the stuff we buy.(Note: A version of this episode originally ran in 2015.)Read: Our book: Planet Money: A Guide to the Economic Forces That Shape Your Life Our weekly longform Planet Money newsletterOur weekly Indicator round-up newsletterFollow: InstagramTikTokYouTubeFacebookMerch:NPR ShopSupport public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include bonus episodes and sponsor-free listening. Learn more at plus.npr.org.This update was produced by Vito Emanuel with help from Sam Yellowhorse Kesler. It was engineered by Jimmy Keeley. And it was edited by Planet Money’s executive producer, Alex Goldmark. Our original episode was produced by Jess Jiang and Nick Fountain. The original reporters were Stacey Vanek Smith, Robert Smith and Jacob Goldstein.Music: Sunnyside Social Club - “Carol Of The Bells”See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
+      "api_seen": true
+    },
+    {
+      "id": "1h7cEaJvGDZZ1xnOW5s8Mo",
+      "added_at": "2026-12-24",
+      "show": "Conan O’Brien Needs A Friend",
+      "publisher": "Team Coco & Earwolf",
+      "name": "Fiddle Me This",
+      "dur_min": 26,
+      "release": "2026-12-24",
+      "url": "https://open.spotify.com/episode/1h7cEaJvGDZZ1xnOW5s8Mo",
+      "desc": "Conan chats with John in Morehead, KY about crafting handmade fiddles and his most unusual and impressive design for an instrument. Wanna get a chance to talk to Conan? Submit here: teamcoco.com/apply Get access to all the podcasts you love, music channels and radio shows with the SiriusXM App! Get 3 months free using this show link: https://siriusxm.com/conan. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
+      "api_seen": true
+    },
+    {
+      "id": "2GncnxRwkM3clStDfdK6qF",
+      "added_at": "2026-12-24",
+      "show": "The Indicator from Planet Money",
+      "publisher": "NPR",
+      "name": "Consumers are mad as hell and aren't going to take it anymore (Encore)",
+      "dur_min": 10,
+      "release": "2026-12-24",
+      "url": "https://open.spotify.com/episode/2GncnxRwkM3clStDfdK6qF",
+      "desc": "Rage. That’s what consumers are feeling right now. Just think about the modern consumer experience: hidden fees, ballooning customer support wait times (perpetually experiencing higher call volumes than usual) … shrinkflation! Argh!! What’s going on? On today’s show, unpacking consumer rage. And a journalist who covers consumer rights talks about what we might do about it. This episode originally aired Aug. 12, 2026. Fact checking by Sierra Juarez. Your Next Listen –Over 2,000 episodes in our archive on the NPR App Connect with The Indicator from Planet Money –The Indicator newsletter — a weekly roundup of news, ideas and staff picks –Instagram, TikTok and YouTube –Find the Planet Money book –Find the Planet Money game, Sell Me A Sasquatch, and other merch at the NPR Shop! Support public media by subscribing to NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include sponsor-free listening. Learn more at plus.npr.org. See pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.NPR Privacy Policy",
+      "api_seen": true
+    },
+    {
+      "id": "5eDg9sU7o3BxwZOMMiqe2h",
+      "added_at": "2026-12-24",
+      "show": "The Economics of Everyday Things",
+      "publisher": "Freakonomics Network & Zachary Crockett",
+      "name": "102. “The Starry Night”",
+      "dur_min": 21,
+      "release": "2026-12-24",
+      "url": "https://open.spotify.com/episode/5eDg9sU7o3BxwZOMMiqe2h",
+      "desc": "How does a museum place a value on a priceless work of art? And how much does it cost to keep it safe? Zachary Crockett appraises the situation. This episode was originally published on August 10th, 2025. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising.",
       "api_seen": true
     }
   ]
