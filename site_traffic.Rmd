@@ -140,10 +140,21 @@ bar_table <- function(labels, values, caption) {
     htmltools::tags$tbody(rows)
   )
 }
+# Map page keys to their navbar labels so the list reads like the menu.
+source(here::here("scripts", "project_cards.R"))
+nav_items <- function(x) {
+  if (!is.list(x)) return(list())
+  if (!is.null(x$href) && !is.null(x$text)) return(list(c(x$href, x$text)))
+  do.call(c, lapply(x, nav_items))
+}
+nav <- do.call(rbind, nav_items(yaml::read_yaml(here::here("_site.yml"))$navbar))
+nav_titles <- stats::setNames(nav[, 2], card_key(nav[, 1]))
 page_label <- function(key) {
   href <- ifelse(grepl("^https?://", key), key,
-    ifelse(key == "" | grepl("/$", key), key, paste0(key, ".html")))
+    ifelse(key == "", "index.html", ifelse(grepl("/$", key), key, paste0(key, ".html"))))
   text <- ifelse(key == "", "Home", key)
+  titled <- key != "" & key %in% names(nav_titles)
+  text[titled] <- nav_titles[key[titled]]
   lapply(seq_along(key), function(i) htmltools::a(href = href[i], text[i]))
 }
 ```
