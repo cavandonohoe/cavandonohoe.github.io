@@ -61,6 +61,7 @@ Check out my website at <https://cavandonohoe.github.io>
   blog)](https://cavandonohoe.github.io/my_travels.html)
 - [TOHS Class of 2012
   Reunion](https://cavandonohoe.github.io/tohs_reunion.html)
+- [Site Traffic](https://cavandonohoe.github.io/site_traffic.html)
 
 ### Visualizations
 
@@ -180,7 +181,8 @@ manual is a click away on the Actions tab.
 - `update_page_views.yml` – daily GA4 pull that reorders the homepage
   Projects grid by traffic. `js/popularity.js` reads the same ranking to
   put heat dots on the Projects dropdown and a “Top 5” badge on the top
-  cards.
+  cards. It also writes aggregate counts to `data/site_traffic.json` for
+  the Site Traffic page.
 - `year-in-review.yml` – daily current-year developer review, plus a Jan
   1 snapshot of the year that just ended.
 - `activity-art.yml` – daily 30-day commit activity SVG.
@@ -267,8 +269,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,732 commits from Dec 2020 to Dec 2026 (734 by me, 998 by scheduled
-bots), touching 4,013,993 lines in total.*
+*1,737 commits from Dec 2020 to Dec 2026 (735 by me, 1,002 by scheduled
+bots), touching 4,025,554 lines in total.*
 
 ## Setup and Local Development
 
