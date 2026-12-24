@@ -243,6 +243,9 @@ run instead of landing on `main`.
   app.
 - `backfill-movie-ranker-posters.yml` – weekly TMDB poster backfill for
   new movie-ranker titles.
+- `movie-ranker-daily-matchup.yml` – daily email with one tie-breaking
+  movie-ranker matchup; the one-click vote links land on
+  `movie_ranker_vote.html` and record the result in Supabase.
 - `ping-movie-ranker-supabase.yml` – weekly read query so the free-tier
   Supabase project never auto-pauses.
 - `tohs-apps-script.yml` – validates and deploys the TOHS reunion Google
@@ -269,8 +272,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,755 commits from Dec 2020 to Dec 2026 (739 by me, 1,016 by scheduled
-bots), touching 4,032,181 lines in total.*
+*1,758 commits from Dec 2020 to Dec 2026 (739 by me, 1,019 by scheduled
+bots), touching 4,033,504 lines in total.*
 
 ## Setup and Local Development
 
