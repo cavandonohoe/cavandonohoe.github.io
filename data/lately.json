@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-23T21:36:36.855509+00:00",
+  "generated_at": "2026-12-24T21:35:05.555225+00:00",
   "window_days": 30,
-  "commits": 30,
+  "commits": 32,
   "excludes_bot_commits": true,
   "active_areas": [
     {
       "name": "data",
-      "file_touches": 146
+      "file_touches": 76
     },
     {
       "name": "site",
-      "file_touches": 44
+      "file_touches": 52
     },
     {
       "name": "scripts",
-      "file_touches": 35
-    },
-    {
-      "name": "apps",
-      "file_touches": 23
+      "file_touches": 37
     },
     {
       "name": ".github",
+      "file_touches": 24
+    },
+    {
+      "name": "apps",
       "file_touches": 23
     }
   ]
