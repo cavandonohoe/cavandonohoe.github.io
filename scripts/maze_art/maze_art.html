@@ -1,17 +1,29 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Procedural Maze Art</title><style>
-:root{color-scheme:dark}body{margin:0;background:#060b11;color:#dcebf4;font:16px system-ui,sans-serif}
-main{max-width:1150px;margin:auto;padding:24px}h1{font-size:1.6rem;margin:0 0 8px}
-p{color:#a8bdc9}canvas{display:block;width:100%;height:auto;background:#060b11;border:1px solid #233342;border-radius:12px}
-.controls{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin:18px 0}label{display:grid;gap:6px}.toggle{display:flex;align-items:center;gap:8px}.toggle input{width:auto}.lesson{padding:16px;background:#111e29;border:1px solid #415361;border-radius:8px;margin:16px 0}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem}.legend span::before{content:"";display:inline-block;width:12px;height:12px;background:var(--key);margin-right:6px}#stack{overflow-wrap:anywhere}button:disabled{opacity:.45;cursor:default}output{min-width:70px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-input,button{font:inherit}input{width:110px;padding:8px;background:#111e29;color:white;border:1px solid #415361;border-radius:6px}
-button{padding:10px 14px;background:#15374a;color:white;border:1px solid #477b96;border-radius:7px;cursor:pointer}
-.home{display:inline-block;margin-bottom:14px;color:#8fd3ff}.home:focus-visible{outline:2px solid #8fd3ff;outline-offset:3px}
-</style></head><body><main><a class="home" href="/">&larr; Back to cavandonohoe.github.io</a><h1>Procedural Maze Art</h1><p>A connected maze generated with randomized depth-first search and rendered as luminous geometric outlines. Inspired by a floor-plan installation; not a reconstruction of its optimization model.</p>
+<div id="maze-root">
+<style>
+#maze-root{color-scheme:dark;background:#060b11;color:#dcebf4;font:16px system-ui,sans-serif;padding:20px;border-radius:12px;margin:16px 0}
+#maze-root p{color:#a8bdc9}
+#maze-root canvas{display:block;width:100%;height:auto;background:#060b11;border:1px solid #233342;border-radius:12px}
+#maze-root .controls{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin:0 0 18px}
+#maze-root label{display:grid;gap:6px;font-weight:normal;margin:0}
+#maze-root .toggle{display:flex;align-items:center;gap:8px}
+#maze-root .toggle input{width:auto}
+#maze-root .lesson{padding:16px;background:#111e29;border:1px solid #415361;border-radius:8px;margin:16px 0}
+#maze-root .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9em}
+#maze-root .legend span::before{content:"";display:inline-block;width:12px;height:12px;background:var(--key);margin-right:6px}
+#maze-root #stack{overflow-wrap:anywhere}
+#maze-root button:disabled{opacity:.45;cursor:default}
+#maze-root output{min-width:70px}
+#maze-root .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#maze-root input,#maze-root button{font:inherit}
+#maze-root input{width:110px;padding:8px;background:#111e29;color:white;border:1px solid #415361;border-radius:6px}
+#maze-root button{padding:10px 14px;background:#15374a;color:white;border:1px solid #477b96;border-radius:7px;cursor:pointer}
+</style>
 <div class="controls"><label>Columns<input id="cols" type="number" min="4" max="65" step="1" value="22"></label><label>Rows<input id="rows" type="number" min="4" max="45" step="1" value="14"></label><label>Seed<input id="seed" type="number" min="0" max="4294967295" step="1" value="7"></label><label>Iterations / second<input id="speed" type="range" min="0.25" max="80" step="0.25" value="40"></label><output id="rate"></output><label class="toggle"><input id="learn" type="checkbox">Learning mode</label><button id="step">Next iteration</button><button id="small">Small example (4 × 4)</button><button id="play">Pause</button><button id="replay">Replay</button><button id="generate">Generate</button><button id="random">Random seed</button><button id="save">Save PNG</button></div>
 <section id="lesson" class="lesson" hidden aria-label="Algorithm walkthrough"><div class="legend"><span style="--key:#ffcc66">Current cell</span><span style="--key:#77e6aa">Available neighbors</span><span style="--key:#708eff">Stack / active path</span><span style="--key:#eb94d9">Last move / backtrack</span></div><p id="explanation"></p><p id="state"></p><p id="stack"></p></section><p id="announce" class="sr-only" role="status" aria-live="polite"></p>
-<canvas id="maze" width="1400" height="900" aria-label="Generated glowing maze"></canvas></main><script>
+<canvas id="maze" width="1400" height="900" aria-label="Generated glowing maze"></canvas></div>
+<script>
+// Scoped so the page-level jQuery $ and other site scripts are untouched.
+(()=>{
 const $=id=>document.getElementById(id),canvas=$('maze'),ctx=canvas.getContext('2d'),W=1400,H=900;
 let steps=[],walls=[],cols=22,rows=14,seed=7,progress=0,playing=true,last=null,frame=0,budget=0;
 let visited=new Set(),path=[],current=0,previous=null,savedSpeed=null;
@@ -84,4 +96,5 @@ $('small').onclick=()=>{if(!$('learn').checked&&savedSpeed===null)savedSpeed=$('
 $('speed').oninput=updateLesson;
 $('save').onclick=()=>{const saved={walls,progress,visited,path,current,previous,playing};walls=walls.map(w=>w.slice());visited=new Set(visited);path=path.slice();while(progress<steps.length)advance();exporting=true;render();const a=document.createElement('a');a.download=`procedural-maze-${cols}x${rows}-seed-${seed}.png`;a.href=canvas.toDataURL('image/png');a.click();({walls,progress,visited,path,current,previous,playing}=saved);exporting=false;$('play').textContent=playing?'Pause':'Play';last=null;budget=0;render();updateLesson()};
 document.addEventListener('visibilitychange',()=>{last=null;budget=0});window.addEventListener('resize',render);build();
-</script></body></html>
+})();
+</script>
