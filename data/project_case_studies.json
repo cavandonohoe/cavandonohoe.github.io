@@ -84,7 +84,7 @@
     {
       "project": "assets",
       "tracked_files": 1,
-      "commits_touching_project": 85,
+      "commits_touching_project": 86,
       "top_extensions": [
         [
           ".svg",
@@ -146,19 +146,19 @@
     },
     {
       "project": "header",
-      "tracked_files": 11,
-      "commits_touching_project": 21,
+      "tracked_files": 12,
+      "commits_touching_project": 22,
       "top_extensions": [
         [
           ".png",
           7
         ],
         [
-          ".ico",
-          1
+          ".html",
+          2
         ],
         [
-          ".html",
+          ".ico",
           1
         ],
         [
@@ -174,7 +174,7 @@
     {
       "project": "images",
       "tracked_files": 20,
-      "commits_touching_project": 217,
+      "commits_touching_project": 219,
       "top_extensions": [
         [
           ".jpg",
