@@ -84,18 +84,18 @@ statistically significant once you count the 24 rules the desk tried.
 
 It was right:
 
-![The desk's edge over the naive yield screen: positive in all four backtest windows, negative or flat on the real 2023 to 2026 future.](images/agent-experiments/1_backtest_vs_reality.png)
+![The desk's edge over the naive yield screen: positive in all four backtest windows, negative or flat on the real 2023 to 2026 future. Data as of September 2026.](images/agent-experiments/1_backtest_vs_reality.png)
 
 The rule (yield plus 12-month price momentum, with a few filters) beat the naive screen in
 all four backtest windows, then lost to it on the real future. Against a fair version of
 the naive screen, one with the same minimum-history filter, it was a dead heat.
 
-![Cumulative return from September 2023 to September 2026 for the desk's picks, both naive screens, and the median city.](images/agent-experiments/2_equity_curves.png)
+![Cumulative return from September 2023 to September 2026 for the desk's picks, both naive screens, and the median city. Data as of September 2026.](images/agent-experiments/2_equity_curves.png)
 
 Both screens did roughly double the return of the average city. The momentum tilt just
 didn't add anything on top of yield. Where the desk's money went:
 
-![The desk's 25 locked picks, sized and colored by their realized three-year return.](images/agent-experiments/3_picks_map.png)
+![The desk's 25 locked picks, sized and colored by their realized three-year return, as of September 2026.](images/agent-experiments/3_picks_map.png)
 
 Cheap Rust Belt and Northeast cities (Rockford, Syracuse, Waterbury) did the heavy
 lifting, and three South Florida picks, chosen *because* prices there were rising, were
