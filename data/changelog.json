@@ -1,6 +1,18 @@
 {
-  "generated_at": "2026-12-24T21:24:43.827355+00:00",
+  "generated_at": "2026-12-25T21:28:38.055308+00:00",
   "events": [
+    {
+      "date": "2026-12-24",
+      "type": "merged_pr",
+      "title": "Update personal IMDb ratings (December export)",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/425"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "merged_pr",
+      "title": "Track CV page views in Google Analytics",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/424"
+    },
     {
       "date": "2026-12-24",
       "type": "merged_pr",
@@ -262,6 +274,16 @@
   ],
   "daily_summaries": [
     {
+      "date": "2026-12-25",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "1 podcast episode added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/a127191dd5b233aa173b44acd5bd2b51b24fb3e0"
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "items": [
         {
@@ -271,7 +293,12 @@
         },
         {
           "emoji": "\ud83d\udcbb",
-          "text": "3 PRs merged"
+          "text": "5 PRs merged"
+        },
+        {
+          "emoji": "\ud83d\udcc4",
+          "text": "CV rebuilt from the latest source data",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/424"
         }
       ]
     },
@@ -452,16 +479,6 @@
           "emoji": "\ud83c\udfac",
           "text": "Movie & TV projects updated",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/392"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "4 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/a70eb1e72050f5e7efc63a4816c21db076b41c86"
         }
       ]
     }
