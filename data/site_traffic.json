@@ -1,31 +1,25 @@
 {
   "source": "Google Analytics 4",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "note": "Through yesterday. PR-preview pages excluded.",
   "totals": {
     "d7": {
-      "activeUsers": 53,
-      "sessions": 71,
-      "screenPageViews": 106
+      "activeUsers": 52,
+      "sessions": 68,
+      "screenPageViews": 103
     },
     "d30": {
-      "activeUsers": 178,
-      "sessions": 229,
-      "screenPageViews": 307
+      "activeUsers": 182,
+      "sessions": 233,
+      "screenPageViews": 311
     },
     "d365": {
-      "activeUsers": 1528,
-      "sessions": 1964,
-      "screenPageViews": 2448
+      "activeUsers": 1531,
+      "sessions": 1967,
+      "screenPageViews": 2451
     }
   },
   "daily": [
-    {
-      "date": "2025-12-25",
-      "activeUsers": 2,
-      "sessions": 2,
-      "screenPageViews": 2
-    },
     {
       "date": "2025-12-26",
       "activeUsers": 2,
@@ -1981,6 +1975,12 @@
       "activeUsers": 4,
       "sessions": 4,
       "screenPageViews": 8
+    },
+    {
+      "date": "2026-12-25",
+      "activeUsers": 5,
+      "sessions": 5,
+      "screenPageViews": 5
     }
   ],
   "top_pages_30d": [
@@ -1997,6 +1997,10 @@
       "views": 23
     },
     {
+      "page": "sdtm_with_r",
+      "views": 14
+    },
+    {
       "page": "director_box_office_trajectory",
       "views": 13
     },
@@ -2005,15 +2009,11 @@
       "views": 13
     },
     {
-      "page": "sdtm_with_r",
-      "views": 13
+      "page": "imdb_top_250_tv_series",
+      "views": 10
     },
     {
       "page": "about",
-      "views": 9
-    },
-    {
-      "page": "imdb_top_250_tv_series",
       "views": 9
     },
     {
@@ -2025,15 +2025,15 @@
       "views": 8
     },
     {
+      "page": "top_250_imdb_with_rt",
+      "views": 8
+    },
+    {
       "page": "firefighter_schedule",
       "views": 7
     },
     {
       "page": "sp500",
-      "views": 7
-    },
-    {
-      "page": "top_250_imdb_with_rt",
       "views": 7
     },
     {
@@ -2068,7 +2068,7 @@
   "channels_30d": [
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 183
+      "sessions": 186
     },
     {
       "sessionDefaultChannelGroup": "Referral",
@@ -2076,7 +2076,7 @@
     },
     {
       "sessionDefaultChannelGroup": "AI Assistant",
-      "sessions": 12
+      "sessions": 13
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
@@ -2098,7 +2098,7 @@
     },
     {
       "country": "Singapore",
-      "activeUsers": 54
+      "activeUsers": 56
     },
     {
       "country": "United Kingdom",
@@ -2129,14 +2129,14 @@
       "activeUsers": 2
     },
     {
-      "country": "Belarus",
+      "country": "Australia",
       "activeUsers": 1
     }
   ],
   "devices_30d": [
     {
       "deviceCategory": "desktop",
-      "activeUsers": 156
+      "activeUsers": 160
     },
     {
       "deviceCategory": "mobile",
