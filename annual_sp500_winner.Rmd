@@ -107,6 +107,24 @@ The 2026 holding period is year-to-date; the 2027 pick is not finalized.
   max-width: 100%;
   min-width: 0;
 }
+/* Keep the actual DataTables header in its scroll container, so it
+   follows the page only while its own 30-row table is on screen. */
+.toc-content .dataTables_scroll,
+.toc-content .dt-scroll {
+  overflow: visible;
+}
+.toc-content .dataTables_scrollHead,
+.toc-content .dt-scroll-head {
+  position: sticky !important;
+  top: var(--sp500-navbar-offset, 51px);
+  z-index: 10;
+  background-color: var(--bg-color, #fff);
+}
+.toc-content .dataTables_scrollHead th,
+.toc-content .dt-scroll-head th {
+  background-color: var(--bg-color, #fff);
+  color: var(--text-color, #333);
+}
 .toc-content .dataTable th.sp500-company-col,
 .toc-content .dataTable td.sp500-company-col {
   min-width: 150px;
@@ -162,6 +180,32 @@ The 2026 holding period is year-to-date; the 2027 pick is not finalized.
   .sp500-metric-value { font-size: 26px; }
 }
 </style>
+
+<script>
+(function () {
+  function bindStickyHeaderOffset() {
+    var navbar = document.querySelector(".navbar-fixed-top");
+    if (!navbar) return;
+    function updateOffset() {
+      var bottom = Math.max(0, navbar.getBoundingClientRect().bottom);
+      document.documentElement.style.setProperty(
+        "--sp500-navbar-offset", Math.ceil(bottom) + "px"
+      );
+    }
+    updateOffset();
+    window.addEventListener("resize", updateOffset, {passive: true});
+    if (window.ResizeObserver) {
+      var observer = new ResizeObserver(updateOffset);
+      observer.observe(navbar);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindStickyHeaderOffset, {once: true});
+  } else {
+    bindStickyHeaderOffset();
+  }
+})();
+</script>
 
 ```{r headline, results='asis'}
 metric_cards(
@@ -260,8 +304,9 @@ plotly::plot_ly(
 
 ## All 30 stock picks and portfolio returns
 
-All stock tables show every column and all 30 rows. Swipe or scroll horizontally
-on narrower screens to see the remaining columns.
+All stock tables show every column and all 30 rows. Column headers stay visible
+as you scroll down each table. Swipe or scroll horizontally on narrower screens
+to see the remaining columns.
 
 ```{r year-table}
 table_data <- data.frame(
