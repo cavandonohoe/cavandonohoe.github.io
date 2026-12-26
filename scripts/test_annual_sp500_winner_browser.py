@@ -47,11 +47,50 @@ def review(site_dir, chrome, screenshots):
                         }""",
                         timeout=60_000,
                     )
-                    # Names must be shown in the actual interactive stock tables.
-                    for table_id in ("DataTables_Table_0", "DataTables_Table_1", "DataTables_Table_2"):
+                    # All data must be in ordinary table cells (no responsive child rows).
+                    expected_headers = (
+                        ["Year", "Company", "Ticker", "Prior-year return", "Calendar return",
+                         "Next-close return", "SPY return", "Calendar value", "Next-close value",
+                         "SPY value"],
+                        ["Year", "Company", "Ticker", "Current holding", "Current ticker",
+                         "Contributed", "Equity value", "Cash value", "Ending value", "ROI",
+                         "SPY equivalent", "Corporate actions"],
+                        ["Year", "New purchase", "Ticker", "Contributed", "Winner portfolio",
+                         "Winner ROI", "SPY portfolio", "SPY ROI"],
+                    )
+                    for i, headers in enumerate(expected_headers):
+                        table_id = f"DataTables_Table_{i}"
                         table = page.locator("#" + table_id)
+                        wrapper = page.locator("#" + table_id + "_wrapper")
+                        scroller = wrapper.locator(".dataTables_scrollBody, .dt-scroll-body")
+                        header = wrapper.locator(".dataTables_scrollHead th, .dt-scroll-head th")
+                        assert header.all_text_contents() == headers, (name, table_id, header.all_text_contents())
+                        assert table.locator("tbody tr").count() == len(picks)
                         assert table.locator("tbody tr").first.get_by_text(first_name, exact=True).is_visible()
                         assert table.locator("tbody").get_by_text(last_name, exact=True).count() >= 1
+                        assert table.locator("tbody tr.child, .dtr-control, .dtr-hidden").count() == 0
+                        cell_counts = table.locator("tbody tr").evaluate_all(
+                            "rows => rows.map(r => [...r.cells].filter(c => getComputedStyle(c).display !== 'none').length)"
+                        )
+                        assert cell_counts == [len(headers)] * len(picks), (name, table_id, cell_counts)
+                        scroll = scroller.evaluate("e => ({width: e.clientWidth, scroll: e.scrollWidth})")
+                        assert scroll["width"] <= width + 1, (name, table_id, scroll)
+                        if name == "mobile":
+                            assert scroll["scroll"] > scroll["width"], (name, table_id, scroll)
+                            wrapper.locator("thead").first.scroll_into_view_if_needed()
+                            if i == 1:
+                                page.screenshot(path=str(screenshots / "mobile-purchases-left.png"))
+                            scroller.evaluate("e => {e.scrollLeft = e.scrollWidth}")
+                            last_cell = table.locator("tbody tr").first.locator("td").last
+                            assert last_cell.evaluate("""e => {
+                                const s = e.closest('.dataTables_scrollBody, .dt-scroll-body');
+                                const r = e.getBoundingClientRect(), p = s.getBoundingClientRect();
+                                return s.scrollLeft > 0 && r.right <= p.right + 2 && r.right > p.left;
+                            }"""), (name, table_id, "rightmost column unreachable")
+                            if i == 1:
+                                page.screenshot(path=str(screenshots / "mobile-purchases-right.png"))
+                            scroller.evaluate("e => {e.scrollLeft = 0}")
+                        print(f"{name} {table_id}: all {len(headers)} columns and {len(picks)} rows accessible without expanding")
                     assert candidate_label in page.locator("#who-would-be-next").inner_text()
                     dimensions = page.evaluate("""() => ({
                         width: innerWidth, layout: document.documentElement.clientWidth,
