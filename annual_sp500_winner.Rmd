@@ -18,6 +18,14 @@ output:
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 result_dir <- here::here("analysis", "annual-sp500-winner", "results")
 snapshot <- jsonlite::fromJSON(file.path(result_dir, "summary.json"))
+company_names <- readr::read_csv(file.path(dirname(result_dir), "company_names.csv"),
+                                show_col_types = FALSE)
+stopifnot(!anyDuplicated(company_names$ticker))
+company_name <- function(ticker, field = "purchase_company") {
+  names <- company_names[[field]][match(ticker, company_names$ticker)]
+  if (anyNA(names)) stop("Missing company name for: ", paste(ticker[is.na(names)], collapse = ", "))
+  names
+}
 read_result <- function(mode, resolution) {
   readr::read_csv(file.path(result_dir, paste0(mode, "_", resolution, ".csv")),
                   show_col_types = FALSE)
@@ -31,6 +39,16 @@ stopifnot(all(annual$signal_year == annual$holding_year - 1),
           isTRUE(all.equal(tail(annual$ending_value, 1), snapshot$calendar$ending_value)),
           isTRUE(all.equal(tail(trade$ending_value, 1), snapshot$next_close$ending_value)))
 money <- function(x) scales::dollar(x, accuracy = 1)
+# Keep the whole HTML block on one line. Pandoc otherwise interprets
+# indented children inside a raw HTML block as verbatim Markdown code.
+metric_cards <- function(id, values, labels) {
+  cards <- sprintf(
+    '<div class="well sp500-metric-card"><strong class="sp500-metric-value">%s</strong><span class="sp500-metric-label">%s</span></div>',
+    money(values), labels
+  )
+  cat(sprintf('\n\n<div id="%s" class="sp500-metric-cards">%s</div>\n\n',
+              id, paste(cards, collapse = "")))
+}
 pct <- function(x) scales::percent(x, accuracy = 0.01)
 calendar <- snapshot$calendar
 next_close <- snapshot$next_close
@@ -39,6 +57,10 @@ hold <- hold_snapshot$next_close
 hold_monthly <- read_result("hold_next_close", "monthly")
 hold_annual <- read_result("hold_next_close", "annual")
 hold_lots <- read_result("hold_next_close", "lots")
+annual$company <- company_name(annual$ticker)
+hold_lots$company <- company_name(hold_lots$ticker)
+hold_lots$current_company <- company_name(hold_lots$current_ticker, "current_company")
+stopifnot(identical(hold_annual$year, hold_lots$holding_year))
 stopifnot(hold_snapshot$cutoff == snapshot$cutoff,
           identical(hold_lots$ticker, annual$ticker),
           nrow(hold_lots) == hold$contribution_count,
@@ -54,15 +76,73 @@ One stock at a time. No diversification, no additional contributions.
 **Data through `r format(as.Date(snapshot$cutoff), "%B %d, %Y")`.**
 The 2026 holding period is year-to-date; the 2027 pick is not finalized.
 
+<style>
+/* htmlwidgets uses a fixed 672px default width in knitted documents.
+   Constrain the actual widget before Plotly measures it on small screens. */
+.toc-content .plotly.html-widget {
+  width: 100% !important;
+  max-width: 100%;
+}
+.toc-content .datatables.html-widget {
+  width: 100% !important;
+}
+.toc-content .datatables.html-widget,
+.toc-content .dataTables_wrapper,
+.toc-content .dataTables_scrollBody,
+.toc-content .dt-scroll-body {
+  max-width: 100%;
+  min-width: 0;
+}
+.toc-content .dataTable th.sp500-company-col,
+.toc-content .dataTable td.sp500-company-col {
+  min-width: 150px;
+  max-width: 220px;
+  white-space: normal;
+}
+.toc-content .dataTable th.sp500-actions-col,
+.toc-content .dataTable td.sp500-actions-col {
+  min-width: 240px;
+  max-width: 320px;
+  white-space: normal;
+}
+.toc-content .section > table:not(.dataTable) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.sp500-metric-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.sp500-metric-cards .sp500-metric-card {
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+}
+.sp500-metric-value {
+  display: block;
+  font-size: clamp(21px, 2.5vw, 29px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.sp500-metric-label {
+  display: block;
+  margin-top: 6px;
+}
+@media (max-width: 767px) {
+  .sp500-metric-cards { grid-template-columns: 1fr; gap: 10px; }
+  .sp500-metric-value { font-size: 26px; }
+}
+</style>
+
 ```{r headline, results='asis'}
-cat(sprintf(
-  '<div class="row">
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Calendar-close strategy</div></div>
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Next-close strategy</div></div>
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Buy and hold SPY</div></div>
-   </div>',
-  money(calendar$ending_value), money(next_close$ending_value), money(calendar$spy_ending_value)
-))
+metric_cards(
+  "rotation-summary",
+  c(calendar$ending_value, next_close$ending_value, calendar$spy_ending_value),
+  c("Calendar-close strategy", "Next-close strategy", "Buy and hold SPY")
+)
 ```
 
 The calendar-close portfolio grew to **`r money(calendar$ending_value)`**
@@ -105,37 +185,50 @@ fig
 
 ## Calendar-year returns
 
-Each bar is the return earned by holding the previous year's winner, not the
-return that earned it first place. Tap or hover for the stock identifier.
+The bars show the return earned by holding the previous year's winner
+(green for gains, red for losses). The blue line shows SPY's return. Tap or
+hover over a year for the company, ticker and exact returns.
 
 ```{r annual-chart}
-annual$hover <- paste0(
-  annual$holding_year, ": ", annual$ticker, "<br>Return: ", pct(annual$net_return)
-)
 plotly::plot_ly(
   annual, x = ~holding_year, y = ~net_return, type = "bar",
-  name = "Prior-year winner", text = ~hover, hoverinfo = "text",
+  name = "Prior-year winner",
+  customdata = ~paste0(company, "<br>", ticker),
+  hovertemplate = "%{customdata}: %{y:.2%}<extra></extra>",
+  textposition = "none",
   marker = list(color = ifelse(annual$net_return >= 0, "#147d73", "#bb4a42"))
 ) |>
   plotly::add_trace(
-    y = ~spy_return, name = "SPY", marker = list(color = "#a6b1bd"),
-    text = ~paste0(holding_year, ": ", pct(spy_return))
+    data = annual, x = ~holding_year, y = ~spy_return,
+    type = "scatter", mode = "lines+markers", name = "SPY",
+    line = list(color = "#385b85", width = 2),
+    marker = list(color = "#385b85", size = 4),
+    hovertemplate = "SPY: %{y:.2%}<extra></extra>",
+    inherit = FALSE
   ) |>
   plotly::layout(
-    barmode = "group", xaxis = list(title = "Holding year", dtick = 5),
-    yaxis = list(title = "Return", tickformat = ".0%"),
-    legend = list(orientation = "h", x = 0, y = 1.12),
-    margin = list(t = 55)
+    bargap = 0.24,
+    xaxis = list(title = "Holding year", dtick = 5, tick0 = 2000,
+                 tickformat = "d", showgrid = FALSE),
+    yaxis = list(title = "Return", tickformat = ".0%", zeroline = TRUE,
+                 zerolinecolor = "#65768a", zerolinewidth = 1.5),
+    legend = list(orientation = "h", x = 0, y = 1.14, font = list(size = 11)),
+    margin = list(t = 55, r = 12, l = 60, b = 48),
+    hovermode = "x unified", hoverlabel = list(align = "left")
   ) |>
   plotly::config(scrollZoom = FALSE, displaylogo = FALSE)
 ```
 
 ## All 30 stock picks and portfolio returns
 
+All stock tables show every column and all 30 rows. Swipe or scroll horizontally
+on narrower screens to see the remaining columns.
+
 ```{r year-table}
 table_data <- data.frame(
   Year = annual$holding_year,
-  Stock = annual$ticker,
+  Company = annual$company,
+  Ticker = annual$ticker,
   "Prior-year return" = annual$signal_return,
   "Calendar return" = annual$net_return,
   "Next-close return" = trade$net_return,
@@ -146,17 +239,21 @@ table_data <- data.frame(
   check.names = FALSE
 )
 DT::datatable(
-  table_data, rownames = FALSE, extensions = c("Buttons", "Responsive"),
-  options = list(pageLength = 30, responsive = TRUE, order = list(list(0, "asc")),
-                 dom = "Bfrtip", buttons = c("copy", "csv"))
+  table_data, rownames = FALSE, extensions = "Buttons", class = "display nowrap", width = "100%",
+  options = list(paging = FALSE, responsive = FALSE, scrollX = TRUE,
+                 order = list(list(0, "asc")),
+                 columnDefs = list(list(className = "sp500-company-col", targets = 1)),
+                 dom = "Bfrti", buttons = c("copy", "csv"))
 ) |>
   DT::formatPercentage(c("Prior-year return", "Calendar return", "Next-close return",
                          "SPY return"), 2) |>
   DT::formatCurrency(c("Calendar value", "Next-close value", "SPY value"), digits = 0)
 ```
 
-Historical ticker suffixes identify older companies, not today's reused ticker
-symbols. The 2026 row is partial. In the next-close simulation, the earlier
+Company names identify the business at purchase, with later names noted where
+applicable. Historical ticker suffixes identify older companies, not today's
+reused ticker symbols. For example, Cabot Oil & Gas traded as COG in 2012;
+the underlying dataset uses its later ticker CTRA. The 2026 row is partial. In the next-close simulation, the earlier
 holding periods run to the first trading close of the following year, rather
 than the previous December close.
 
@@ -190,8 +287,8 @@ balance does not mean the ride was easy or the strategy would be repeatable.
 
 ```{r next-pick, results='asis'}
 pick <- snapshot$latest_year_candidate
-cat(sprintf("**%s** leads the latest year-to-date ranking at **%s** as of %s. The next year's holding will be determined only after the final trading close.",
-            pick$ticker, pct(pick$signal_return), pick$signal_date))
+cat(sprintf("**%s (%s)** leads the latest year-to-date ranking at **%s** as of %s. The next year's holding will be determined only after the final trading close.",
+            company_name(pick$ticker), pick$ticker, pct(pick$signal_return), pick$signal_date))
 ```
 
 
@@ -204,14 +301,11 @@ but the portfolio accumulates stocks over time. A repeated winner gets
 another $1,000. SPY receives exactly the same deposits on the same dates.
 
 ```{r hold-headline, results='asis'}
-cat(sprintf(
-  '<div class="row">
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Winner portfolio</div></div>
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>SPY portfolio</div></div>
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Total contributed</div></div>
-   </div>',
-  money(hold$ending_value), money(hold$spy_ending_value), money(hold$contributions)
-))
+metric_cards(
+  "hold-summary",
+  c(hold$ending_value, hold$spy_ending_value, hold$contributions),
+  c("Winner portfolio", "SPY portfolio", "Total contributed")
+)
 ```
 
 ### Buy-and-hold returns
@@ -263,8 +357,10 @@ Toggle sorting to see the most valuable original investments.
 ```{r hold-lots-table}
 lot_table <- data.frame(
   Year = hold_lots$holding_year,
-  Purchased = hold_lots$ticker,
-  "Current holding" = hold_lots$current_ticker,
+  Company = hold_lots$company,
+  Ticker = hold_lots$ticker,
+  "Current holding" = hold_lots$current_company,
+  "Current ticker" = hold_lots$current_ticker,
   "Contributed" = hold_lots$contribution,
   "Equity value" = hold_lots$equity_value,
   "Cash value" = hold_lots$cash_value,
@@ -276,9 +372,12 @@ lot_table <- data.frame(
   check.names = FALSE
 )
 DT::datatable(
-  lot_table, rownames = FALSE, extensions = c("Buttons", "Responsive"),
-  options = list(pageLength = 30, responsive = TRUE, order = list(list(0, "asc")),
-                 dom = "Bfrtip", buttons = c("copy", "csv"))
+  lot_table, rownames = FALSE, extensions = "Buttons", class = "display nowrap", width = "100%",
+  options = list(paging = FALSE, responsive = FALSE, scrollX = TRUE,
+                 order = list(list(0, "asc")),
+                 columnDefs = list(list(className = "sp500-company-col", targets = c(1, 3)),
+                                   list(className = "sp500-actions-col", targets = 11)),
+                 dom = "Bfrti", buttons = c("copy", "csv"))
 ) |>
   DT::formatCurrency(c("Contributed", "Equity value", "Cash value",
                        "Ending value", "SPY equivalent"), digits = 0) |>
@@ -290,6 +389,8 @@ DT::datatable(
 ```{r hold-annual-table}
 hold_table <- data.frame(
   Year = hold_annual$year,
+  "New purchase" = hold_lots$company,
+  Ticker = hold_lots$ticker,
   Contributed = hold_annual$contributions,
   "Winner portfolio" = hold_annual$strategy_value,
   "Winner ROI" = hold_annual$roi,
@@ -298,9 +399,11 @@ hold_table <- data.frame(
   check.names = FALSE
 )
 DT::datatable(
-  hold_table, rownames = FALSE, extensions = c("Buttons", "Responsive"),
-  options = list(pageLength = 30, responsive = TRUE, order = list(list(0, "asc")),
-                 dom = "Bfrtip", buttons = c("copy", "csv"))
+  hold_table, rownames = FALSE, extensions = "Buttons", class = "display nowrap", width = "100%",
+  options = list(paging = FALSE, responsive = FALSE, scrollX = TRUE,
+                 order = list(list(0, "asc")),
+                 columnDefs = list(list(className = "sp500-company-col", targets = 1)),
+                 dom = "Bfrti", buttons = c("copy", "csv"))
 ) |>
   DT::formatCurrency(c("Contributed", "Winner portfolio", "SPY portfolio"), digits = 0) |>
   DT::formatPercentage(c("Winner ROI", "SPY ROI"), 2)
@@ -353,5 +456,7 @@ DT::datatable(
 - This is a retrospective research simulation, not investment advice. Extreme
   concentration, data biases and hindsight in choosing this particular strategy
   are material reasons not to extrapolate the observed performance.
+
+The [company name lookup](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/analysis/annual-sp500-winner/company_names.csv) preserves the dataset ticker separately from the presentation label. Corporate name changes are descriptive only and do not affect selection or returns.
 
 [Source code and audit CSVs on GitHub](https://github.com/cavandonohoe/cavandonohoe.github.io/tree/main/analysis/annual-sp500-winner).
