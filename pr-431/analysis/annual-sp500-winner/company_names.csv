@@ -1,0 +1,28 @@
+ticker,purchase_company,current_company,notes,source
+ADSK,Autodesk,Autodesk,,
+AMD,Advanced Micro Devices,Advanced Micro Devices,,
+ATI,Allegheny Technologies,ATI Inc.,Historical company name,https://www.sec.gov/Archives/edgar/data/1018963/000095015208001416/l29833ae10vk.htm
+AV-200710,Avaya,Avaya,Original Avaya company acquired in 2007,https://www.sec.gov/Archives/edgar/data/1116521/000119312507232187/dex991.htm
+CTRA,Cabot Oil & Gas (later Coterra),Coterra Energy,Traded as COG in 2012; upstream ticker CTRA after 2021 combination,https://www.sec.gov/Archives/edgar/data/858470/000110465921122041/tm2129019d1_ex99-1.htm
+Cash,Cash,Cash,Residual cash from mandatory corporate actions,
+DELL-201310,Dell Computer,Dell,Original pre-2013 listed company; not today's separately listed Dell Technologies,https://investors.delltechnologies.com/news-events/press-releases/detail/446/dell-completes-go-private-transaction
+DLTR,Dollar Tree,Dollar Tree,Family Dollar merger successor,https://corporate.dollartree.com/news-media/press-releases/detail/120/dollar-tree-completes-acquisition-of-family-dollar
+DVN,Devon Energy,Devon Energy,,
+FDO-201507,Family Dollar Stores,Family Dollar Stores,Acquired by Dollar Tree in 2015,https://corporate.dollartree.com/news-media/press-releases/detail/120/dollar-tree-completes-acquisition-of-family-dollar
+LUV,Southwest Airlines,Southwest Airlines,,
+MRNA,Moderna,Moderna,Provisional 2027 candidate,
+NFLX,Netflix,Netflix,,
+NOV,National Oilwell Varco,NOV Inc.,Historical company name,https://www.sec.gov/Archives/edgar/data/1021860/000095012908001367/h54397e10vk.htm
+NRG,NRG Energy,NRG Energy,,
+NVDA,NVIDIA,NVIDIA,,
+OXY,Occidental Petroleum,Occidental Petroleum,,
+PHM,PulteGroup,PulteGroup,,
+PLTR,Palantir Technologies,Palantir Technologies,,
+PVN-200509,Providian Financial,Providian Financial,Acquired by Washington Mutual in 2005,https://www.sec.gov/Archives/edgar/data/1035713/000104746903011194/a2106564z10-k.htm
+QCOM,Qualcomm,Qualcomm,,
+RBK-200601,Reebok International,Reebok International,Original listed Reebok acquired in 2006,https://www.sec.gov/Archives/edgar/data/770949/000104746905005743/0001047469-05-005743-index.htm
+SNDK,Sandisk,Sandisk,Independent 2025 listing,
+TSLA,Tesla,Tesla,,
+VLO,Valero Energy,Valero Energy,,
+WAMUQ-201203,Washington Mutual,Washington Mutual,Bankruptcy residual valuation assumption in corporate actions CSV,
+XL-201809,XL Capital (later XL Group),XL Group,Renamed in July 2010; acquired in 2018,https://www.sec.gov/Archives/edgar/data/875159/000093041310005457/c63201_10q.htm
