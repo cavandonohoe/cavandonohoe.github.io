@@ -80,6 +80,59 @@ jobs:
           echo "::error::lychee exited with code $LYCHEE_EXIT (not a link failure); check its config and inputs."
           exit 1
 
+      - name: Verify PubMed publication records
+        id: pubmed
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 - <<'PY' | tee -a lychee-report.md
+          import json
+          import time
+          from urllib.parse import urlencode
+          from urllib.request import urlopen
+
+          expected = {
+              "42773207": "10.1038/s41591-026-04618-w",
+              "42773209": "10.1038/s41591-026-04652-8",
+          }
+          query = urlencode({
+              "db": "pubmed",
+              "id": ",".join(expected),
+              "retmode": "json",
+              "tool": "cavandonohoe_website_link_check",
+          })
+          endpoint = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
+          print("\n## PubMed publication verification\n")
+          print("These two browser-challenged URLs are checked via NCBI ESummary.\n")
+          for attempt in range(3):
+              try:
+                  with urlopen(f"{endpoint}?{query}", timeout=20) as response:
+                      result = json.load(response)["result"]
+                  break
+              except (OSError, ValueError, KeyError) as error:
+                  if attempt == 2:
+                      print(f"- ERROR: NCBI ESummary unavailable after 3 attempts: {error}")
+                      raise SystemExit(1)
+                  time.sleep(3 * (attempt + 1))
+
+          failed = False
+          for pmid, doi in expected.items():
+              record = result.get(pmid, {})
+              dois = {
+                  item.get("value", "").lower()
+                  for item in record.get("articleids", [])
+                  if item.get("idtype") == "doi"
+              }
+              url = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+              if record.get("uid") == pmid and record.get("title") and doi.lower() in dois:
+                  print(f"- Verified: <{url}> ({doi})")
+              else:
+                  print(f"- ERROR: <{url}> missing or DOI mismatch (expected {doi})")
+                  failed = True
+          raise SystemExit(int(failed))
+          PY
+
       - name: Upload report
         uses: actions/upload-artifact@v7
         if: ${{ hashFiles('lychee-report.md') != '' }}
@@ -89,7 +142,7 @@ jobs:
 
       - name: Find existing open broken-links issue
         id: find_issue
-        if: ${{ steps.lychee.outputs.exit_code != '0' && github.event_name != 'pull_request' && hashFiles('lychee-report.md') != '' }}
+        if: ${{ (steps.lychee.outputs.exit_code != '0' || steps.pubmed.outcome == 'failure') && github.event_name != 'pull_request' && hashFiles('lychee-report.md') != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -107,7 +160,7 @@ jobs:
           fi
 
       - name: Open or update issue on broken links
-        if: ${{ steps.lychee.outputs.exit_code != '0' && github.event_name != 'pull_request' && hashFiles('lychee-report.md') != '' }}
+        if: ${{ (steps.lychee.outputs.exit_code != '0' || steps.pubmed.outcome == 'failure') && github.event_name != 'pull_request' && hashFiles('lychee-report.md') != '' }}
         uses: peter-evans/create-issue-from-file@v6
         with:
           issue-number: ${{ steps.find_issue.outputs.number }}
@@ -125,3 +178,7 @@ jobs:
           STICKY_TAG: lychee-link-check
           BODY_FILE: ./lychee-report.md
         run: .github/scripts/sticky-comment.sh
+
+      - name: Fail if PubMed verification failed
+        if: ${{ steps.pubmed.outcome == 'failure' }}
+        run: exit 1
