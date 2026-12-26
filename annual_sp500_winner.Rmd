@@ -41,10 +41,24 @@ stopifnot(all(annual$signal_year == annual$holding_year - 1),
 money <- function(x) scales::dollar(x, accuracy = 1)
 # Keep the whole HTML block on one line. Pandoc otherwise interprets
 # indented children inside a raw HTML block as verbatim Markdown code.
-metric_cards <- function(id, values, labels) {
+card_pct <- function(x) {
+  paste0(ifelse(x > 0, "+", ""),
+         trimws(formatC(x * 100, format = "f", digits = 2, big.mark = ",")), "%")
+}
+metric_cards <- function(id, values, labels, details, annualized) {
+  stopifnot(length(values) == length(labels), length(values) == length(details),
+            length(values) == length(annualized))
+  rate_lines <- ifelse(
+    nzchar(annualized),
+    sprintf('<span class="sp500-metric-annualized">%s</span>', annualized),
+    ""
+  )
   cards <- sprintf(
-    '<div class="well sp500-metric-card"><strong class="sp500-metric-value">%s</strong><span class="sp500-metric-label">%s</span></div>',
-    money(values), labels
+    paste0('<div class="well sp500-metric-card">',
+           '<strong class="sp500-metric-value">%s</strong>',
+           '<span class="sp500-metric-label">%s</span>',
+           '<span class="sp500-metric-growth">%s</span>%s</div>'),
+    money(values), labels, details, rate_lines
   )
   cat(sprintf('\n\n<div id="%s" class="sp500-metric-cards">%s</div>\n\n',
               id, paste(cards, collapse = "")))
@@ -131,6 +145,18 @@ The 2026 holding period is year-to-date; the 2027 pick is not finalized.
   display: block;
   margin-top: 6px;
 }
+.sp500-metric-growth {
+  display: block;
+  font-size: 1.15em;
+  font-weight: 700;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.sp500-metric-annualized {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
 @media (max-width: 767px) {
   .sp500-metric-cards { grid-template-columns: 1fr; gap: 10px; }
   .sp500-metric-value { font-size: 26px; }
@@ -141,9 +167,22 @@ The 2026 holding period is year-to-date; the 2027 pick is not finalized.
 metric_cards(
   "rotation-summary",
   c(calendar$ending_value, next_close$ending_value, calendar$spy_ending_value),
-  c("Calendar-close strategy", "Next-close strategy", "Buy and hold SPY")
+  c("Calendar-close strategy", "Next-close strategy", "Buy and hold SPY"),
+  paste(card_pct(c(calendar$cumulative_return, next_close$cumulative_return,
+                   calendar$spy_cumulative_return)), "total growth"),
+  paste(card_pct(c(calendar$cagr, next_close$cagr, calendar$spy_cagr)),
+        "annualized (CAGR)")
 )
 ```
+
+Total growth is relative to the same one-time `r money(calendar$initial)`
+investment; CAGR is the compounded annual growth rate. Strategy 2 below has
+annual contributions instead: its total ROI is measured against deposited
+capital, and annualized XIRR accounts for the timing of those deposits.
+The SPY card uses calendar-close dates; on matching next-close dates, SPY
+reached `r money(next_close$spy_ending_value)`
+(`r card_pct(next_close$spy_cumulative_return)` total growth;
+`r card_pct(next_close$spy_cagr)` CAGR).
 
 The calendar-close portfolio grew to **`r money(calendar$ending_value)`**
 but suffered a **`r pct(calendar$max_drawdown)`** maximum daily drawdown from
@@ -304,7 +343,11 @@ another $1,000. SPY receives exactly the same deposits on the same dates.
 metric_cards(
   "hold-summary",
   c(hold$ending_value, hold$spy_ending_value, hold$contributions),
-  c("Winner portfolio", "SPY portfolio", "Total contributed")
+  c("Winner portfolio", "SPY portfolio", "Total contributed"),
+  c(paste(card_pct(c(hold$roi, hold$spy_roi)), "total ROI"),
+    sprintf("%d annual deposits of %s", hold$contribution_count,
+            money(hold$annual_contribution))),
+  c(paste(card_pct(c(hold$xirr, hold$spy_xirr)), "annualized (XIRR)"), "")
 )
 ```
 
