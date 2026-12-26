@@ -35,13 +35,17 @@ class MetricParser(HTMLParser):
                 if "sp500-metric-card" in classes:
                     if self.depth != 2:
                         raise ValueError("Summary cards must be direct children of their group")
-                    self.card = {"value": "", "label": ""}
+                    self.card = {"value": "", "label": "", "growth": "", "annualized": ""}
                     self.groups[self.group].append(self.card)
         elif self.card is not None:
             if tag == "strong" and "sp500-metric-value" in classes:
                 self.capture = "value"
             if tag == "span" and "sp500-metric-label" in classes:
                 self.capture = "label"
+            if tag == "span" and "sp500-metric-growth" in classes:
+                self.capture = "growth"
+            if tag == "span" and "sp500-metric-annualized" in classes:
+                self.capture = "annualized"
 
     def handle_endtag(self, tag):
         if tag == "pre":
@@ -67,18 +71,39 @@ def validate(html, results_dir):
     def money(value):
         return f"${value:,.0f}"
 
+    def pct(value):
+        return f"{value * 100:+,.2f}%" if value else "0.00%"
+
+    def investment_card(ending, label, invested, rate, growth_label, rate_label):
+        return (money(ending), label,
+                f"{pct(ending / invested - 1)} {growth_label}",
+                f"{pct(rate)} {rate_label}")
+
     rotation = json.loads((results_dir / "summary.json").read_text())
     hold = json.loads((results_dir / "hold_summary.json").read_text())["next_close"]
+    calendar = rotation["calendar"]
+    next_close = rotation["next_close"]
     expected = {
         "rotation-summary": [
-            (money(rotation["calendar"]["ending_value"]), "Calendar-close strategy"),
-            (money(rotation["next_close"]["ending_value"]), "Next-close strategy"),
-            (money(rotation["calendar"]["spy_ending_value"]), "Buy and hold SPY"),
+            investment_card(calendar["ending_value"], "Calendar-close strategy",
+                            calendar["initial"], calendar["cagr"],
+                            "total growth", "annualized (CAGR)"),
+            investment_card(next_close["ending_value"], "Next-close strategy",
+                            next_close["initial"], next_close["cagr"],
+                            "total growth", "annualized (CAGR)"),
+            investment_card(calendar["spy_ending_value"], "Buy and hold SPY",
+                            calendar["initial"], calendar["spy_cagr"],
+                            "total growth", "annualized (CAGR)"),
         ],
         "hold-summary": [
-            (money(hold["ending_value"]), "Winner portfolio"),
-            (money(hold["spy_ending_value"]), "SPY portfolio"),
-            (money(hold["contributions"]), "Total contributed"),
+            investment_card(hold["ending_value"], "Winner portfolio",
+                            hold["contributions"], hold["xirr"],
+                            "total ROI", "annualized (XIRR)"),
+            investment_card(hold["spy_ending_value"], "SPY portfolio",
+                            hold["contributions"], hold["spy_xirr"],
+                            "total ROI", "annualized (XIRR)"),
+            (money(hold["contributions"]), "Total contributed",
+             f'{hold["contribution_count"]} annual deposits of {money(hold["annual_contribution"])}', ""),
         ],
     }
 
@@ -87,10 +112,11 @@ def validate(html, results_dir):
     if parsed.leaked_markup:
         raise ValueError("Summary card markup was rendered as literal code")
     for group, values in expected.items():
-        actual = [(c["value"].strip(), c["label"].strip()) for c in parsed.groups.get(group, [])]
+        actual = [tuple(c[k].strip() for k in ("value", "label", "growth", "annualized"))
+                  for c in parsed.groups.get(group, [])]
         if actual != values:
             raise ValueError(f"{group}: expected three rendered cards {values}; got {actual}")
-    print("Verified six rendered summary cards and their values; no escaped card markup.")
+    print("Verified six summary cards, their values, total growth/ROI and annualized returns.")
 
 
 if __name__ == "__main__":
