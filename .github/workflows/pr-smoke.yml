@@ -90,6 +90,9 @@ jobs:
                                                       lib_dir = '_smoke/site_libs'),
                                 envir = new.env(parent = globalenv()))
             "
+            if [ "$f" = "annual_sp500_winner.Rmd" ]; then
+              python3 scripts/check_annual_sp500_winner_html.py _smoke/annual_sp500_winner.html
+            fi
             echo "::endgroup::"
           done <<< "${{ steps.changed.outputs.files }}"
 

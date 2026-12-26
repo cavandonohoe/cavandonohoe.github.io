@@ -31,6 +31,16 @@ stopifnot(all(annual$signal_year == annual$holding_year - 1),
           isTRUE(all.equal(tail(annual$ending_value, 1), snapshot$calendar$ending_value)),
           isTRUE(all.equal(tail(trade$ending_value, 1), snapshot$next_close$ending_value)))
 money <- function(x) scales::dollar(x, accuracy = 1)
+# Keep the whole HTML block on one line. Pandoc otherwise interprets
+# indented children inside a raw HTML block as verbatim Markdown code.
+metric_cards <- function(id, values, labels) {
+  cards <- sprintf(
+    '<div class="well sp500-metric-card"><strong class="sp500-metric-value">%s</strong><span class="sp500-metric-label">%s</span></div>',
+    money(values), labels
+  )
+  cat(sprintf('\n\n<div id="%s" class="sp500-metric-cards">%s</div>\n\n',
+              id, paste(cards, collapse = "")))
+}
 pct <- function(x) scales::percent(x, accuracy = 0.01)
 calendar <- snapshot$calendar
 next_close <- snapshot$next_close
@@ -54,15 +64,40 @@ One stock at a time. No diversification, no additional contributions.
 **Data through `r format(as.Date(snapshot$cutoff), "%B %d, %Y")`.**
 The 2026 holding period is year-to-date; the 2027 pick is not finalized.
 
+<style>
+.sp500-metric-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.sp500-metric-cards .sp500-metric-card {
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+}
+.sp500-metric-value {
+  display: block;
+  font-size: clamp(21px, 2.5vw, 29px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.sp500-metric-label {
+  display: block;
+  margin-top: 6px;
+}
+@media (max-width: 767px) {
+  .sp500-metric-cards { grid-template-columns: 1fr; gap: 10px; }
+  .sp500-metric-value { font-size: 26px; }
+}
+</style>
+
 ```{r headline, results='asis'}
-cat(sprintf(
-  '<div class="row">
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Calendar-close strategy</div></div>
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Next-close strategy</div></div>
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Buy and hold SPY</div></div>
-   </div>',
-  money(calendar$ending_value), money(next_close$ending_value), money(calendar$spy_ending_value)
-))
+metric_cards(
+  "rotation-summary",
+  c(calendar$ending_value, next_close$ending_value, calendar$spy_ending_value),
+  c("Calendar-close strategy", "Next-close strategy", "Buy and hold SPY")
+)
 ```
 
 The calendar-close portfolio grew to **`r money(calendar$ending_value)`**
@@ -204,14 +239,11 @@ but the portfolio accumulates stocks over time. A repeated winner gets
 another $1,000. SPY receives exactly the same deposits on the same dates.
 
 ```{r hold-headline, results='asis'}
-cat(sprintf(
-  '<div class="row">
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Winner portfolio</div></div>
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>SPY portfolio</div></div>
-     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Total contributed</div></div>
-   </div>',
-  money(hold$ending_value), money(hold$spy_ending_value), money(hold$contributions)
-))
+metric_cards(
+  "hold-summary",
+  c(hold$ending_value, hold$spy_ending_value, hold$contributions),
+  c("Winner portfolio", "SPY portfolio", "Total contributed")
+)
 ```
 
 ### Buy-and-hold returns

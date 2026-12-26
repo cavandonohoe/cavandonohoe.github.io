@@ -125,6 +125,7 @@ jobs:
           Rscript -e 'suppressPackageStartupMessages({library(googlesheets4)}); if (file.exists(Sys.getenv("GOOGLE_APPLICATION_CREDENTIALS"))) { gs4_auth(path=Sys.getenv("GOOGLE_APPLICATION_CREDENTIALS"), cache=FALSE) } else { gs4_deauth() }; rmarkdown::render_site(encoding="UTF-8")'
           test -d _site || (echo "No _site dir found"; exit 1)
           Rscript scripts/legacy_paths.R
+          python3 scripts/check_annual_sp500_winner_html.py _site/annual_sp500_winner.html
 
 
       # 🚫 Guard: ensure no secrets are inside the built site
