@@ -1,0 +1,28 @@
+/* Popularity markers added by js/popularity.js. */
+.pop-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.pop-heat-4 { background: #2e9d4f; box-shadow: 0 0 0 2px rgba(46, 157, 79, 0.25); }
+.pop-heat-3 { background: #6cbf7d; }
+.pop-heat-2 { background: #a8dab0; }
+.pop-heat-1 { background: #d6eed9; }
+[data-theme="dark"] .pop-heat-1 { background: #3d5c44; }
+
+.project-card { position: relative; }
+.pop-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #2e9d4f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+}
