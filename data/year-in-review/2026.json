@@ -1,17 +1,17 @@
 {
   "year": 2026,
-  "commits": 399,
-  "pull_requests": 319,
+  "commits": 403,
+  "pull_requests": 323,
   "repositories_touched": 4,
-  "lines_added": 538457,
+  "lines_added": 540533,
   "most_used_language": "R",
   "language_lines_added": {
-    "R": 29264,
+    "R": 29290,
     "Python": 4901,
-    "HTML": 3747,
+    "HTML": 3773,
+    "SQL": 3140,
     "JavaScript": 3043,
     "TypeScript": 2369,
-    "SQL": 2135,
     "Shell": 391,
     "CSS": 388
   },
@@ -161,6 +161,18 @@
             "sha": "33e96a824b2ab143bf9731907291aee8cff9e054",
             "date": "2026-07-08",
             "lines_added": 235
+          }
+        ]
+      },
+      {
+        "repository": "cavandonohoe/cavandonohoe.github.io",
+        "path": "scripts/maze_art/maze_art.html",
+        "lines_added": 26,
+        "commits": [
+          {
+            "sha": "459d7e7e9fe6a59ed4cc463decc00628d06a8402",
+            "date": "2026-12-24",
+            "lines_added": 26
           }
         ]
       },
@@ -2632,8 +2644,13 @@
       {
         "repository": "cavandonohoe/cavandonohoe.github.io",
         "path": "cv.Rmd",
-        "lines_added": 245,
+        "lines_added": 247,
         "commits": [
+          {
+            "sha": "f3fcc698b86cf79151a2eb87a3e6734e3d2f3796",
+            "date": "2026-12-24",
+            "lines_added": 2
+          },
           {
             "sha": "6180bf643bb3117640bab1de67cab7f27a06d0a5",
             "date": "2026-12-01",
@@ -3365,21 +3382,14 @@
       },
       {
         "repository": "cavandonohoe/cavandonohoe.github.io",
-        "path": "scripts/trader_joes_data.R",
-        "lines_added": 142,
+        "path": "agent_experiments.Rmd",
+        "lines_added": 143,
         "commits": [
           {
-            "sha": "d805747944aa01217c16c914b6c548ae74adb6c1",
-            "date": "2026-10-15",
-            "lines_added": 142
-          }
-        ]
-      },
-      {
-        "repository": "cavandonohoe/cavandonohoe.github.io",
-        "path": "agent_experiments.Rmd",
-        "lines_added": 140,
-        "commits": [
+            "sha": "1450067db5a3201c0f5c418b3dbfa608e7ff2049",
+            "date": "2026-12-24",
+            "lines_added": 3
+          },
           {
             "sha": "9280790d1f29a2387267330520ae85703cc682c8",
             "date": "2026-10-30",
@@ -3389,6 +3399,18 @@
             "sha": "1919f963f58a3e97cf90bd4b16e8155812175f73",
             "date": "2026-10-20",
             "lines_added": 118
+          }
+        ]
+      },
+      {
+        "repository": "cavandonohoe/cavandonohoe.github.io",
+        "path": "scripts/trader_joes_data.R",
+        "lines_added": 142,
+        "commits": [
+          {
+            "sha": "d805747944aa01217c16c914b6c548ae74adb6c1",
+            "date": "2026-10-15",
+            "lines_added": 142
           }
         ]
       },
@@ -4410,6 +4432,18 @@
       },
       {
         "repository": "cavandonohoe/cavandonohoe.github.io",
+        "path": "maze-art.Rmd",
+        "lines_added": 21,
+        "commits": [
+          {
+            "sha": "459d7e7e9fe6a59ed4cc463decc00628d06a8402",
+            "date": "2026-12-24",
+            "lines_added": 21
+          }
+        ]
+      },
+      {
+        "repository": "cavandonohoe/cavandonohoe.github.io",
         "path": "scripts/sp500_data.R",
         "lines_added": 21,
         "commits": [
@@ -4599,8 +4633,13 @@
       {
         "repository": "cavandonohoe/cavandonohoe.github.io",
         "path": "movie-ranker/supabase/seed.sql",
-        "lines_added": 1996,
+        "lines_added": 3001,
         "commits": [
+          {
+            "sha": "fa976b4403a71a59656f644f0faeb69252fc507b",
+            "date": "2026-12-24",
+            "lines_added": 1005
+          },
           {
             "sha": "afe88489de124c8cf6805f89be9d2f31ed5c0adc",
             "date": "2026-08-13",
@@ -5049,7 +5088,7 @@
   },
   "excluded_language_lines_added": {
     "JavaScript": 54461,
-    "HTML": 26069,
+    "HTML": 26083,
     "R": 1438
   },
   "language_basis": "Lines added in recognized first-party source files during this year; Linguist-generated, vendored, dependency, build, docs, minified, and raw HTML input files are excluded.",
@@ -5068,7 +5107,7 @@
     23,
     108,
     37,
-    34
+    38
   ],
   "daily_activity": [
     {
@@ -5638,12 +5677,12 @@
     },
     {
       "date": "2026-12-24",
-      "commits": 1,
-      "lines_added": 345
+      "commits": 5,
+      "lines_added": 2421
     }
   ],
   "biggest_project": "cavandonohoe.github.io",
-  "biggest_project_commits": 335,
+  "biggest_project_commits": 339,
   "repositories": [
     "cavandonohoe/cavandonohoe",
     "cavandonohoe/cavandonohoe.github.io",
@@ -5651,12 +5690,12 @@
     "cavandonohoe/rent-vs-buy"
   ],
   "repository_commits": {
-    "cavandonohoe/cavandonohoe.github.io": 335,
+    "cavandonohoe/cavandonohoe.github.io": 339,
     "cavandonohoe/rent-vs-buy": 32,
     "cavandonohoe/confederate_statues": 21,
     "cavandonohoe/cavandonohoe": 11
   },
   "scope": "Author-matched commits on the default branch of public, non-fork repositories owned by the user, including archived projects. Dates use UTC; bot-authored or bot-committed commits, deploy commits, and other authors are excluded. Moved files count only changed lines. Language totals use .gitattributes Linguist overrides plus built-in generated, vendored, dependency, build, docs, minified, and raw HTML input patterns. Overall lines added still include all files. PRs count public pull requests the user authored and merged into their own repositories during the year, when available.",
   "is_partial_year": true,
-  "generated_at": "2026-12-24T15:53:18.397351+00:00"
+  "generated_at": "2026-12-25T15:56:13.974149+00:00"
 }
