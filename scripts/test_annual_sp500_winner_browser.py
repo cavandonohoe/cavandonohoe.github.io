@@ -1,5 +1,7 @@
 """Check the actual built page in Chromium at desktop and mobile widths."""
 import argparse
+import csv
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -11,6 +13,15 @@ from playwright.sync_api import sync_playwright
 
 def review(site_dir, chrome, screenshots):
     screenshots.mkdir(parents=True, exist_ok=True)
+    analysis = Path(__file__).resolve().parents[1] / "analysis" / "annual-sp500-winner"
+    with (analysis / "company_names.csv").open() as file:
+        names = {row["ticker"]: row["purchase_company"] for row in csv.DictReader(file)}
+    with (analysis / "results" / "next_close_annual.csv").open() as file:
+        picks = list(csv.DictReader(file))
+    candidate = json.loads((analysis / "results" / "summary.json").read_text())["latest_year_candidate"]
+    first_name = names[picks[0]["ticker"]]
+    last_name = names[picks[-1]["ticker"]]
+    candidate_label = f'{names[candidate["ticker"]]} ({candidate["ticker"]})'
     handler = partial(SimpleHTTPRequestHandler, directory=str(site_dir))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         Thread(target=server.serve_forever, daemon=True).start()
@@ -36,6 +47,12 @@ def review(site_dir, chrome, screenshots):
                         }""",
                         timeout=60_000,
                     )
+                    # Names must be shown in the actual interactive stock tables.
+                    for table_id in ("DataTables_Table_0", "DataTables_Table_1", "DataTables_Table_2"):
+                        table = page.locator("#" + table_id)
+                        assert table.locator("tbody tr").first.get_by_text(first_name, exact=True).is_visible()
+                        assert table.locator("tbody").get_by_text(last_name, exact=True).count() >= 1
+                    assert candidate_label in page.locator("#who-would-be-next").inner_text()
                     for group in ("rotation-summary", "hold-summary"):
                         element = page.locator("#" + group)
                         element.wait_for(state="visible")

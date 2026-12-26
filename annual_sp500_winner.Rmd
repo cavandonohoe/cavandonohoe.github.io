@@ -18,6 +18,14 @@ output:
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 result_dir <- here::here("analysis", "annual-sp500-winner", "results")
 snapshot <- jsonlite::fromJSON(file.path(result_dir, "summary.json"))
+company_names <- readr::read_csv(file.path(dirname(result_dir), "company_names.csv"),
+                                show_col_types = FALSE)
+stopifnot(!anyDuplicated(company_names$ticker))
+company_name <- function(ticker, field = "purchase_company") {
+  names <- company_names[[field]][match(ticker, company_names$ticker)]
+  if (anyNA(names)) stop("Missing company name for: ", paste(ticker[is.na(names)], collapse = ", "))
+  names
+}
 read_result <- function(mode, resolution) {
   readr::read_csv(file.path(result_dir, paste0(mode, "_", resolution, ".csv")),
                   show_col_types = FALSE)
@@ -49,6 +57,10 @@ hold <- hold_snapshot$next_close
 hold_monthly <- read_result("hold_next_close", "monthly")
 hold_annual <- read_result("hold_next_close", "annual")
 hold_lots <- read_result("hold_next_close", "lots")
+annual$company <- company_name(annual$ticker)
+hold_lots$company <- company_name(hold_lots$ticker)
+hold_lots$current_company <- company_name(hold_lots$current_ticker, "current_company")
+stopifnot(identical(hold_annual$year, hold_lots$holding_year))
 stopifnot(hold_snapshot$cutoff == snapshot$cutoff,
           identical(hold_lots$ticker, annual$ticker),
           nrow(hold_lots) == hold$contribution_count,
@@ -145,7 +157,8 @@ return that earned it first place. Tap or hover for the stock identifier.
 
 ```{r annual-chart}
 annual$hover <- paste0(
-  annual$holding_year, ": ", annual$ticker, "<br>Return: ", pct(annual$net_return)
+  annual$holding_year, ": ", annual$company, " (", annual$ticker, ")<br>Return: ",
+  pct(annual$net_return)
 )
 plotly::plot_ly(
   annual, x = ~holding_year, y = ~net_return, type = "bar",
@@ -170,7 +183,8 @@ plotly::plot_ly(
 ```{r year-table}
 table_data <- data.frame(
   Year = annual$holding_year,
-  Stock = annual$ticker,
+  Company = annual$company,
+  Ticker = annual$ticker,
   "Prior-year return" = annual$signal_return,
   "Calendar return" = annual$net_return,
   "Next-close return" = trade$net_return,
@@ -183,6 +197,8 @@ table_data <- data.frame(
 DT::datatable(
   table_data, rownames = FALSE, extensions = c("Buttons", "Responsive"),
   options = list(pageLength = 30, responsive = TRUE, order = list(list(0, "asc")),
+                 columnDefs = list(list(responsivePriority = 1, targets = 1),
+                                   list(responsivePriority = 2, targets = 0)),
                  dom = "Bfrtip", buttons = c("copy", "csv"))
 ) |>
   DT::formatPercentage(c("Prior-year return", "Calendar return", "Next-close return",
@@ -190,8 +206,10 @@ DT::datatable(
   DT::formatCurrency(c("Calendar value", "Next-close value", "SPY value"), digits = 0)
 ```
 
-Historical ticker suffixes identify older companies, not today's reused ticker
-symbols. The 2026 row is partial. In the next-close simulation, the earlier
+Company names identify the business at purchase, with later names noted where
+applicable. Historical ticker suffixes identify older companies, not today's
+reused ticker symbols. For example, Cabot Oil & Gas traded as COG in 2012;
+the underlying dataset uses its later ticker CTRA. The 2026 row is partial. In the next-close simulation, the earlier
 holding periods run to the first trading close of the following year, rather
 than the previous December close.
 
@@ -225,8 +243,8 @@ balance does not mean the ride was easy or the strategy would be repeatable.
 
 ```{r next-pick, results='asis'}
 pick <- snapshot$latest_year_candidate
-cat(sprintf("**%s** leads the latest year-to-date ranking at **%s** as of %s. The next year's holding will be determined only after the final trading close.",
-            pick$ticker, pct(pick$signal_return), pick$signal_date))
+cat(sprintf("**%s (%s)** leads the latest year-to-date ranking at **%s** as of %s. The next year's holding will be determined only after the final trading close.",
+            company_name(pick$ticker), pick$ticker, pct(pick$signal_return), pick$signal_date))
 ```
 
 
@@ -295,8 +313,10 @@ Toggle sorting to see the most valuable original investments.
 ```{r hold-lots-table}
 lot_table <- data.frame(
   Year = hold_lots$holding_year,
-  Purchased = hold_lots$ticker,
-  "Current holding" = hold_lots$current_ticker,
+  Company = hold_lots$company,
+  Ticker = hold_lots$ticker,
+  "Current holding" = hold_lots$current_company,
+  "Current ticker" = hold_lots$current_ticker,
   "Contributed" = hold_lots$contribution,
   "Equity value" = hold_lots$equity_value,
   "Cash value" = hold_lots$cash_value,
@@ -310,6 +330,8 @@ lot_table <- data.frame(
 DT::datatable(
   lot_table, rownames = FALSE, extensions = c("Buttons", "Responsive"),
   options = list(pageLength = 30, responsive = TRUE, order = list(list(0, "asc")),
+                 columnDefs = list(list(responsivePriority = 1, targets = 1),
+                                   list(responsivePriority = 2, targets = 0)),
                  dom = "Bfrtip", buttons = c("copy", "csv"))
 ) |>
   DT::formatCurrency(c("Contributed", "Equity value", "Cash value",
@@ -322,6 +344,8 @@ DT::datatable(
 ```{r hold-annual-table}
 hold_table <- data.frame(
   Year = hold_annual$year,
+  "New purchase" = hold_lots$company,
+  Ticker = hold_lots$ticker,
   Contributed = hold_annual$contributions,
   "Winner portfolio" = hold_annual$strategy_value,
   "Winner ROI" = hold_annual$roi,
@@ -332,6 +356,8 @@ hold_table <- data.frame(
 DT::datatable(
   hold_table, rownames = FALSE, extensions = c("Buttons", "Responsive"),
   options = list(pageLength = 30, responsive = TRUE, order = list(list(0, "asc")),
+                 columnDefs = list(list(responsivePriority = 1, targets = 1),
+                                   list(responsivePriority = 2, targets = 0)),
                  dom = "Bfrtip", buttons = c("copy", "csv"))
 ) |>
   DT::formatCurrency(c("Contributed", "Winner portfolio", "SPY portfolio"), digits = 0) |>
@@ -385,5 +411,7 @@ DT::datatable(
 - This is a retrospective research simulation, not investment advice. Extreme
   concentration, data biases and hindsight in choosing this particular strategy
   are material reasons not to extrapolate the observed performance.
+
+The [company name lookup](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/analysis/annual-sp500-winner/company_names.csv) preserves the dataset ticker separately from the presentation label. Corporate name changes are descriptive only and do not affect selection or returns.
 
 [Source code and audit CSVs on GitHub](https://github.com/cavandonohoe/cavandonohoe.github.io/tree/main/analysis/annual-sp500-winner).
