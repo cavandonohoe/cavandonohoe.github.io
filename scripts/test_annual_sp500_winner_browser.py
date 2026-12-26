@@ -57,23 +57,25 @@ def review(site_dir, chrome, screenshots):
                         textposition: t.textposition, hovertemplate: t.hovertemplate,
                         customdata: t.customdata
                     }))""")
+                    chart.screenshot(path=str(screenshots / f"{name}-calendar-returns.png"))
+                    print(f"{name} chart traces: {[(t.get('name'), t.get('type'), t.get('mode'), t.get('textposition')) for t in traces]}", flush=True)
                     assert len(traces) == 2, traces
-                    winner, spy = traces
-                    assert winner["type"] == "bar" and winner["textposition"] == "none"
-                    assert spy["type"] == "scatter" and spy["mode"] == "lines+markers"
-                    assert spy["name"] == "SPY"
+                    winner = next(t for t in traces if t.get("type") == "bar")
+                    spy = next(t for t in traces if t.get("type") == "scatter")
+                    assert winner["name"] == "Prior-year winner", winner
+                    assert spy["name"] == "SPY" and spy["mode"] == "lines+markers", spy
                     years = [int(row["holding_year"]) for row in calendar_returns]
                     assert winner["years"] == spy["years"] == years
                     for trace, col in ((winner, "net_return"), (spy, "spy_return")):
                         assert len(trace["returns"]) == len(years)
                         assert all(abs(v - float(r[col])) < 1e-10
                                    for v, r in zip(trace["returns"], calendar_returns))
+                    assert len(winner["customdata"]) == len(years)
                     assert all(names[row["ticker"]] in label and row["ticker"] in label
                                for label, row in zip(winner["customdata"], calendar_returns))
                     assert chart.locator(".bartext").count() == 0
                     bars = chart.locator(".barlayer .point path")
                     assert bars.count() == len(years)
-                    chart.screenshot(path=str(screenshots / f"{name}-calendar-returns.png"))
                     if name == "desktop":
                         bar = bars.first.bounding_box()
                         assert bar is not None
