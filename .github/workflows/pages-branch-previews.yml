@@ -109,9 +109,8 @@ jobs:
       - name: Verify gs4 guards are present
         run: Rscript scripts/ensure_gs4_guards.R
 
-      # Chrome only needed if any Rmd PDF/Chrome printing happens; keep your guard
+      # Chrome is also needed for the rendered-page responsive review.
       - name: Setup Chrome
-        if: ${{ github.event_name != 'pull_request' || github.ref == 'refs/heads/main' }}
         id: chrome
         uses: browser-actions/setup-chrome@v2
         with:
@@ -126,6 +125,23 @@ jobs:
           test -d _site || (echo "No _site dir found"; exit 1)
           Rscript scripts/legacy_paths.R
           python3 scripts/check_annual_sp500_winner_html.py _site/annual_sp500_winner.html
+
+      - name: Review annual winner page in desktop and mobile Chromium
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sp500-review-venv"
+          "$RUNNER_TEMP/sp500-review-venv/bin/python" -m pip install --disable-pip-version-check playwright
+          "$RUNNER_TEMP/sp500-review-venv/bin/python" scripts/test_annual_sp500_winner_browser.py _site --chrome "$CHROME_PATH" --screenshots "$RUNNER_TEMP/sp500-visual-review"
+
+      - name: Upload desktop and mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: annual-winner-visual-review
+          path: ${{ runner.temp }}/sp500-visual-review
+          if-no-files-found: ignore
+          retention-days: 7
 
 
       # 🚫 Guard: ensure no secrets are inside the built site
