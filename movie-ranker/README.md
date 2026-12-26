@@ -144,6 +144,32 @@ newLoser  = loser  + 32 * (0 - (1 - expected));
 If a star bucket has only one title, the picker falls back to neighbouring
 buckets so the user always sees a question.
 
+## Daily matchup email
+
+`.github/workflows/movie-ranker-daily-matchup.yml` runs
+`scripts/movie_ranker_daily_matchup.py` once a day. It replays
+`ranker_state.comparisons` to get current Elo, picks two titles with the same
+star rating and kind group (movies + TV movies, or series + mini-series),
+starting from the least-compared titles, and emails two vote links.
+
+Each link opens `movie_ranker_vote.html` on the site, which calls the
+`record_email_vote` function with the public anon key. The vote is appended to
+`ranker_state.comparisons`, so `update_movie_ranker_personal.yml` picks it up
+on its next run. Each link works once; a second click just shows the result.
+
+One-time setup:
+
+1. Run `supabase/email_matchups.sql` in the Supabase SQL Editor.
+2. Add repo secrets `SMTP_USERNAME` (the Gmail address; it is both sender and
+   recipient) and `SMTP_APP_PASSWORD` (a Gmail app password).
+
+Dry run locally (prints the pick, saves and sends nothing):
+
+```bash
+MOVIE_RANKER_SUPABASE_URL=... MOVIE_RANKER_SUPABASE_SERVICE_KEY=... \
+  python3 scripts/movie_ranker_daily_matchup.py
+```
+
 ## Re-importing your IMDb ratings
 
 Drop a fresh export at `~/website/data/imdb_ratings.csv`, then:

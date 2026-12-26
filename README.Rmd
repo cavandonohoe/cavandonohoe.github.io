@@ -210,6 +210,9 @@ fails the run instead of landing on `main`.
   app.
 * `backfill-movie-ranker-posters.yml` -- weekly TMDB poster backfill
   for new movie-ranker titles.
+* `movie-ranker-daily-matchup.yml` -- daily email with one tie-breaking
+  movie-ranker matchup; the one-click vote links land on
+  `movie_ranker_vote.html` and record the result in Supabase.
 * `ping-movie-ranker-supabase.yml` -- weekly read query so the
   free-tier Supabase project never auto-pauses.
 * `tohs-apps-script.yml` -- validates and deploys the TOHS reunion
