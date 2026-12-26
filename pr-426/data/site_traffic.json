@@ -1,22 +1,22 @@
 {
   "source": "Google Analytics 4",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "note": "Through yesterday. PR-preview pages excluded.",
   "totals": {
     "d7": {
-      "activeUsers": 56,
-      "sessions": 78,
-      "screenPageViews": 110
+      "activeUsers": 53,
+      "sessions": 71,
+      "screenPageViews": 106
     },
     "d30": {
-      "activeUsers": 179,
-      "sessions": 230,
-      "screenPageViews": 303
+      "activeUsers": 178,
+      "sessions": 229,
+      "screenPageViews": 307
     },
     "d365": {
-      "activeUsers": 1525,
-      "sessions": 1959,
-      "screenPageViews": 2440
+      "activeUsers": 1528,
+      "sessions": 1964,
+      "screenPageViews": 2448
     }
   },
   "daily": [
@@ -1975,12 +1975,18 @@
       "activeUsers": 7,
       "sessions": 11,
       "screenPageViews": 26
+    },
+    {
+      "date": "2026-12-24",
+      "activeUsers": 4,
+      "sessions": 4,
+      "screenPageViews": 8
     }
   ],
   "top_pages_30d": [
     {
       "page": "",
-      "views": 83
+      "views": 86
     },
     {
       "page": "imdb_rating_plot",
@@ -1988,7 +1994,7 @@
     },
     {
       "page": "imdb_exceptional_episodes",
-      "views": 24
+      "views": 23
     },
     {
       "page": "director_box_office_trajectory",
@@ -2027,19 +2033,15 @@
       "views": 7
     },
     {
+      "page": "top_250_imdb_with_rt",
+      "views": 7
+    },
+    {
       "page": "agent_experiments",
       "views": 6
     },
     {
       "page": "learn_r",
-      "views": 6
-    },
-    {
-      "page": "sierpinski_triangle",
-      "views": 6
-    },
-    {
-      "page": "top_250_imdb_with_rt",
       "views": 6
     },
     {
@@ -2057,6 +2059,10 @@
     {
       "page": "la_real_estate",
       "views": 5
+    },
+    {
+      "page": "sierpinski_triangle",
+      "views": 5
     }
   ],
   "channels_30d": [
@@ -2070,7 +2076,7 @@
     },
     {
       "sessionDefaultChannelGroup": "AI Assistant",
-      "sessions": 13
+      "sessions": 12
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
@@ -2092,7 +2098,7 @@
     },
     {
       "country": "Singapore",
-      "activeUsers": 56
+      "activeUsers": 54
     },
     {
       "country": "United Kingdom",
@@ -2100,7 +2106,7 @@
     },
     {
       "country": "China",
-      "activeUsers": 6
+      "activeUsers": 7
     },
     {
       "country": "(not set)",
@@ -2134,7 +2140,7 @@
     },
     {
       "deviceCategory": "mobile",
-      "activeUsers": 26
+      "activeUsers": 25
     }
   ]
 }
