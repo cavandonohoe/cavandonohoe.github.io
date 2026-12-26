@@ -53,6 +53,24 @@ def review(site_dir, chrome, screenshots):
                         assert table.locator("tbody tr").first.get_by_text(first_name, exact=True).is_visible()
                         assert table.locator("tbody").get_by_text(last_name, exact=True).count() >= 1
                     assert candidate_label in page.locator("#who-would-be-next").inner_text()
+                    dimensions = page.evaluate("""() => ({
+                        width: innerWidth, layout: document.documentElement.clientWidth,
+                        scroll: document.documentElement.scrollWidth,
+                        overflow: [...document.querySelectorAll('body *')]
+                          .filter(e => {
+                            const r = e.getBoundingClientRect();
+                            return r.width > 0 && r.right > document.documentElement.clientWidth + 1;
+                          }).sort((a,b) => b.getBoundingClientRect().right-a.getBoundingClientRect().right)
+                          .slice(0,12).map(e => ({
+                            tag: e.tagName, id: e.id, cls: String(e.className).slice(0,100),
+                            right: e.getBoundingClientRect().right
+                          }))
+                    })""")
+                    assert abs(dimensions["width"] - width) <= 1, dimensions
+                    assert dimensions["scroll"] <= width + 1, dimensions
+                    page.locator(".plotly.html-widget").first.scroll_into_view_if_needed()
+                    page.locator(".plotly.html-widget").first.screenshot(
+                        path=str(screenshots / f"{name}-growth-chart.png"))
                     for group in ("rotation-summary", "hold-summary"):
                         element = page.locator("#" + group)
                         element.wait_for(state="visible")

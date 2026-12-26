@@ -77,6 +77,22 @@ One stock at a time. No diversification, no additional contributions.
 The 2026 holding period is year-to-date; the 2027 pick is not finalized.
 
 <style>
+/* htmlwidgets uses a fixed 672px default width in knitted documents.
+   Constrain the actual widget before Plotly measures it on small screens. */
+.toc-content .plotly.html-widget {
+  width: 100% !important;
+  max-width: 100%;
+}
+.toc-content .datatables.html-widget,
+.toc-content .dataTables_wrapper {
+  max-width: 100%;
+  min-width: 0;
+}
+.toc-content .section > table:not(.dataTable) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
 .sp500-metric-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -101,6 +117,7 @@ The 2026 holding period is year-to-date; the 2027 pick is not finalized.
 @media (max-width: 767px) {
   .sp500-metric-cards { grid-template-columns: 1fr; gap: 10px; }
   .sp500-metric-value { font-size: 26px; }
+  .toc-content .dataTable td { overflow-wrap: anywhere; }
 }
 </style>
 
