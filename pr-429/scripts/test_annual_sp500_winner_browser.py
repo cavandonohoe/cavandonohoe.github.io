@@ -18,6 +18,8 @@ def review(site_dir, chrome, screenshots):
         names = {row["ticker"]: row["purchase_company"] for row in csv.DictReader(file)}
     with (analysis / "results" / "next_close_annual.csv").open() as file:
         picks = list(csv.DictReader(file))
+    with (analysis / "results" / "calendar_annual.csv").open() as file:
+        calendar_returns = list(csv.DictReader(file))
     candidate = json.loads((analysis / "results" / "summary.json").read_text())["latest_year_candidate"]
     first_name = names[picks[0]["ticker"]]
     last_name = names[picks[-1]["ticker"]]
@@ -47,6 +49,49 @@ def review(site_dir, chrome, screenshots):
                         }""",
                         timeout=60_000,
                     )
+                    # The annual returns chart must not render crowded in-bar labels.
+                    chart = page.locator("#calendar-year-returns .plotly.html-widget")
+                    chart.scroll_into_view_if_needed()
+                    traces = chart.evaluate("""e => e.data.map(t => ({
+                        type: t.type, mode: t.mode, name: t.name, years: t.x, returns: t.y,
+                        textposition: t.textposition, hovertemplate: t.hovertemplate,
+                        customdata: t.customdata
+                    }))""")
+                    chart.screenshot(path=str(screenshots / f"{name}-calendar-returns.png"))
+                    print(f"{name} chart traces: {[(t.get('name'), t.get('type'), t.get('mode'), t.get('textposition')) for t in traces]}", flush=True)
+                    assert len(traces) == 2, traces
+                    winner = next(t for t in traces if t.get("type") == "bar")
+                    spy = next(t for t in traces if t.get("type") == "scatter")
+                    assert winner["name"] == "Prior-year winner", winner
+                    assert spy["name"] == "SPY" and spy["mode"] == "lines+markers", spy
+                    years = [int(row["holding_year"]) for row in calendar_returns]
+                    assert winner["years"] == spy["years"] == years
+                    for trace, col in ((winner, "net_return"), (spy, "spy_return")):
+                        assert len(trace["returns"]) == len(years)
+                        assert all(abs(v - float(r[col])) < 1e-10
+                                   for v, r in zip(trace["returns"], calendar_returns))
+                    assert len(winner["customdata"]) == len(years)
+                    assert all(names[row["ticker"]] in label and row["ticker"] in label
+                               for label, row in zip(winner["customdata"], calendar_returns))
+                    assert chart.locator(".bartext").count() == 0
+                    bars = chart.locator(".barlayer .point path")
+                    assert bars.count() == len(years)
+                    if name == "desktop":
+                        bar = bars.first.bounding_box()
+                        assert bar is not None
+                        page.mouse.move(bar["x"] + bar["width"] / 2, bar["y"] + bar["height"] / 2)
+                        page.wait_for_function(
+                            """name => {
+                                const hover = document.querySelector('#calendar-year-returns .hoverlayer');
+                                return hover && hover.textContent.includes(name)
+                                  && hover.textContent.includes('SPY');
+                            }""",
+                            arg=first_name,
+                            timeout=10_000,
+                        )
+                        chart.screenshot(path=str(screenshots / f"{name}-calendar-returns-tooltip.png"))
+                        page.mouse.move(0, 0)
+                    print(f"{name}: {len(years)} unlabeled bars and SPY benchmark line, verified returns")
                     # All data must be in ordinary table cells (no responsive child rows).
                     expected_headers = (
                         ["Year", "Company", "Ticker", "Prior-year return", "Calendar return",
