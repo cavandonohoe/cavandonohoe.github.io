@@ -49,6 +49,7 @@ pubs <- list(
     ),
     journal = "Nature Medicine",
     doi = "10.1038/s41591-026-04618-w",
+    url = "https://pubmed.ncbi.nlm.nih.gov/42773207/",
     note = "PATHFINDER 2 study. Open access (CC BY)."
   )
 )
@@ -61,14 +62,15 @@ for (p in pubs) {
   )
   html <- paste0(html, sprintf(
     paste0(
-      '<a class="project-card" href="https://doi.org/%s" ',
+      '<a class="project-card" href="%s" ',
       'rel="noopener noreferrer"><div class="card-icon">&#128218;</div>',
       "<h3>%s</h3><p>%s</p>",
       '<p style="margin-top:0.6em;">%s</p>',
       '<p style="margin-top:0.6em;color:var(--link-color);">',
       "doi.org/%s</p></a>"
     ),
-    p$doi, p$title, citation, p$note, p$doi
+    if (is.null(p$url)) paste0("https://doi.org/", p$doi) else p$url,
+    p$title, citation, p$note, p$doi
   ))
 }
 html <- paste0(html, "</div>")
