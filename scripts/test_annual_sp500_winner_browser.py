@@ -11,6 +11,87 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 
+def check_sticky_header(page, table, wrapper, viewport_name, table_id, screenshots, picks):
+    """Verify the real, sortable header sticks, follows horizontal scroll and releases."""
+    head_selector = ".dataTables_scrollHead, .dt-scroll-head"
+    body_selector = ".dataTables_scrollBody, .dt-scroll-body"
+    head = wrapper.locator(head_selector)
+    body = wrapper.locator(body_selector)
+    middle_row = table.locator("tbody tr").nth(len(picks) // 2)
+    middle_row.evaluate("""e => window.scrollTo({
+        top: scrollY + e.getBoundingClientRect().top
+          - document.querySelector('.navbar-fixed-top').getBoundingClientRect().bottom - 90,
+        behavior: 'instant'
+    })""")
+    page.wait_for_function("""id => {
+        const w = document.getElementById(id + '_wrapper');
+        const h = w.querySelector('.dataTables_scrollHead, .dt-scroll-head');
+        const nav = document.querySelector('.navbar-fixed-top').getBoundingClientRect();
+        const r = h.getBoundingClientRect(), p = h.parentElement.getBoundingClientRect();
+        return getComputedStyle(h).position === 'sticky' && Math.abs(r.top - nav.bottom) <= 2
+          && r.bottom < p.bottom - 1;
+    }""", arg=table_id, timeout=10_000)
+    page.screenshot(path=str(screenshots / f"{viewport_name}-{table_id}-sticky.png"))
+
+    if body.evaluate("e => e.scrollWidth > e.clientWidth + 1"):
+        body.evaluate("e => {e.scrollLeft = e.scrollWidth}")
+        page.wait_for_function("""id => {
+            const w = document.getElementById(id + '_wrapper');
+            const h = w.querySelector('.dataTables_scrollHead, .dt-scroll-head');
+            const b = w.querySelector('.dataTables_scrollBody, .dt-scroll-body');
+            return b.scrollLeft > 0 && Math.abs(h.scrollLeft - b.scrollLeft) <= 1;
+        }""", arg=table_id, timeout=10_000)
+        assert head.evaluate("""e => {
+            const b = e.parentElement.querySelector('.dataTables_scrollBody, .dt-scroll-body');
+            const h = e.querySelector('th:last-child').getBoundingClientRect();
+            const c = b.querySelector('tbody tr:first-child td:last-child').getBoundingClientRect();
+            const nav = document.querySelector('.navbar-fixed-top').getBoundingClientRect();
+            return Math.abs(h.right - c.right) <= 2
+              && Math.abs(e.getBoundingClientRect().top - nav.bottom) <= 2;
+        }"""), (viewport_name, table_id, "sticky header misaligned")
+        if table_id == "DataTables_Table_1":
+            page.screenshot(path=str(screenshots / f"{viewport_name}-{table_id}-sticky-right.png"))
+        body.evaluate("e => {e.scrollLeft = 0}")
+        page.wait_for_function("""id => {
+            const w = document.getElementById(id + '_wrapper');
+            return w.querySelector('.dataTables_scrollHead, .dt-scroll-head').scrollLeft === 0;
+        }""", arg=table_id, timeout=10_000)
+
+    # Sorting is still available without returning to the top of the table.
+    if table_id == "DataTables_Table_0":
+        year_header = head.locator("th").first
+        for year in (picks[-1]["holding_year"], picks[0]["holding_year"]):
+            year_header.click()
+            page.wait_for_function("""args => {
+                const cell = document.querySelector('#' + args.id + ' tbody tr:first-child td:first-child');
+                return cell && cell.textContent.trim() === args.year;
+            }""", arg={"id": table_id, "year": year}, timeout=10_000)
+
+    # A sticky element must stop at its own table boundary, never cover the next section.
+    # On a very tall viewport, the final table may be too close to the end of the page
+    # to scroll fully above the navigation bar; test release whenever it is reachable.
+    release_target = head.evaluate("""e => {
+        const end = scrollY + e.parentElement.getBoundingClientRect().bottom;
+        const nav = document.querySelector('.navbar-fixed-top').getBoundingClientRect().bottom;
+        const requested = end - nav + 30;
+        const maxScroll = document.documentElement.scrollHeight - innerHeight;
+        window.scrollTo({top: requested, behavior: 'instant'});
+        return {reachable: requested <= maxScroll + 1};
+    }""")
+    if release_target["reachable"]:
+        page.wait_for_function("""id => {
+            const h = document.getElementById(id + '_wrapper')
+              .querySelector('.dataTables_scrollHead, .dt-scroll-head');
+            const r = h.getBoundingClientRect();
+            const nav = document.querySelector('.navbar-fixed-top').getBoundingClientRect();
+            return r.bottom <= nav.bottom + 1
+              && r.bottom <= h.parentElement.getBoundingClientRect().bottom + 1;
+        }""", arg=table_id, timeout=10_000)
+    assert head.evaluate("""e => e.getBoundingClientRect().bottom
+        <= e.parentElement.getBoundingClientRect().bottom + 1"""), (viewport_name, table_id)
+    print(f"{viewport_name} {table_id}: header sticks, aligns, and is bounded by the table", flush=True)
+
+
 def review(site_dir, chrome, screenshots):
     screenshots.mkdir(parents=True, exist_ok=True)
     analysis = Path(__file__).resolve().parents[1] / "analysis" / "annual-sp500-winner"
@@ -136,6 +217,7 @@ def review(site_dir, chrome, screenshots):
                                 page.screenshot(path=str(screenshots / "mobile-purchases-right.png"))
                             scroller.evaluate("e => {e.scrollLeft = 0}")
                         print(f"{name} {table_id}: all {len(headers)} columns and {len(picks)} rows accessible without expanding")
+                        check_sticky_header(page, table, wrapper, name, table_id, screenshots, picks)
                     assert candidate_label in page.locator("#who-would-be-next").inner_text()
                     dimensions = page.evaluate("""() => ({
                         width: innerWidth, layout: document.documentElement.clientWidth,
