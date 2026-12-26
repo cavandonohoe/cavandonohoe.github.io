@@ -72,6 +72,15 @@ hold_monthly <- read_result("hold_next_close", "monthly")
 hold_annual <- read_result("hold_next_close", "annual")
 hold_lots <- read_result("hold_next_close", "lots")
 annual$company <- company_name(annual$ticker)
+# The latest holding period is valued on the same date in both modes.
+# With a common exit, the ratio of gross holding returns isolates the
+# adjusted price change from the calendar entry to the next-close entry.
+timing_calendar <- tail(annual, 1)
+timing_next <- tail(trade, 1)
+stopifnot(identical(timing_calendar$ticker, timing_next$ticker),
+          identical(timing_calendar$exit_date, timing_next$exit_date))
+timing_entry_move <- (1 + timing_calendar$hold_return) /
+                     (1 + timing_next$hold_return) - 1
 hold_lots$company <- company_name(hold_lots$ticker)
 hold_lots$current_company <- company_name(hold_lots$current_ticker, "current_company")
 stopifnot(identical(hold_annual$year, hold_lots$holding_year))
@@ -207,6 +216,43 @@ The 2026 holding period is year-to-date; the 2027 pick is not finalized.
 })();
 </script>
 
+## Calendar-close vs. next-close
+
+Both versions start with the same one-time $1,000 investment and select the
+same previous-year S&P 500 winner. Only the timing of the annual switch differs.
+
+- **Calendar-close (idealized):** Sell the outgoing stock and buy the new
+  winner at the final trading close of December. Hold until the next
+  year-end close. This assumes the final year's ranking can be acted on at
+  the very close used to calculate it, before it is fully known.
+- **Next-close (more realistic):** Confirm the winner after December's final
+  close, then sell the outgoing stock and buy the new winner at the first
+  trading day's closing price in January. Until then, stay invested in the
+  outgoing stock; no extra day in cash is assumed. If the winner repeats,
+  simply keep the same holding.
+
+**Why the returns differ:** Prices can move sharply between these two
+closes. Calendar-close gets the incoming stock's return over that interval,
+while next-close gets the outgoing stock's return (except at the initial
+purchase). The timing difference can help or hurt either strategy. Over
+the 30 holding periods these differences compound: the ending balances
+differ by **`r money(abs(calendar$ending_value - next_close$ending_value))`**,
+even though their annualized returns differ by only
+**`r sprintf("%.2f", 100 * abs(calendar$cagr - next_close$cagr))` percentage points**.
+
+**Example: `r timing_calendar$company` (`r timing_calendar$holding_year`).**
+The calendar-close entry was `r format(as.Date(timing_calendar$entry_date), "%B %d, %Y")`;
+the next-close entry was `r format(as.Date(timing_next$entry_date), "%B %d, %Y")`.
+The stock's adjusted closing price changed by **`r card_pct(timing_entry_move)`**
+between those closes. Through the same valuation date
+(`r format(as.Date(timing_calendar$exit_date), "%B %d, %Y")`), the two
+holding returns were **`r card_pct(timing_calendar$hold_return)`** (calendar-close)
+and **`r card_pct(timing_next$hold_return)`** (next-close).
+
+Next-close avoids the same-close look-ahead assumption, making it the
+better reference for executable timing. Actual fills, trading costs, taxes
+and slippage are still not modeled.
+
 ```{r headline, results='asis'}
 metric_cards(
   "rotation-summary",
@@ -231,9 +277,7 @@ reached `r money(next_close$spy_ending_value)`
 The calendar-close portfolio grew to **`r money(calendar$ending_value)`**
 but suffered a **`r pct(calendar$max_drawdown)`** maximum daily drawdown from
 its prior peak. By contrast, SPY returned `r pct(calendar$spy_cagr)` annualized.
-Waiting until the first trading close after observing each winner still
-produced a `r pct(next_close$cagr)` annualized return. These are historical,
-hypothetical returns before taxes, trading fees and slippage.
+These are historical, hypothetical returns before taxes, trading fees and slippage.
 
 ## Growth of $1,000
 
