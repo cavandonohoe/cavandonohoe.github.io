@@ -181,6 +181,19 @@ def review(site_dir, chrome, screenshots):
                         assert metrics["left"] >= -1 and metrics["right"] <= width + 1, metrics
                         assert len(metrics["cards"]) == 3, metrics
                         assert all(c["visible"] and c["fits"] and c["text"] for c in metrics["cards"]), metrics
+                        details = element.locator(".sp500-metric-growth")
+                        rates = element.locator(".sp500-metric-annualized")
+                        assert details.count() == 3
+                        assert rates.count() == (3 if group == "rotation-summary" else 2)
+                        for field in [*details.all(), *rates.all()]:
+                            assert field.is_visible() and field.inner_text().strip()
+                            assert field.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                        assert all("%" in rate.inner_text() for rate in rates.all())
+                        assert all("%" in detail.inner_text() for detail in details.all()[:len(rates.all())])
+                        if group == "hold-summary":
+                            assert "annual deposits of" in details.last.inner_text()
+                            assert "%" not in details.last.inner_text()
+                        print(f"{name} {group}: growth and annualized rates visible without overflow")
                         print(f"{name} {group}: verified {count} columns, three visible cards")
                     # Capture the real page around each summary and the widget status.
                     page.locator("#rotation-summary").scroll_into_view_if_needed()
