@@ -179,8 +179,10 @@ Total growth is relative to the same one-time `r money(calendar$initial)`
 investment; CAGR is the compounded annual growth rate. Strategy 2 below has
 annual contributions instead: its total ROI is measured against deposited
 capital, and annualized XIRR accounts for the timing of those deposits.
-Compare each strategy with the SPY benchmark using matching contributions
-and timing.
+The SPY card uses calendar-close dates; on matching next-close dates, SPY
+reached `r money(next_close$spy_ending_value)`
+(`r card_pct(next_close$spy_cumulative_return)` total growth;
+`r card_pct(next_close$spy_cagr)` CAGR).
 
 The calendar-close portfolio grew to **`r money(calendar$ending_value)`**
 but suffered a **`r pct(calendar$max_drawdown)`** maximum daily drawdown from
