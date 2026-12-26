@@ -185,28 +185,36 @@ fig
 
 ## Calendar-year returns
 
-Each bar is the return earned by holding the previous year's winner, not the
-return that earned it first place. Tap or hover for the stock identifier.
+The bars show the return earned by holding the previous year's winner
+(green for gains, red for losses). The blue line shows SPY's return. Tap or
+hover over a year for the company, ticker and exact returns.
 
 ```{r annual-chart}
-annual$hover <- paste0(
-  annual$holding_year, ": ", annual$company, " (", annual$ticker, ")<br>Return: ",
-  pct(annual$net_return)
-)
 plotly::plot_ly(
   annual, x = ~holding_year, y = ~net_return, type = "bar",
-  name = "Prior-year winner", text = ~hover, hoverinfo = "text",
+  name = "Prior-year winner",
+  customdata = ~paste0(company, "<br>", ticker),
+  hovertemplate = "%{customdata}: %{y:.2%}<extra></extra>",
+  textposition = "none",
   marker = list(color = ifelse(annual$net_return >= 0, "#147d73", "#bb4a42"))
 ) |>
   plotly::add_trace(
-    y = ~spy_return, name = "SPY", marker = list(color = "#a6b1bd"),
-    text = ~paste0(holding_year, ": ", pct(spy_return))
+    data = annual, x = ~holding_year, y = ~spy_return,
+    type = "scatter", mode = "lines+markers", name = "SPY",
+    line = list(color = "#385b85", width = 2),
+    marker = list(color = "#385b85", size = 4),
+    hovertemplate = "SPY: %{y:.2%}<extra></extra>",
+    inherit = FALSE
   ) |>
   plotly::layout(
-    barmode = "group", xaxis = list(title = "Holding year", dtick = 5),
-    yaxis = list(title = "Return", tickformat = ".0%"),
-    legend = list(orientation = "h", x = 0, y = 1.12),
-    margin = list(t = 55)
+    bargap = 0.24,
+    xaxis = list(title = "Holding year", dtick = 5, tick0 = 2000,
+                 tickformat = "d", showgrid = FALSE),
+    yaxis = list(title = "Return", tickformat = ".0%", zeroline = TRUE,
+                 zerolinecolor = "#65768a", zerolinewidth = 1.5),
+    legend = list(orientation = "h", x = 0, y = 1.14, font = list(size = 11)),
+    margin = list(t = 55, r = 12, l = 60, b = 48),
+    hovermode = "x unified", hoverlabel = list(align = "left")
   ) |>
   plotly::config(scrollZoom = FALSE, displaylogo = FALSE)
 ```
