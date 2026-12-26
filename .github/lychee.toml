@@ -45,6 +45,11 @@ exclude = [
   "^https?://(www\\.)?wsj\\.com",
   "^https?://(www\\.)?bloomberg\\.com",
 
+  # These two PubMed HTML pages intermittently return a browser challenge
+  # (HTTP 203). The link-check workflow verifies their PMID/DOI pairs via
+  # NCBI E-utilities instead; do not accept 203 globally or exclude PubMed.
+  "^https?://pubmed\\.ncbi\\.nlm\\.nih\\.gov/(42773207|42773209)/?$",
+
   # GitHub Pages preview URLs (will be 404 until deployed)
   "^https?://cavandonohoe\\.github\\.io/pr-",
 
