@@ -10,8 +10,9 @@ Python 3.11+ with `pip install -r requirements.txt`. Run this directory:
 
 ```sh
 python fetch_data.py
-python -m unittest -v test_backtest
+python -m unittest -v test_backtest test_buy_hold
 python backtest.py --data-dir data --as-of 2026-12-24
+python buy_hold.py --data-dir data
 ```
 
 The original input hashes are recorded in `results/summary.json`. The public
@@ -63,3 +64,29 @@ equity CSVs and PNG charts are generated locally.
 This is historical research, not investment advice. Concentration risk,
 data revisions, strategy selection after observing history, and execution
 assumptions limit extrapolation.
+
+## Buy and hold all prior-year winners
+
+The companion strategy deposits a fresh $1,000 on the first trading close
+of each holding year and retains the original positions indefinitely. Repeated
+winners receive separate lots. SPY receives the same deposits; report total
+ROI (net gain / contributions) and money-weighted annualized return (XIRR).
+The calendar-close sensitivity enters at each signal close, and its annual
+history reports balances before the next year's deposit.
+
+Dividends are reinvested using adjusted prices. Spin-off distributions follow
+the upstream adjustment convention, rather than maintaining a separate
+spin-off share ledger. Acquisitions in `corporate_actions.csv` use documented
+cash and stock consideration, including successor positions; the cash portion
+earns no interest and is never reinvested. Washington Mutual is conservatively
+marked to zero after its last covered trade in September 2008, excluding
+later bankruptcy recoveries. The date is a coverage/valuation assumption,
+not a claimed sale or legal cancellation. Missing quotes without an explicit
+action halt the simulation. The buy-and-hold manifest records the action file
+hash and cutoff; the engine verifies the original rotation input hashes.
+
+The derived `hold_*_lots.csv` files reconcile the ending balance by vintage,
+`hold_*_annual.csv` report year-end valuations, `hold_*_monthly.csv` support the
+growth chart, and `hold_summary.json` reports summary metrics for both timing
+modes. Fractional shares are permitted; taxes, fees, cash interest, and
+slippage are excluded.
