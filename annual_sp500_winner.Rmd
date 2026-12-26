@@ -1,6 +1,6 @@
 ---
 title: "The S&P 500 Annual Winner Strategy"
-description: "A 30-year backtest of buying the previous year's best S&P 500 stock."
+description: "Two 30-year backtests of buying the previous year's best S&P 500 stock: annual rotation and buy-and-hold."
 lang: "en"
 output:
   html_document:
@@ -34,6 +34,17 @@ money <- function(x) scales::dollar(x, accuracy = 1)
 pct <- function(x) scales::percent(x, accuracy = 0.01)
 calendar <- snapshot$calendar
 next_close <- snapshot$next_close
+hold_snapshot <- jsonlite::fromJSON(file.path(result_dir, "hold_summary.json"))
+hold <- hold_snapshot$next_close
+hold_monthly <- read_result("hold_next_close", "monthly")
+hold_annual <- read_result("hold_next_close", "annual")
+hold_lots <- read_result("hold_next_close", "lots")
+stopifnot(hold_snapshot$cutoff == snapshot$cutoff,
+          identical(hold_lots$ticker, annual$ticker),
+          nrow(hold_lots) == hold$contribution_count,
+          isTRUE(all.equal(sum(hold_lots$contribution), hold$contributions)),
+          isTRUE(all.equal(sum(hold_lots$ending_value), hold$ending_value)),
+          isTRUE(all.equal(tail(hold_annual$strategy_value, 1), hold$ending_value)))
 ```
 
 What would happen if you put $1,000 into the S&P 500's best-performing stock
@@ -183,6 +194,139 @@ cat(sprintf("**%s** leads the latest year-to-date ranking at **%s** as of %s. Th
             pick$ticker, pct(pick$signal_return), pick$signal_date))
 ```
 
+
+## Strategy 2: Buy and hold every annual winner
+
+What if, instead of selling last year's stock, you contributed **a fresh
+$1,000 every year** and kept everything? The choices are the same 30 prior-year
+winners from 1997–2026, bought at the first trading close of each holding year,
+but the portfolio accumulates stocks over time. A repeated winner gets
+another $1,000. SPY receives exactly the same deposits on the same dates.
+
+```{r hold-headline, results='asis'}
+cat(sprintf(
+  '<div class="row">
+     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Winner portfolio</div></div>
+     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>SPY portfolio</div></div>
+     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Total contributed</div></div>
+   </div>',
+  money(hold$ending_value), money(hold$spy_ending_value), money(hold$contributions)
+))
+```
+
+### Buy-and-hold returns
+
+```{r hold-stats-table}
+hold_comparison <- data.frame(
+  Metric = c("Contributions", "Ending value", "Net gain", "Total ROI",
+             "Annualized money-weighted return (XIRR)"),
+  "Annual winners" = c(money(hold$contributions), money(hold$ending_value),
+                     money(hold$net_gain), pct(hold$roi), pct(hold$xirr)),
+  "SPY" = c(money(hold$contributions), money(hold$spy_ending_value),
+            money(hold$spy_ending_value - hold$contributions),
+            pct(hold$spy_roi), pct(hold$spy_xirr)),
+  check.names = FALSE
+)
+knitr::kable(hold_comparison, align = "lrr")
+```
+
+Total ROI is profit divided by cumulative deposits, rather than growth
+of one initial deposit. XIRR accounts for the timing of all 30 cash flows,
+so it is the appropriate annualized comparison for this strategy.
+
+```{r hold-chart}
+plotly::plot_ly(
+  hold_monthly, x = ~date, y = ~strategy_value, type = "scatter",
+  mode = "lines", name = "Annual winners",
+  line = list(color = "#147d73", width = 3),
+  hovertemplate = "%{x|%b %Y}: $%{y:,.0f}<extra></extra>"
+) |>
+  plotly::add_trace(y = ~spy_value, name = "SPY",
+    line = list(color = "#65768a", width = 2)) |>
+  plotly::add_trace(y = ~contributions, name = "Total contributed",
+    line = list(color = "#b97736", width = 2, dash = "dot")) |>
+  plotly::layout(
+    yaxis = list(title = "Portfolio value (USD)", tickprefix = "$"),
+    xaxis = list(title = ""),
+    legend = list(orientation = "h", x = 0, y = 1.15),
+    margin = list(t = 65), hovermode = "x unified"
+  ) |>
+  plotly::config(scrollZoom = FALSE, displaylogo = FALSE)
+```
+
+### Every $1,000 purchase, valued today
+
+Each row represents the original purchase and its remaining equity and
+cash, including any required conversions caused by corporate actions.
+Toggle sorting to see the most valuable original investments.
+
+```{r hold-lots-table}
+lot_table <- data.frame(
+  Year = hold_lots$holding_year,
+  Purchased = hold_lots$ticker,
+  "Current holding" = hold_lots$current_ticker,
+  "Contributed" = hold_lots$contribution,
+  "Equity value" = hold_lots$equity_value,
+  "Cash value" = hold_lots$cash_value,
+  "Ending value" = hold_lots$ending_value,
+  ROI = hold_lots$roi,
+  "SPY equivalent" = hold_lots$spy_ending_value,
+  "Corporate actions" = ifelse(is.na(hold_lots$corporate_actions), "",
+                               hold_lots$corporate_actions),
+  check.names = FALSE
+)
+DT::datatable(
+  lot_table, rownames = FALSE, extensions = c("Buttons", "Responsive"),
+  options = list(pageLength = 30, responsive = TRUE, order = list(list(0, "asc")),
+                 dom = "Bfrtip", buttons = c("copy", "csv"))
+) |>
+  DT::formatCurrency(c("Contributed", "Equity value", "Cash value",
+                       "Ending value", "SPY equivalent"), digits = 0) |>
+  DT::formatPercentage("ROI", 2)
+```
+
+### Year-by-year portfolio value
+
+```{r hold-annual-table}
+hold_table <- data.frame(
+  Year = hold_annual$year,
+  Contributed = hold_annual$contributions,
+  "Winner portfolio" = hold_annual$strategy_value,
+  "Winner ROI" = hold_annual$roi,
+  "SPY portfolio" = hold_annual$spy_value,
+  "SPY ROI" = hold_annual$spy_roi,
+  check.names = FALSE
+)
+DT::datatable(
+  hold_table, rownames = FALSE, extensions = c("Buttons", "Responsive"),
+  options = list(pageLength = 30, responsive = TRUE, order = list(list(0, "asc")),
+                 dom = "Bfrtip", buttons = c("copy", "csv"))
+) |>
+  DT::formatCurrency(c("Contributed", "Winner portfolio", "SPY portfolio"), digits = 0) |>
+  DT::formatPercentage(c("Winner ROI", "SPY ROI"), 2)
+```
+
+### Buy-and-hold assumptions
+
+- No voluntary sales: cash acquisitions remain as non-interest-bearing cash;
+  stock consideration from mergers is retained in the successor. The terminal
+  portfolio contains `r money(hold$cash_value)` in cash and
+  `r money(hold$equity_value)` in equity.
+- Fractional shares and dividend reinvestment are assumed; spin-off
+  distributions follow the upstream adjusted-price convention, not a separate
+  ledger of spin-off shares. Fees, tax, slippage and cash interest are excluded.
+- Historical acquisitions (Dell, Reebok, Providian, Avaya, Family Dollar,
+  XL Group and Coterra) use the documented consideration in the
+  [corporate actions audit CSV](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/analysis/annual-sp500-winner/corporate_actions.csv).
+  Washington Mutual's successor holding is conservatively marked to zero
+  after its last covered trade in September 2008; later bankruptcy recoveries
+  are excluded. This is not a claim that the actual shares were sold then.
+- The 2026 deposit and valuation are included; 2027 is not. As an idealized
+  timing sensitivity, buying at the prior year-end close instead would result
+  in `r money(hold_snapshot$calendar$ending_value)` (total ROI
+  `r pct(hold_snapshot$calendar$roi)`), but that closing ranking is not known
+  until after the close.
+
 ## Methodology and reproducibility
 
 - The universe is the **historical S&P 500 membership on each year-end signal
@@ -190,7 +334,7 @@ cat(sprintf("**%s** leads the latest year-to-date ranking at **%s** as of %s. Th
   returns (split- and dividend-adjusted price), with the first available
   tradable closing price used for newly listed shares. SanDisk, for example,
   began independent trading in February 2025.
-- Start with $1,000 and fractional shares. Reinvest everything at the next
+- For the rotation strategy, start with $1,000 and fractional shares. Reinvest everything at the next
   rotation; no contributions, leverage, fees, tax or slippage are assumed.
   A repeat winner is retained. The SPY comparison uses reinvested dividends.
 - Calendar-close is the requested idealized compounding rule, but assumes the
