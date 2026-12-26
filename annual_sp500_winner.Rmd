@@ -1,0 +1,213 @@
+---
+title: "The S&P 500 Annual Winner Strategy"
+description: "A 30-year backtest of buying the previous year's best S&P 500 stock."
+lang: "en"
+output:
+  html_document:
+    includes:
+      in_header: header/header.html
+      after_body: include_footer.html
+    toc: true
+    toc_depth: 2
+    toc_float:
+      collapsed: true
+      smooth_scroll: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+result_dir <- here::here("analysis", "annual-sp500-winner", "results")
+snapshot <- jsonlite::fromJSON(file.path(result_dir, "summary.json"))
+read_result <- function(mode, resolution) {
+  readr::read_csv(file.path(result_dir, paste0(mode, "_", resolution, ".csv")),
+                  show_col_types = FALSE)
+}
+annual <- read_result("calendar", "annual")
+trade <- read_result("next_close", "annual")
+monthly <- read_result("calendar", "monthly")
+trade_monthly <- read_result("next_close", "monthly")
+stopifnot(all(annual$signal_year == annual$holding_year - 1),
+          identical(annual$ticker, trade$ticker),
+          isTRUE(all.equal(tail(annual$ending_value, 1), snapshot$calendar$ending_value)),
+          isTRUE(all.equal(tail(trade$ending_value, 1), snapshot$next_close$ending_value)))
+money <- function(x) scales::dollar(x, accuracy = 1)
+pct <- function(x) scales::percent(x, accuracy = 0.01)
+calendar <- snapshot$calendar
+next_close <- snapshot$next_close
+```
+
+What would happen if you put $1,000 into the S&P 500's best-performing stock
+from the previous year, held it for a year, sold it, and repeated for 30 years?
+One stock at a time. No diversification, no additional contributions.
+
+**Data through `r format(as.Date(snapshot$cutoff), "%B %d, %Y")`.**
+The 2026 holding period is year-to-date; the 2027 pick is not finalized.
+
+```{r headline, results='asis'}
+cat(sprintf(
+  '<div class="row">
+     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Calendar-close strategy</div></div>
+     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Next-close strategy</div></div>
+     <div class="col-sm-4"><div class="well"><strong style="font-size:2em">%s</strong><br>Buy and hold SPY</div></div>
+   </div>',
+  money(calendar$ending_value), money(next_close$ending_value), money(calendar$spy_ending_value)
+))
+```
+
+The calendar-close portfolio grew to **`r money(calendar$ending_value)`**
+but suffered a **`r pct(calendar$max_drawdown)`** maximum daily drawdown from
+its prior peak. By contrast, SPY returned `r pct(calendar$spy_cagr)` annualized.
+Waiting until the first trading close after observing each winner still
+produced a `r pct(next_close$cagr)` annualized return. These are historical,
+hypothetical returns before taxes, trading fees and slippage.
+
+## Growth of $1,000
+
+The plot uses monthly observations and a logarithmic dollar scale; drawdowns
+below are calculated from daily observations.
+
+```{r equity-chart}
+fig <- plotly::plot_ly(
+  monthly, x = ~date, y = ~strategy_value, type = "scatter",
+  mode = "lines", name = "Calendar-close winner",
+  line = list(color = "#147d73", width = 3),
+  hovertemplate = "%{x|%b %Y}: $%{y:,.0f}<extra></extra>"
+) |>
+  plotly::add_trace(
+    data = trade_monthly, x = ~date, y = ~strategy_value,
+    name = "Next-close winner", line = list(color = "#b97736", width = 2),
+    inherit = TRUE
+  ) |>
+  plotly::add_trace(
+    data = monthly, x = ~date, y = ~spy_value,
+    name = "SPY", line = list(color = "#65768a", width = 2), inherit = TRUE
+  ) |>
+  plotly::layout(
+    yaxis = list(title = "Portfolio value (USD, log scale)", type = "log", tickprefix = "$"),
+    xaxis = list(title = ""),
+    legend = list(orientation = "h", x = 0, y = 1.15),
+    margin = list(t = 65), hovermode = "x unified"
+  ) |>
+  plotly::config(scrollZoom = FALSE, displaylogo = FALSE)
+fig
+```
+
+## Calendar-year returns
+
+Each bar is the return earned by holding the previous year's winner, not the
+return that earned it first place. Tap or hover for the stock identifier.
+
+```{r annual-chart}
+annual$hover <- paste0(
+  annual$holding_year, ": ", annual$ticker, "<br>Return: ", pct(annual$net_return)
+)
+plotly::plot_ly(
+  annual, x = ~holding_year, y = ~net_return, type = "bar",
+  name = "Prior-year winner", text = ~hover, hoverinfo = "text",
+  marker = list(color = ifelse(annual$net_return >= 0, "#147d73", "#bb4a42"))
+) |>
+  plotly::add_trace(
+    y = ~spy_return, name = "SPY", marker = list(color = "#a6b1bd"),
+    text = ~paste0(holding_year, ": ", pct(spy_return))
+  ) |>
+  plotly::layout(
+    barmode = "group", xaxis = list(title = "Holding year", dtick = 5),
+    yaxis = list(title = "Return", tickformat = ".0%"),
+    legend = list(orientation = "h", x = 0, y = 1.12),
+    margin = list(t = 55)
+  ) |>
+  plotly::config(scrollZoom = FALSE, displaylogo = FALSE)
+```
+
+## All 30 stock picks and portfolio returns
+
+```{r year-table}
+table_data <- data.frame(
+  Year = annual$holding_year,
+  Stock = annual$ticker,
+  "Prior-year return" = annual$signal_return,
+  "Calendar return" = annual$net_return,
+  "Next-close return" = trade$net_return,
+  "SPY return" = annual$spy_return,
+  "Calendar value" = annual$ending_value,
+  "Next-close value" = trade$ending_value,
+  "SPY value" = annual$spy_ending_value,
+  check.names = FALSE
+)
+DT::datatable(
+  table_data, rownames = FALSE, extensions = c("Buttons", "Responsive"),
+  options = list(pageLength = 30, responsive = TRUE, order = list(list(0, "asc")),
+                 dom = "Bfrtip", buttons = c("copy", "csv"))
+) |>
+  DT::formatPercentage(c("Prior-year return", "Calendar return", "Next-close return",
+                         "SPY return"), 2) |>
+  DT::formatCurrency(c("Calendar value", "Next-close value", "SPY value"), digits = 0)
+```
+
+Historical ticker suffixes identify older companies, not today's reused ticker
+symbols. The 2026 row is partial. In the next-close simulation, the earlier
+holding periods run to the first trading close of the following year, rather
+than the previous December close.
+
+## Risk and benchmark comparison
+
+```{r stats-table}
+comparison <- data.frame(
+  Metric = c("Ending value", "Total return", "CAGR", "Maximum daily drawdown",
+             "Positive holding periods", "Periods beating SPY"),
+  "Calendar-close" = c(money(calendar$ending_value), pct(calendar$cumulative_return),
+                      pct(calendar$cagr), pct(calendar$max_drawdown),
+                      calendar$positive_years, calendar$beat_spy_years),
+  "Next-close" = c(money(next_close$ending_value), pct(next_close$cumulative_return),
+                  pct(next_close$cagr), pct(next_close$max_drawdown),
+                  next_close$positive_years, next_close$beat_spy_years),
+  "SPY (calendar dates)" = c(money(calendar$spy_ending_value),
+                           pct(calendar$spy_cumulative_return), pct(calendar$spy_cagr),
+                           pct(calendar$spy_max_drawdown), "-", "-"),
+  check.names = FALSE
+)
+knitr::kable(comparison, align = "lrrr")
+```
+
+The daily drawdown is a critical distinction: the calendar-close strategy fell
+from approximately `r money(calendar$drawdown_peak_value)` on
+`r calendar$drawdown_peak_date` to `r money(calendar$drawdown_trough_value)` on
+`r calendar$drawdown_trough_date`. A high final
+balance does not mean the ride was easy or the strategy would be repeatable.
+
+## Who would be next?
+
+```{r next-pick, results='asis'}
+pick <- snapshot$latest_year_candidate
+cat(sprintf("**%s** leads the latest year-to-date ranking at **%s** as of %s. The next year's holding will be determined only after the final trading close.",
+            pick$ticker, pct(pick$signal_return), pick$signal_date))
+```
+
+## Methodology and reproducibility
+
+- The universe is the **historical S&P 500 membership on each year-end signal
+  date**, rather than today's constituents. The signal uses prior-year total
+  returns (split- and dividend-adjusted price), with the first available
+  tradable closing price used for newly listed shares. SanDisk, for example,
+  began independent trading in February 2025.
+- Start with $1,000 and fractional shares. Reinvest everything at the next
+  rotation; no contributions, leverage, fees, tax or slippage are assumed.
+  A repeat winner is retained. The SPY comparison uses reinvested dividends.
+- Calendar-close is the requested idealized compounding rule, but assumes the
+  closing ranking can be traded at the same close. The next-close simulation
+  removes that timing assumption using the subsequent trading close and holds
+  continuously until the next rotation.
+- Candidates lacking a tradable signal-day closing price are excluded and
+  listed in the annual audit CSV. C. R. Bard was the one exclusion in 2017:
+  [its acquisition completed on that day](https://www.sec.gov/Archives/edgar/data/10795/000119312517383523/d517273d8k.htm).
+  Missing selected holdings' valuations halt the engine instead of silently
+  dropping a stock or imputing a sale.
+- Data comes from [the point-in-time S&P 500 and ETF dataset](https://github.com/Johnbrick123/sp500-data).
+  The upstream project describes its historical data validation, adjustments,
+  and limitations. We have not independently verified every constituent price.
+  The release is mutable; source file hashes are recorded in the manifest.
+- This is a retrospective research simulation, not investment advice. Extreme
+  concentration, data biases and hindsight in choosing this particular strategy
+  are material reasons not to extrapolate the observed performance.
+
+[Source code and audit CSVs on GitHub](https://github.com/cavandonohoe/cavandonohoe.github.io/tree/main/analysis/annual-sp500-winner).
