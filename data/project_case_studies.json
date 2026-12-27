@@ -136,7 +136,7 @@
     {
       "project": "docs",
       "tracked_files": 5,
-      "commits_touching_project": 10,
+      "commits_touching_project": 11,
       "top_extensions": [
         [
           ".md",
@@ -174,7 +174,7 @@
     {
       "project": "images",
       "tracked_files": 20,
-      "commits_touching_project": 230,
+      "commits_touching_project": 231,
       "top_extensions": [
         [
           ".jpg",
@@ -207,8 +207,8 @@
     },
     {
       "project": "movie-ranker",
-      "tracked_files": 36,
-      "commits_touching_project": 34,
+      "tracked_files": 37,
+      "commits_touching_project": 35,
       "top_extensions": [
         [
           ".ts",
@@ -227,8 +227,8 @@
           3
         ],
         [
-          ".md",
-          2
+          ".sql",
+          3
         ]
       ]
     },
