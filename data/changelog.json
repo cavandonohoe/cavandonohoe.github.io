@@ -1,6 +1,24 @@
 {
-  "generated_at": "2026-12-26T20:16:52.968713+00:00",
+  "generated_at": "2026-12-27T20:53:52.399537+00:00",
   "events": [
+    {
+      "date": "2026-12-27",
+      "type": "merged_pr",
+      "title": "Prevent daily movie-ranker emails from sending broken voting links",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/437"
+    },
+    {
+      "date": "2026-12-27",
+      "type": "merged_pr",
+      "title": "Daily movie-ranker matchup email to break rating ties",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/426"
+    },
+    {
+      "date": "2026-12-27",
+      "type": "merged_pr",
+      "title": "Add a brief 100-year compounding note to the annual winner analysis",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/436"
+    },
     {
       "date": "2026-12-26",
       "type": "merged_pr",
@@ -318,15 +336,23 @@
       "type": "merged_pr",
       "title": "deps: bump the npm-minor-patch group in /movie-ranker with 3 updates",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/374"
-    },
-    {
-      "date": "2026-11-27",
-      "type": "merged_pr",
-      "title": "Advance Spotify podcast cutoff to October 21, 2026",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/373"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-27",
+      "items": [
+        {
+          "emoji": "\ud83d\udcbb",
+          "text": "3 PRs merged"
+        },
+        {
+          "emoji": "\ud83c\udfac",
+          "text": "Movie & TV projects updated",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/437"
+        }
+      ]
+    },
     {
       "date": "2026-12-26",
       "items": [
@@ -522,21 +548,6 @@
           "emoji": "\ud83c\udfac",
           "text": "Movie & TV projects updated",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/393"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "1 podcast episode added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/f769646fade9ded6d1a678fecb672e0c73ab8b0d"
-        },
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "2 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/37fad8eb00e0696326b25c4b44b9c01c4514141f"
         }
       ]
     }
