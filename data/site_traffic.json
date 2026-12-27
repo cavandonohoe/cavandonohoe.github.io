@@ -1,31 +1,25 @@
 {
   "source": "Google Analytics 4",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "note": "Through yesterday. PR-preview pages excluded.",
   "totals": {
     "d7": {
-      "activeUsers": 52,
-      "sessions": 68,
-      "screenPageViews": 103
+      "activeUsers": 59,
+      "sessions": 85,
+      "screenPageViews": 131
     },
     "d30": {
-      "activeUsers": 182,
-      "sessions": 233,
-      "screenPageViews": 311
+      "activeUsers": 194,
+      "sessions": 257,
+      "screenPageViews": 346
     },
     "d365": {
-      "activeUsers": 1531,
-      "sessions": 1967,
-      "screenPageViews": 2451
+      "activeUsers": 1541,
+      "sessions": 1989,
+      "screenPageViews": 2484
     }
   },
   "daily": [
-    {
-      "date": "2025-12-26",
-      "activeUsers": 2,
-      "sessions": 2,
-      "screenPageViews": 2
-    },
     {
       "date": "2025-12-28",
       "activeUsers": 4,
@@ -1981,19 +1975,29 @@
       "activeUsers": 5,
       "sessions": 5,
       "screenPageViews": 5
+    },
+    {
+      "date": "2026-12-26",
+      "activeUsers": 13,
+      "sessions": 24,
+      "screenPageViews": 35
     }
   ],
   "top_pages_30d": [
     {
       "page": "",
-      "views": 86
+      "views": 87
+    },
+    {
+      "page": "imdb_exceptional_episodes",
+      "views": 25
     },
     {
       "page": "imdb_rating_plot",
       "views": 25
     },
     {
-      "page": "imdb_exceptional_episodes",
+      "page": "annual_sp500_winner",
       "views": 23
     },
     {
@@ -2013,6 +2017,10 @@
       "views": 10
     },
     {
+      "page": "top_250_imdb_with_rt",
+      "views": 10
+    },
+    {
       "page": "about",
       "views": 9
     },
@@ -2022,10 +2030,6 @@
     },
     {
       "page": "publications",
-      "views": 8
-    },
-    {
-      "page": "top_250_imdb_with_rt",
       "views": 8
     },
     {
@@ -2041,6 +2045,10 @@
       "views": 6
     },
     {
+      "page": "la_housing_heatmap",
+      "views": 6
+    },
+    {
       "page": "learn_r",
       "views": 6
     },
@@ -2053,30 +2061,22 @@
       "views": 5
     },
     {
-      "page": "la_housing_heatmap",
-      "views": 5
-    },
-    {
       "page": "la_real_estate",
-      "views": 5
-    },
-    {
-      "page": "sierpinski_triangle",
       "views": 5
     }
   ],
   "channels_30d": [
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 186
+      "sessions": 201
+    },
+    {
+      "sessionDefaultChannelGroup": "AI Assistant",
+      "sessions": 22
     },
     {
       "sessionDefaultChannelGroup": "Referral",
       "sessions": 18
-    },
-    {
-      "sessionDefaultChannelGroup": "AI Assistant",
-      "sessions": 13
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
@@ -2088,17 +2088,17 @@
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 1
+      "sessions": 3
     }
   ],
   "countries_30d": [
     {
       "country": "United States",
-      "activeUsers": 84
+      "activeUsers": 93
     },
     {
       "country": "Singapore",
-      "activeUsers": 56
+      "activeUsers": 57
     },
     {
       "country": "United Kingdom",
@@ -2125,22 +2125,22 @@
       "activeUsers": 2
     },
     {
-      "country": "Türkiye",
+      "country": "Saudi Arabia",
       "activeUsers": 2
     },
     {
-      "country": "Australia",
-      "activeUsers": 1
+      "country": "Türkiye",
+      "activeUsers": 2
     }
   ],
   "devices_30d": [
     {
       "deviceCategory": "desktop",
-      "activeUsers": 160
+      "activeUsers": 168
     },
     {
       "deviceCategory": "mobile",
-      "activeUsers": 25
+      "activeUsers": 29
     }
   ]
 }
