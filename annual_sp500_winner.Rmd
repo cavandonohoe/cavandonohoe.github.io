@@ -279,6 +279,16 @@ but suffered a **`r pct(calendar$max_drawdown)`** maximum daily drawdown from
 its prior peak. By contrast, SPY returned `r pct(calendar$spy_cagr)` annualized.
 These are historical, hypothetical returns before taxes, trading fees and slippage.
 
+**100-year illustration:** If the observed CAGRs persisted for a full century,
+a one-time $1,000 would grow to `r sprintf("$%.1f billion", next_close$initial * (1 + next_close$cagr)^100)` (next-close),
+`r sprintf("$%.1f billion", calendar$initial * (1 + calendar$cagr)^100)` (calendar-close),
+or about `r sprintf("$%.1f million", next_close$initial * (1 + next_close$spy_cagr)^100)` (SPY, next-close dates).
+With $1,000 contributed at the start of each year instead, applying the observed
+XIRRs as constant annual rates gives `r sprintf("$%.2f billion", hold$annual_contribution * sum((1 + hold$xirr)^(1:100)))`
+for buy-and-hold winners versus `r sprintf("$%.1f million", hold$annual_contribution * sum((1 + hold$spy_xirr)^(1:100)))` for SPY.
+These are hypothetical nominal extrapolations, not a 100-year backtest or forecast;
+taxes, trading costs, and inflation are excluded.
+
 ## Growth of $1,000
 
 The plot uses monthly observations and a logarithmic dollar scale; drawdowns
