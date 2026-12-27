@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-26T20:29:13.089232+00:00",
+  "generated_at": "2026-12-27T21:02:54.576309+00:00",
   "window_days": 30,
-  "commits": 43,
+  "commits": 45,
   "excludes_bot_commits": true,
   "active_areas": [
     {
@@ -10,15 +10,15 @@
     },
     {
       "name": "site",
-      "file_touches": 62
+      "file_touches": 66
     },
     {
       "name": "scripts",
-      "file_touches": 42
+      "file_touches": 44
     },
     {
       "name": ".github",
-      "file_touches": 28
+      "file_touches": 29
     },
     {
       "name": "analysis",
