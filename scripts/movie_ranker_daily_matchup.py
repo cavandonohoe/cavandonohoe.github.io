@@ -183,6 +183,28 @@ def send_email(subject, text, body_html):
     print("Gmail SMTP accepted the matchup email (recipient redacted from logs).")
 
 
+def verify_vote_page(vote_page: str) -> None:
+    """Fail before saving or emailing a matchup if the voting page isn't live."""
+    # No token or winner in the request, so this check cannot record a vote.
+    request = urllib.request.Request(
+        vote_page,
+        headers={"User-Agent": "cavandonohoe.github.io/movie-ranker-daily-matchup"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            page = response.read()
+    except (urllib.error.URLError, TimeoutError) as err:
+        raise SystemExit(
+            f"Voting page is unavailable ({err}). Wait for the site deployment "
+            "to finish and rerun this workflow; no matchup was saved or emailed."
+        ) from err
+    if b'id="vote-box"' not in page or b"record_email_vote" not in page:
+        raise SystemExit(
+            "Voting page is not ready. Wait for the site deployment to finish "
+            "and rerun this workflow; no matchup was saved or emailed."
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--send", action="store_true", help="Save the matchup and send the email")
@@ -194,6 +216,8 @@ def main() -> None:
     if not url or not key:
         raise SystemExit("Missing MOVIE_RANKER_SUPABASE_URL or MOVIE_RANKER_SUPABASE_SERVICE_KEY.")
     vote_page = os.environ.get("VOTE_PAGE_URL", "").strip() or DEFAULT_VOTE_PAGE
+    if args.send:
+        verify_vote_page(vote_page)
     db = Supabase(url, key)
     rng = random.Random(args.seed)
 
