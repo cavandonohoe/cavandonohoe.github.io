@@ -1,0 +1,54 @@
+name: Movie-ranker daily matchup email
+
+# Once a day, pick one tie-breaking matchup (two titles with the same star
+# rating and the fewest comparisons) and email two one-click vote links.
+# Votes land in ranker_state.comparisons via movie_ranker_vote.html, and
+# update_movie_ranker_personal.yml picks them up on its next 6h run.
+#
+# Needs secrets: MOVIE_RANKER_SUPABASE_URL, MOVIE_RANKER_SUPABASE_SERVICE_KEY,
+# SMTP_USERNAME (Gmail address; sender and recipient), SMTP_APP_PASSWORD
+# (Gmail app password). One-time setup: movie-ranker/supabase/email_matchups.sql.
+
+on:
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: Save the matchup and send the email (otherwise dry run)
+        required: true
+        default: true
+        type: boolean
+  schedule:
+    - cron: "13 15 * * *" # daily 15:13 UTC (7:13am PST / 8:13am PDT)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: movie-ranker-daily-matchup
+  cancel-in-progress: false
+
+jobs:
+  matchup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MOVIE_RANKER_SUPABASE_URL: ${{ secrets.MOVIE_RANKER_SUPABASE_URL }}
+      MOVIE_RANKER_SUPABASE_SERVICE_KEY: ${{ secrets.MOVIE_RANKER_SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Dry run
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.send_email }}
+        run: python scripts/movie_ranker_daily_matchup.py
+
+      - name: Pick matchup and send email
+        if: ${{ github.event_name == 'schedule' || inputs.send_email }}
+        env:
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+        run: python scripts/movie_ranker_daily_matchup.py --send

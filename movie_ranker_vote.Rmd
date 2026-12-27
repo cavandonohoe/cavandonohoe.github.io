@@ -1,0 +1,102 @@
+---
+title: "Movie Ranker Vote"
+output:
+  html_document:
+    includes:
+      in_header: header/header.html
+      after_body: include_footer.html
+lang: "en"
+---
+
+```{=html}
+<meta name="robots" content="noindex">
+<style>
+.vote-box { max-width: 560px; margin: 2rem auto; text-align: center; font-size: 1.1rem; }
+.vote-box .pick { display: inline-block; margin: 0.5rem; padding: 0.75rem 1.25rem;
+  border-radius: 6px; border: 0; background: #1f6feb; color: #fff; font-weight: 600;
+  cursor: pointer; }
+.vote-box .muted { color: #666; font-size: 0.95rem; }
+</style>
+<div class="vote-box" id="vote-box"><p>Recording your vote...</p></div>
+<script>
+// Landing page for the daily movie-ranker email
+// (scripts/movie_ranker_daily_matchup.py). The anon key is the public client
+// key; the only things it can do here are the two token-gated functions in
+// movie-ranker/supabase/email_matchups.sql.
+(function () {
+  var SUPABASE_URL = "https://jgeeqmosmjxcbrgpazjw.supabase.co";
+  var ANON_KEY = "sb_publishable_2XuxI3Ce-oU9wzf9hV1-SQ_ZLJeClV0";
+  var box = document.getElementById("vote-box");
+  var params = new URLSearchParams(window.location.search);
+  var token = params.get("t");
+  var winner = params.get("w");
+
+  function rpc(name, body) {
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers: {
+        apikey: ANON_KEY,
+        Authorization: "Bearer " + ANON_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error(j.message || ("HTTP " + r.status));
+        return j;
+      });
+    });
+  }
+
+  function show(html) { box.innerHTML = html; }
+  function esc(s) {
+    var d = document.createElement("div");
+    d.textContent = s == null ? "" : String(s);
+    return d.innerHTML;
+  }
+  function names(m, w) {
+    var win = w === m.a_tconst ? m.a_title : m.b_title;
+    var lose = w === m.a_tconst ? m.b_title : m.a_title;
+    return "<b>" + esc(win) + "</b> over " + esc(lose);
+  }
+  var footer = '<p class="muted">Rankings on <a href="my_imdb.html">My IMDb Ratings</a> ' +
+    "refresh within 6 hours.</p>";
+
+  function vote(w) {
+    show("<p>Recording your vote...</p>");
+    rpc("record_email_vote", { p_token: token, p_winner: w }).then(function (m) {
+      if (m.status === "already_voted") {
+        show("<p>Already voted on this one: " + names(m, m.winner_tconst) + ".</p>" + footer);
+      } else {
+        show("<p>Recorded: " + names(m, m.winner_tconst) + ".</p>" + footer);
+      }
+    }).catch(function (e) {
+      show("<p>Couldn't record that vote (" + esc(e.message) + ").</p>");
+    });
+  }
+
+  if (!token) {
+    show("<p>This page records votes from the daily movie-ranker email.</p>");
+  } else if (winner) {
+    vote(winner);
+  } else {
+    // No winner in the link: show both options.
+    rpc("get_email_matchup", { p_token: token }).then(function (m) {
+      if (!m) { show("<p>That matchup link isn't valid.</p>"); return; }
+      if (m.voted_at) {
+        show("<p>Already voted on this one: " + names(m, m.winner_tconst) + ".</p>" + footer);
+        return;
+      }
+      show("<p>Which one is better?</p>" +
+        '<button class="pick" data-w="' + esc(m.a_tconst) + '">' + esc(m.a_title) + "</button>" +
+        '<button class="pick" data-w="' + esc(m.b_tconst) + '">' + esc(m.b_title) + "</button>");
+      box.querySelectorAll(".pick").forEach(function (b) {
+        b.addEventListener("click", function () { vote(b.getAttribute("data-w")); });
+      });
+    }).catch(function (e) {
+      show("<p>Couldn't load that matchup (" + esc(e.message) + ").</p>");
+    });
+  }
+})();
+</script>
+```

@@ -45,6 +45,7 @@ gantt
     Saved podcasts 01h23 :milestone, daily0, 2026-10-05 01:23, 0m
     Developer year in review 01h37 :milestone, daily1, 2026-10-05 01:37, 0m
     Site sanity build 05h11 :milestone, daily2, 2026-10-05 05:11, 0m
+    Movie-ranker matchup email 08h13 :milestone, daily6, 2026-10-05 08:13, 0m
     Personal changelog 09h31 :milestone, daily3, 2026-10-05 09:31, 0m
     Lately feed 09h43 :milestone, daily4, 2026-10-05 09:43, 0m
     Activity art 10h07 :milestone, daily5, 2026-10-05 10:07, 0m
@@ -57,6 +58,7 @@ gantt
 | [Saved podcasts](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/.github/workflows/update_saved_episodes.yml) | Daily | 08:23 | 01:23 | `23 8 * * *` | Refresh JSON and redeploy Shiny dashboard |
 | [Developer year in review](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/.github/workflows/year-in-review.yml) | Daily | 08:37 | 01:37 | `37 8 * * *` | Commit current-year stats (daily); previous-year snapshot (annual) |
 | [Site sanity build](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/.github/workflows/pages-rmarkdown.yml) | Daily | 12:11 | 05:11 | `11 12 * * *` | Render and validate; no deployment |
+| [Movie-ranker matchup email](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/.github/workflows/movie-ranker-daily-matchup.yml) | Daily | 15:13 | 08:13 | `13 15 * * *` | Email one tie-breaking matchup with vote links |
 | [Personal changelog](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/.github/workflows/personal-changelog.yml) | Daily | 16:31 | 09:31 | `31 16 * * *` | Commit changelog JSON; request site build when changed |
 | [Lately feed](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/.github/workflows/lately.yml) | Daily | 16:43 | 09:43 | `43 16 * * *` | Commit recent-activity summary; request site build when changed |
 | [Activity art](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/.github/workflows/activity-art.yml) | Daily | 17:07 | 10:07 | `7 17 * * *` | Commit activity SVG; request site build when changed |
