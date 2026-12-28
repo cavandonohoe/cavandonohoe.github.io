@@ -743,6 +743,9 @@ id="toc-how-strong-is-the-correlation">How strong is the
 correlation?</a></li>
 <li><a href="#selected-comparisons"
 id="toc-selected-comparisons">Selected comparisons</a></li>
+<li><a href="#us-firearm-sales-and-deaths-over-time"
+id="toc-us-firearm-sales-and-deaths-over-time">US firearm sales and
+deaths over time</a></li>
 <li><a
 href="#same-year-evidence-deaths-by-cause-and-all-method-homicide"
 id="toc-same-year-evidence-deaths-by-cause-and-all-method-homicide">Same-year
@@ -896,6 +899,102 @@ relationship.</p>
 </tr>
 </tbody>
 </table>
+</div>
+<div id="us-firearm-sales-and-deaths-over-time" class="section level2">
+<h2>US firearm sales and deaths over time</h2>
+<p>How closely do annual US firearm purchases and firearm deaths move
+together? The chart below compares <strong>estimated firearm
+sales</strong> (bars, left axis) with <strong>firearm deaths</strong>
+(line, right axis) for every complete calendar year from 1999 through
+2025. Both axes start at zero but have independent units; the apparent
+overlap depends on their scales.</p>
+<p><img src="firearm_ownership_mortality_files/figure-html/us-sales-deaths-overlay-1.png" alt="Annual bars for estimated US firearm sales and a red line for US firearm deaths, 1999 to 2025. Sales peak in 2020 and deaths peak in 2021; the two series have distinct axes and units." width="100%" /></p>
+<p>Estimated firearm sales reached a peak of <strong>21.7 million in
+2020</strong>, while firearm deaths peaked at <strong>48,830 in
+2021</strong>. In 2025, the estimates were 14.6 million sales and 42,348
+firearm deaths. These are national annual totals, not incident-level
+data.</p>
+<div id="population-adjusted-trends" class="section level3">
+<h3>Population-adjusted trends</h3>
+<p>To account for population growth and compare changes without a dual
+axis, divide both series by the annual US population and index each rate
+to its own 1999 value (1999 = 100). An index of 150 means the rate is
+50% above its baseline, not 150 events per 100,000.</p>
+<p><img src="firearm_ownership_mortality_files/figure-html/us-indexed-trend-1.png" alt="Population-adjusted US estimated firearm sales and firearm deaths, indexed to 1999 equals 100. Both increased overall, but their changes from year to year differ." width="100%" /></p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Comparison</th>
+<th align="right">N</th>
+<th align="right">Pearson r</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Annual counts</td>
+<td align="right">27</td>
+<td align="right">0.87</td>
+</tr>
+<tr class="even">
+<td align="left">Annual rates per 100,000 residents</td>
+<td align="right">27</td>
+<td align="right">0.79</td>
+</tr>
+<tr class="odd">
+<td align="left">Year-to-year changes in rates</td>
+<td align="right">26</td>
+<td align="right">0.53</td>
+</tr>
+</tbody>
+</table>
+<p>The annual levels are positively correlated. The year-to-year changes
+are a more stringent descriptive comparison because long-run trends and
+population growth can inflate correlations in levels. These are not
+independent observations, and neither the correlations nor the one-year
+gap between peaks establishes causation. Annual transactions are a flow,
+not the total stock of firearms in circulation. Existing firearms,
+changes in reporting, economic conditions, firearm access, policy, and
+other shared factors may all matter.</p>
+</div>
+<div id="us-time-series-sources" class="section level3">
+<h3>US time-series sources</h3>
+<ul>
+<li><strong>Estimated firearm sales:</strong> <a
+href="https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/nics/">FBI
+NICS background-check data</a>, parsed by the <a
+href="https://github.com/data-liberation-project/nics-firearm-background-checks">Data
+Liberation Project</a>. Following the historical sales-estimation method
+documented by that project (Brauer and The New York Times), sum 1.1
+times handgun and long-gun checks plus twice multiple-gun checks,
+excluding California multiple checks. Use the 50 states and DC; exclude
+territories, permit checks, redemptions, other firearm categories, and
+separately identified private sales. Round the estimate to a whole
+firearm. There is no comprehensive national count of actual gun sales:
+some checks lead to no transaction, some to multiple purchases, and some
+transfers occur without checks. Changing check requirements also affect
+comparability.</li>
+<li><strong>Deaths:</strong> CDC/NCHS <a
+href="https://www.cdc.gov/nchs/data/nvsr/nvsr70/nvsr70-08-tables-508.pdf">Deaths:
+Final Data for 2019, Table I-26</a> (1999-2018) and the <a
+href="https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-National/t6u2-f84c">CDC
+Mapping Injury, Overdose, and Violence national dataset</a> (2019-2025,
+annual firearm deaths). Both sources agree for 2019. Counts include
+firearm suicides, homicides, accidental deaths, undetermined intent and
+legal intervention, unlike the narrower WHO definition used in the
+cross-country section. The 2025 dashboard count is from its December 7,
+2026 analysis; subsequent revisions are possible.</li>
+<li><strong>Population:</strong> <a
+href="https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US">World
+Bank US population</a>. Both rates use the same annual population
+denominator; rates are crude, not age-standardized.</li>
+</ul>
+<p>Download the <a
+href="analysis/firearm-ownership-mortality/us_annual.csv">US annual
+dataset</a> and <a
+href="analysis/firearm-ownership-mortality/us_annual_sources.json">source
+manifest</a>. The full calendar year 2026 is not yet available in both
+series.</p>
+</div>
 </div>
 <div id="same-year-evidence-deaths-by-cause-and-all-method-homicide"
 class="section level2">
