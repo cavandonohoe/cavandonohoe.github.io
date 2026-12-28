@@ -48,31 +48,48 @@ supports Apps Script source synchronization. This bridge uses HEAD, not a
 public web app or versioned API executable: updating HEAD updates the existing
 time-triggered worker without reinstalling its trigger or resetting task data.
 
-The manual GitHub Actions workflow **Deploy Apps Script** is inactive until
-deployment credentials are configured, and only runs from main with explicit
-confirmation. It runs tests, checks the remote file inventory, and then
-pushes the source and manifest. It is not invoked by pull requests. This workflow
-has not yet been exercised against the live project.
+The manual GitHub Actions workflow **Deploy Google Tasks Apps Script** is
+disabled until the repository variable `GOOGLE_TASKS_DEPLOY_ENABLED` is
+explicitly set to `true`; it only runs from main with explicit confirmation.
+It follows the same guarded deploy pattern as the repository's
+[TOHS Apps Script workflow](../../docs/tohs-apps-script-deployment.md): it
+runs tests, compares remote inventory, manifest and source baseline, checks
+again before pushing, then verifies the uploaded source by reading it back.
+It is not invoked by pull requests. The new deployment workflow itself has not
+yet been exercised against the live project.
 
-Setup requires a **separate** authorization for source deployment (not the
-Tasks runtime OAuth grant):
+Setup requires a **separate** authorization for source deployment (not the Tasks
+runtime OAuth grant):
 
-1. Enable the Apps Script API access setting in the Google account that owns
-   the script; if required enable the Apps Script API for the OAuth client.
-2. In a trusted local terminal, install the official pinned clasp release
-   (`npm install -g @google/clasp@3.5.0`) and authorize with an appropriate
-   OAuth client using `clasp login`. Review the requested permissions carefully:
-   source-management access is distinct from Tasks access and can cover other
-   Apps Script projects owned by the account.
-3. Configure the GitHub environment `apps-script-production`, restrict it to
-   main, and enable reviewer approval if available. Save the script ID as the
-   environment variable `APPS_SCRIPT_ID`. Save the local clasp credential
-   file contents as the encrypted environment secret `CLASPRC_JSON`.
-   Enter the secret directly in GitHub settings; never share it in chat, add
-   it to a commit, or expose it to a PR or public build.
-4. Review every change to the deploy workflow and bridge code. Manually run
-   **Deploy Apps Script** on main with confirmation. Verify the result using
-   a disposable task and the private queue before trusting a release.
+1. Enable [Apps Script API access](https://script.google.com/home/usersettings)
+   for the script owner's account. In a trusted local terminal, install the
+   official pinned clasp release (`npm install -g @google/clasp@3.5.0`) and
+   authorize with an appropriate OAuth client using `clasp login`. Review
+   permissions carefully: source-management access is distinct from Tasks
+   access and can cover other Apps Script projects owned by the account.
+2. Use clasp to clone the existing script into an isolated, private directory;
+   never clone over this repository or publish the raw backup. Compare it
+   against the checked-in code and the exact manifest.
+3. From this directory on main, calculate the two content fingerprints:
+   `node deploy.cjs fingerprint /path/to/private/clone` (live) and
+   `node deploy.cjs fingerprint` (candidate). Store the pair as JSON with
+   string properties `live` and `target` only after reviewing every
+   difference. Do not expose private source or hashes in public PRs.
+4. Configure the GitHub environment `google-tasks-bridge-production`, restrict
+   it to main, and enable reviewer approval. Save the exact existing Script ID
+   as encrypted environment secret `GOOGLE_TASKS_SCRIPT_ID`, clasp credential
+   file contents as `GOOGLE_TASKS_CLASPRC_JSON`, and the fingerprint pair as
+   `GOOGLE_TASKS_BOOTSTRAP_JSON`. Enter credentials directly in GitHub settings;
+   never share them in chat, a commit, or CI log. Keep these separate from other
+   script deployment credentials. Set repository variable
+   `GOOGLE_TASKS_DEPLOY_ENABLED=true` only after reviewing the setup.
+5. Review every change to the deploy workflow and bridge code. Manually run
+   **Deploy Google Tasks Apps Script** on main with confirmation. Verify the
+   source readback and disposable-task smoke test. Remove the bootstrap secret
+   after the first successful deployment; for future deployments supply the
+   full commit SHA of the last verified deployment in the workflow input.
+   If live source drifted, stop and reconcile privately rather than overriding
+   the drift gate.
 
 If the account has other sensitive scripts, consider keeping the deployment
 credential in a separate private deployment repository or using a dedicated
