@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Gun Ownership vs. Gun Deaths</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P51TN2DWZM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-P51TN2DWZM', {
+    'anonymize_ip': true
+  });
+</script>
+<!-- Popularity markers on the Projects dropdown and homepage cards -->
+<link rel="stylesheet" href="css/popularity.css">
+<script src="js/popularity.js" defer></script>
+<!-- Favicons and app icons -->
+<link rel="apple-touch-icon" sizes="180x180" href="header/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="header/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="header/favicon-16x16.png">
+<link rel="manifest" href="header/site.webmanifest">
+<link rel="mask-icon" href="header/safari-pinned-tab.svg" color="#5bbad5">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+<!-- Dark mode + site-wide styling -->
+<style>
+:root {
+  --bg-color: #fff;
+  --text-color: #333;
+  --card-bg: #f8f9fa;
+  --card-border: #dee2e6;
+  --card-shadow: rgba(0,0,0,0.08);
+  --link-color: #337ab7;
+  --code-bg: #f5f5f5;
+  --table-stripe: #f9f9f9;
+  --accordion-bg: #337ab7;
+  --accordion-hover: #286090;
+  --muted-text: #777;
+  --footer-text: #ccc;
+  --well-bg: #f5f5f5;
+}
+
+[data-theme="dark"] {
+  --bg-color: #1a1a2e;
+  --text-color: #e0e0e0;
+  --card-bg: #16213e;
+  --card-border: #0f3460;
+  --card-shadow: rgba(0,0,0,0.3);
+  --link-color: #64b5f6;
+  --code-bg: #16213e;
+  --table-stripe: #16213e;
+  --accordion-bg: #0f3460;
+  --accordion-hover: #1a4a8a;
+  --muted-text: #aaa;
+  --footer-text: #999;
+  --well-bg: #16213e;
+}
+
+body {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="dark"] .container-fluid,
+[data-theme="dark"] .container {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+[data-theme="dark"] h1, [data-theme="dark"] h2,
+[data-theme="dark"] h3, [data-theme="dark"] h4 {
+  color: var(--text-color) !important;
+}
+
+[data-theme="dark"] a { color: var(--link-color); }
+[data-theme="dark"] code { background-color: var(--code-bg); color: #e0e0e0; }
+[data-theme="dark"] pre { background-color: var(--code-bg); border-color: var(--card-border); }
+[data-theme="dark"] .well { background-color: var(--well-bg); border-color: var(--card-border); }
+[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) { background-color: var(--table-stripe); }
+[data-theme="dark"] .table { color: var(--text-color); }
+[data-theme="dark"] img { opacity: 0.9; }
+
+.dark-mode-toggle {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px 12px;
+  margin-top: 8px;
+  color: #9d9d9d;
+  transition: color 0.2s;
+}
+.dark-mode-toggle:hover { color: #fff; }
+
+/* Long navbar menus: the navbar is fixed, so a dropdown taller than the
+   viewport can't be reached by scrolling the page. Let it scroll itself. */
+@media (min-width: 768px) {
+  .navbar-fixed-top .dropdown-menu {
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+/* Collapsed (mobile) menu: Bootstrap caps it at 340px; use the full screen. */
+@media (max-width: 767px) {
+  .navbar-fixed-top .navbar-collapse {
+    max-height: calc(100vh - 50px);
+    max-height: calc(100dvh - 50px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Hamburger icon morphs into an X while the menu is open.
+     Bootstrap drops .collapsed from the button when the menu opens. */
+  .navbar-toggle .icon-bar {
+    transition: transform 0.3s ease, opacity 0.2s ease;
+    transform-origin: center;
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .navbar-toggle:not(.collapsed) .icon-bar:nth-of-type(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Menu items fade and slide in as the menu opens. */
+  .navbar-collapse.collapsing .navbar-nav > li,
+  .navbar-collapse.in .navbar-nav > li {
+    animation: navItemIn 0.3s ease both;
+  }
+  .navbar-collapse .navbar-nav > li:nth-child(2) { animation-delay: 0.03s; }
+  .navbar-collapse .navbar-nav > li:nth-child(3) { animation-delay: 0.06s; }
+  .navbar-collapse .navbar-nav > li:nth-child(4) { animation-delay: 0.09s; }
+  .navbar-collapse .navbar-nav > li:nth-child(5) { animation-delay: 0.12s; }
+  .navbar-collapse .navbar-nav > li:nth-child(6) { animation-delay: 0.15s; }
+  .navbar-collapse .navbar-nav > li:nth-child(n+7) { animation-delay: 0.18s; }
+}
+@keyframes navItemIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar-toggle .icon-bar { transition: none; }
+  .navbar-collapse .navbar-nav > li { animation: none !important; }
+}
+
+/* Live homepage activity */
+.live-activity-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 1.5em;
+  margin: 1em 0 1.25em;
+  box-shadow: 0 4px 18px var(--card-shadow);
+}
+.live-activity-topline {
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  margin-bottom: 1.25em;
+}
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2da44e;
+  box-shadow: 0 0 0 4px rgba(45,164,78,.12);
+  margin-right: 7px;
+}
+.live-updated { float: right; font-weight: 400; letter-spacing: normal; text-transform: none; }
+.live-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; }
+.live-stat { border-right: 1px solid var(--card-border); }
+.live-stat:last-child { border-right: 0; }
+.live-stat strong { display: block; font-size: 2em; line-height: 1; color: var(--text-color); }
+.live-stat span { display: block; margin-top: .45em; color: var(--muted-text); font-size: .85em; }
+.live-art-wrap { margin-top: 1.3em; border-top: 1px solid var(--card-border); padding-top: 1em; }
+.live-activity-art { width: 100%; height: auto; display: block; opacity: 1 !important; }
+.live-explainer { color: var(--muted-text); font-size: .86em; margin: .8em 0 0; }
+.recent-activity {
+  margin: 1em 0 2em;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 1.2em 1.35em;
+  box-shadow: 0 2px 10px var(--card-shadow);
+}
+.recent-activity-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; border-bottom: 1px solid var(--card-border); padding-bottom: .75em; margin-bottom: .2em; }
+.recent-activity-heading h3 { margin: 0; }
+.recent-activity-heading > span { color: var(--muted-text); font-size: .82em; }
+.activity-day { display: grid; grid-template-columns: 78px 1fr; gap: 1em; padding: .9em 0; border-bottom: 1px solid var(--card-border); }
+.activity-day:last-child { border-bottom: 0; padding-bottom: .2em; }
+.activity-date { font-size: .78em; font-weight: 800; letter-spacing: .08em; color: var(--muted-text); padding-top: .15em; }
+.activity-day ul { list-style: none; padding: 0; margin: 0; }
+.activity-day li { padding: .2em 0; line-height: 1.45; }
+.activity-day li a { color: var(--text-color); text-decoration: none; }
+.activity-day li a:hover { color: var(--link-color); text-decoration: underline; }
+.activity-emoji { display: inline-block; width: 1.8em; margin-right: .15em; }
+@media (max-width: 600px) {
+  .live-stat-grid { grid-template-columns: 1fr; }
+  .live-stat { border-right: 0; border-bottom: 1px solid var(--card-border); padding-bottom: .8em; }
+  .live-stat:last-child { border-bottom: 0; }
+  .live-updated { float: none; display: block; margin-top: .4em; }
+  .recent-activity-heading { display: block; }
+  .recent-activity-heading > span { display: block; margin-top: .3em; }
+  .activity-day { grid-template-columns: 1fr; gap: .35em; }
+  .activity-date { padding-top: 0; }
+}
+
+/* Project cards */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2em;
+  margin: 1.5em 0;
+}
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 1.4em;
+  text-decoration: none !important;
+  color: var(--text-color) !important;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: block;
+  box-shadow: 0 2px 8px var(--card-shadow);
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px var(--card-shadow);
+  text-decoration: none !important;
+}
+.project-card .card-icon { font-size: 2em; margin-bottom: 0.4em; }
+.project-card h3 { font-size: 1.05em; margin: 0 0 0.4em 0; color: var(--link-color) !important; }
+.project-card p { font-size: 0.88em; color: var(--muted-text); margin: 0; line-height: 1.4; }
+
+.gh-contrib-link { display: block; text-decoration: none !important; margin: 1.2em 0 1.8em 0; }
+.gh-contrib-chart { display: block; width: 100%; max-width: 740px; height: auto; margin: 0 auto; padding: 1em; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; box-shadow: 0 2px 8px var(--card-shadow); transition: box-shadow 0.2s; }
+.gh-contrib-link:hover .gh-contrib-chart { box-shadow: 0 6px 20px var(--card-shadow); }
+[data-theme="dark"] .gh-contrib-chart { opacity: 1; }
+.float { margin-bottom: 2.5em; }
+.figcaption { font-size: 0.88em; font-style: italic; color: var(--muted-text); text-align: center; margin-top: 0.5em; line-height: 1.4; }
+.data-timestamp { display: inline-block; background: var(--well-bg); border: 1px solid var(--card-border); border-radius: 4px; padding: 3px 10px; font-size: 0.82em; color: var(--muted-text); margin-bottom: 1em; }
+details.table-accordion { margin: 1em 0; }
+details.table-accordion > summary { display: block; width: 100%; padding: 14px 20px; font-size: 1.1em; font-weight: 600; color: #fff; background: var(--accordion-bg); border: none; border-radius: 6px; cursor: pointer; list-style: none; text-align: center; transition: background 0.2s ease; }
+details.table-accordion > summary::-webkit-details-marker { display: none; }
+details.table-accordion > summary::before { content: "\25B6\00a0\00a0"; font-size: 0.85em; }
+details.table-accordion[open] > summary { border-radius: 6px 6px 0 0; background: var(--accordion-hover); }
+details.table-accordion[open] > summary::before { content: "\25BC\00a0\00a0"; }
+details.table-accordion > summary:hover { background: var(--accordion-hover); }
+</style>
+<script>
+(function() {
+  var saved = localStorage.getItem('theme') || 'light';
+  if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+})();
+</script>
+<!-- Meta tags for SEO and social sharing -->
+<meta name="description" content="Cavan Donohoe - Data Scientist. Personal website showcasing data science projects, R tutorials, and professional experience.">
+<meta name="keywords" content="data science, R programming, data analysis, R Markdown, Cavan Donohoe">
+<meta name="author" content="Cavan Donohoe">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cavandonohoe.github.io/">
+<meta property="og:title" content="Cavan Donohoe - Data Scientist">
+<meta property="og:description" content="Data Scientist passionate about making workflows easier through automation and reproducible analysis.">
+<meta property="og:image" content="https://cavandonohoe.github.io/header/android-chrome-512x512.png">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://cavandonohoe.github.io/">
+<meta property="twitter:title" content="Cavan Donohoe - Data Scientist">
+<meta property="twitter:description" content="Data Scientist passionate about making workflows easier through automation and reproducible analysis.">
+<meta property="twitter:image" content="https://cavandonohoe.github.io/header/android-chrome-512x512.png">
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Cavan Donohoe</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">
+    <span class="fa fa-home"></span>
+     
+    Home
+  </a>
+</li>
+<li>
+  <a href="about.html">
+    <span class="fa fa-info"></span>
+     
+    About Me
+  </a>
+</li>
+<li>
+  <a href="services.html">
+    <span class="fa fa-wrench"></span>
+     
+    Services
+  </a>
+</li>
+<li>
+  <a href="cv.html">
+    <span class="fa fa-id-card"></span>
+     
+    CV
+  </a>
+</li>
+<li>
+  <a href="publications.html">
+    <span class="fa fa-book"></span>
+     
+    Publications
+  </a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-laptop"></span>
+     
+    Projects
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li class="dropdown-header">--- Movies &amp; TV ---</li>
+    <li>
+      <a href="imdb_exceptional_episodes.html">Exceptional IMDb Episodes</a>
+    </li>
+    <li>
+      <a href="imdb_top_250_tv_series.html">IMDb TV Series</a>
+    </li>
+    <li>
+      <a href="imdb_rating_plot.html">IMDb Rating Plot by Season and Episode</a>
+    </li>
+    <li>
+      <a href="tv_decline_leaderboard.html">Did They Quit While They Were Ahead?</a>
+    </li>
+    <li>
+      <a href="top_250_imdb_with_rt.html">Top 250 IMDb Movies with Rotten Tomato Scores</a>
+    </li>
+    <li>
+      <a href="best_picture_nominees.html">Best Picture Nominees</a>
+    </li>
+    <li>
+      <a href="best_pic_vs_top_1000.html">Best Picture and Top 1000 Box Office</a>
+    </li>
+    <li>
+      <a href="director_box_office_trajectory.html">Director Box Office Trajectory</a>
+    </li>
+    <li>
+      <a href="my_imdb.html">My IMDb Ratings</a>
+    </li>
+    <li class="dropdown-header">--- Sports &amp; Personal ---</li>
+    <li>
+      <a href="avca_all_americans.html">AVCA Men's Volleyball All-Americans</a>
+    </li>
+    <li>
+      <a href="firefighter_schedule.html">Jason, Owen, and Wyett's Firefighter Schedule</a>
+    </li>
+    <li>
+      <a href="google_maps_saved_places.html">Google Maps: Want To Go + Favorites</a>
+    </li>
+    <li>
+      <a href="la_times_101.html">L.A. Times 101 Restaurant Tracker</a>
+    </li>
+    <li>
+      <a href="my_travels.html">Get Bloggy With It</a>
+    </li>
+    <li>
+      <a href="tohs_reunion.html">TOHS Class of 2012 Reunion</a>
+    </li>
+    <li>
+      <a href="site_traffic.html">Site Traffic</a>
+    </li>
+    <li class="dropdown-header">--- Visualizations ---</li>
+    <li>
+      <a href="firearm_ownership_mortality.html">Gun Ownership vs. Gun Deaths</a>
+    </li>
+    <li>
+      <a href="https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/">Saved Podcast Episodes</a>
+    </li>
+    <li>
+      <a href="qr-xray/index.html">QR X-ray: How a QR Code Becomes Words</a>
+    </li>
+    <li>
+      <a href="confederate_statues.html">When Were Confederate Statues Erected?</a>
+    </li>
+    <li>
+      <a href="maze-art.html">Animated Procedural Maze</a>
+    </li>
+    <li>
+      <a href="sierpinski_triangle.html">Sierpinski Triangle</a>
+    </li>
+    <li>
+      <a href="airplane_boarding.html">Airplane Boarding Simulation</a>
+    </li>
+    <li class="dropdown-header">--- Real Estate &amp; Finance ---</li>
+    <li>
+      <a href="annual_sp500_winner.html">S&amp;P 500 Annual Winner Strategy</a>
+    </li>
+    <li>
+      <a href="us_rental_markets.html">US Rental Investment Markets</a>
+    </li>
+    <li>
+      <a href="rental_desk.html">Rental Desk: Live Scoreboard</a>
+    </li>
+    <li>
+      <a href="la_real_estate.html">LA Neighborhoods: Price per Sq Ft</a>
+    </li>
+    <li>
+      <a href="la_housing_heatmap.html">LA Housing Prices: Animated Heat Map</a>
+    </li>
+    <li>
+      <a href="https://cavandonohoe-rent-vs-buy.share.connect.posit.cloud/">Rent vs. Buy Calculator</a>
+    </li>
+    <li class="dropdown-header">--- Data Science &amp; Clinical ---</li>
+    <li>
+      <a href="sdtm_with_r.html">SDTM with R</a>
+    </li>
+    <li>
+      <a href="agent_experiments.html">Teams of AI Agents</a>
+    </li>
+    <li class="dropdown-header">--- Archive ---</li>
+    <li>
+      <a href="sp500.html">S&amp;P 500 Perspective</a>
+    </li>
+    <li>
+      <a href="covid_cases_nostalgia.html">Covid Cases: Then &amp; Now</a>
+    </li>
+    <li>
+      <a href="why_google.html">Why I Own Google</a>
+    </li>
+    <li>
+      <a href="detour-finder/index.html">Detour Finder</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-graduation-cap"></span>
+     
+    Learn R
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="learn_r.html">Course Overview</a>
+    </li>
+    <li class="dropdown-header">--- Lessons ---</li>
+    <li>
+      <a href="intro_to_r.html">1. Introduction to R</a>
+    </li>
+    <li>
+      <a href="basic_operations_r.html">2. Basic Operations</a>
+    </li>
+    <li>
+      <a href="data_manipulation_r.html">3. Data Manipulation</a>
+    </li>
+    <li>
+      <a href="data_visualization_r.html">4. Data Visualization</a>
+    </li>
+    <li>
+      <a href="statistics_with_r.html">5. Statistics with R</a>
+    </li>
+    <li>
+      <a href="rmarkdown_r.html">6. Reproducible Reports with R Markdown</a>
+    </li>
+    <li>
+      <a href="capstone_r.html">7. Capstone Project</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Gun Ownership vs. Gun Deaths</h1>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a href="#all-countries-and-territories"
+id="toc-all-countries-and-territories">All countries and
+territories</a></li>
+<li><a href="#oecd-comparison" id="toc-oecd-comparison">OECD
+comparison</a></li>
+<li><a href="#how-strong-is-the-correlation"
+id="toc-how-strong-is-the-correlation">How strong is the
+correlation?</a></li>
+<li><a href="#selected-comparisons"
+id="toc-selected-comparisons">Selected comparisons</a></li>
+<li><a href="#us-firearm-sales-and-deaths-over-time"
+id="toc-us-firearm-sales-and-deaths-over-time">US firearm sales and
+deaths over time</a></li>
+<li><a
+href="#same-year-evidence-deaths-by-cause-and-all-method-homicide"
+id="toc-same-year-evidence-deaths-by-cause-and-all-method-homicide">Same-year
+evidence: deaths by cause and all-method homicide</a></li>
+<li><a href="#how-do-the-results-change-by-outcome"
+id="toc-how-do-the-results-change-by-outcome">How do the results change
+by outcome?</a></li>
+<li><a href="#adjusting-for-measured-country-differences"
+id="toc-adjusting-for-measured-country-differences">Adjusting for
+measured country differences</a></li>
+<li><a href="#interpretation"
+id="toc-interpretation">Interpretation</a></li>
+<li><a href="#data-and-interpretation"
+id="toc-data-and-interpretation">Data and interpretation</a></li>
+</ul>
+</div>
+
+<p>Is higher gun ownership associated with more gun deaths? In the
+original GBD total-firearm-deaths analysis, the relationship is
+<strong>weak across all countries and territories</strong>, but
+substantially stronger among OECD members. The United States is an
+unusually influential observation.</p>
+<p>Two separate hypotheses motivate the analysis: (1) higher civilian
+firearm stocks are associated with greater firearm mortality; and (2)
+higher stocks are associated with more homicides <strong>by any
+method</strong>. Both can be tested against the data, but a
+cross-sectional relationship cannot establish a causal effect.</p>
+<p>The US had an estimated <strong>120.5 firearms per 100
+residents</strong> in 2017, the highest of the matched locations, and an
+age-standardized firearm mortality rate of <strong>10.6 deaths per
+100,000 residents</strong> in 2016. These are historical estimates, not
+current rates.</p>
+<div id="all-countries-and-territories" class="section level2">
+<h2>All countries and territories</h2>
+<p><img src="firearm_ownership_mortality_files/figure-html/global-scatter-1.png" alt="Scatterplot of 195 countries and territories. Most have fewer than 40 civilian guns per 100 residents. The US stands far to the right at 120.5 guns per 100 residents and 10.6 firearm deaths per 100,000." width="100%" /></p>
+<p>The global Pearson correlation is <strong>0.13</strong>; the
+rank-based Spearman correlation is <strong>0.11</strong>. Both are weak
+positive associations. Locations with relatively low civilian firearm
+stocks can still have high firearm mortality, while other locations with
+many firearms have low mortality.</p>
+</div>
+<div id="oecd-comparison" class="section level2">
+<h2>OECD comparison</h2>
+<p><img src="firearm_ownership_mortality_files/figure-html/oecd-scatter-1.png" alt="Scatterplot for the 35 countries that were OECD members in 2017. The US has far more civilian firearms per person than every other member, and a much higher death rate than most members. Mexico has a slightly higher death rate." width="100%" /></p>
+<p>This uses the OECD membership list as of the end of 2017, not today’s
+list. It is a useful comparison group, not a definition of all
+high-income countries. In this subset the Pearson correlation is
+<strong>0.61</strong>, but the US has a large influence on the linear
+relationship.</p>
+</div>
+<div id="how-strong-is-the-correlation" class="section level2">
+<h2>How strong is the correlation?</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Comparison group</th>
+<th align="right">N</th>
+<th align="right">Pearson r</th>
+<th align="right">Spearman rho</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">All matched locations</td>
+<td align="right">195</td>
+<td align="right">0.13</td>
+<td align="right">0.11</td>
+</tr>
+<tr class="even">
+<td align="left">All, excluding US</td>
+<td align="right">194</td>
+<td align="right">0.11</td>
+<td align="right">0.10</td>
+</tr>
+<tr class="odd">
+<td align="left">OECD members (2017)</td>
+<td align="right">35</td>
+<td align="right">0.61</td>
+<td align="right">0.55</td>
+</tr>
+<tr class="even">
+<td align="left">OECD, excluding US</td>
+<td align="right">34</td>
+<td align="right">0.17</td>
+<td align="right">0.52</td>
+</tr>
+</tbody>
+</table>
+<p>Pearson measures the strength of a linear association; Spearman
+compares the ranks and is less sensitive to extreme values. Removing the
+US substantially reduces the OECD Pearson correlation, but the OECD rank
+association remains moderately positive. The difference is informative:
+the US is a high-leverage point rather than the sole source of the rank
+relationship.</p>
+</div>
+<div id="selected-comparisons" class="section level2">
+<h2>Selected comparisons</h2>
+<table style="width:100%;">
+<colgroup>
+<col width="20%" />
+<col width="32%" />
+<col width="46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Country</th>
+<th align="right">Firearms per 100 (2017)</th>
+<th align="right">Firearm deaths per 100,000 (2016)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">United States</td>
+<td align="right">120.5</td>
+<td align="right">10.6</td>
+</tr>
+<tr class="even">
+<td align="left">Mexico</td>
+<td align="right">12.9</td>
+<td align="right">11.8</td>
+</tr>
+<tr class="odd">
+<td align="left">Canada</td>
+<td align="right">34.7</td>
+<td align="right">2.1</td>
+</tr>
+<tr class="even">
+<td align="left">Switzerland</td>
+<td align="right">27.6</td>
+<td align="right">2.8</td>
+</tr>
+<tr class="odd">
+<td align="left">Australia</td>
+<td align="right">14.5</td>
+<td align="right">1.0</td>
+</tr>
+<tr class="even">
+<td align="left">Germany</td>
+<td align="right">19.6</td>
+<td align="right">0.9</td>
+</tr>
+<tr class="odd">
+<td align="left">United Kingdom</td>
+<td align="right">4.9</td>
+<td align="right">0.3</td>
+</tr>
+<tr class="even">
+<td align="left">Japan</td>
+<td align="right">0.3</td>
+<td align="right">0.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="us-firearm-sales-and-deaths-over-time" class="section level2">
+<h2>US firearm sales and deaths over time</h2>
+<p>How closely do annual US firearm purchases and firearm deaths move
+together? The chart below compares <strong>estimated firearm
+sales</strong> (bars, left axis) with <strong>firearm deaths</strong>
+(line, right axis) for every complete calendar year from 1999 through
+2025. Both axes start at zero but have independent units; the apparent
+overlap depends on their scales.</p>
+<p><img src="firearm_ownership_mortality_files/figure-html/us-sales-deaths-overlay-1.png" alt="Annual bars for estimated US firearm sales and a red line for US firearm deaths, 1999 to 2025. Sales peak in 2020 and deaths peak in 2021; the two series have distinct axes and units." width="100%" /></p>
+<p>Estimated firearm sales reached a peak of <strong>21.7 million in
+2020</strong>, while firearm deaths peaked at <strong>48,830 in
+2021</strong>. In 2025, the estimates were 14.6 million sales and 42,348
+firearm deaths. These are national annual totals, not incident-level
+data.</p>
+<div id="population-adjusted-trends" class="section level3">
+<h3>Population-adjusted trends</h3>
+<p>To account for population growth and compare changes without a dual
+axis, divide both series by the annual US population and index each rate
+to its own 1999 value (1999 = 100). An index of 150 means the rate is
+50% above its baseline, not 150 events per 100,000.</p>
+<p><img src="firearm_ownership_mortality_files/figure-html/us-indexed-trend-1.png" alt="Population-adjusted US estimated firearm sales and firearm deaths, indexed to 1999 equals 100. Both increased overall, but their changes from year to year differ." width="100%" /></p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Comparison</th>
+<th align="right">N</th>
+<th align="right">Pearson r</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Annual counts</td>
+<td align="right">27</td>
+<td align="right">0.87</td>
+</tr>
+<tr class="even">
+<td align="left">Annual rates per 100,000 residents</td>
+<td align="right">27</td>
+<td align="right">0.79</td>
+</tr>
+<tr class="odd">
+<td align="left">Year-to-year changes in rates</td>
+<td align="right">26</td>
+<td align="right">0.53</td>
+</tr>
+</tbody>
+</table>
+<p>The annual levels are positively correlated. The year-to-year changes
+are a more stringent descriptive comparison because long-run trends and
+population growth can inflate correlations in levels. These are not
+independent observations, and neither the correlations nor the one-year
+gap between peaks establishes causation. Annual transactions are a flow,
+not the total stock of firearms in circulation. Existing firearms,
+changes in reporting, economic conditions, firearm access, policy, and
+other shared factors may all matter.</p>
+</div>
+<div id="us-time-series-sources" class="section level3">
+<h3>US time-series sources</h3>
+<ul>
+<li><strong>Estimated firearm sales:</strong> <a
+href="https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/nics/">FBI
+NICS background-check data</a>, parsed by the <a
+href="https://github.com/data-liberation-project/nics-firearm-background-checks">Data
+Liberation Project</a>. Following the historical sales-estimation method
+documented by that project (Brauer and The New York Times), sum 1.1
+times handgun and long-gun checks plus twice multiple-gun checks,
+excluding California multiple checks. Use the 50 states and DC; exclude
+territories, permit checks, redemptions, other firearm categories, and
+separately identified private sales. Round the estimate to a whole
+firearm. There is no comprehensive national count of actual gun sales:
+some checks lead to no transaction, some to multiple purchases, and some
+transfers occur without checks. Changing check requirements also affect
+comparability.</li>
+<li><strong>Deaths:</strong> CDC/NCHS <a
+href="https://www.cdc.gov/nchs/data/nvsr/nvsr70/nvsr70-08-tables-508.pdf">Deaths:
+Final Data for 2019, Table I-26</a> (1999-2018) and the <a
+href="https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-National/t6u2-f84c">CDC
+Mapping Injury, Overdose, and Violence national dataset</a> (2019-2025,
+annual firearm deaths). Both sources agree for 2019. Counts include
+firearm suicides, homicides, accidental deaths, undetermined intent and
+legal intervention, unlike the narrower WHO definition used in the
+cross-country section. The 2025 dashboard count is from its December 7,
+2026 analysis; subsequent revisions are possible.</li>
+<li><strong>Population:</strong> <a
+href="https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US">World
+Bank US population</a>. Both rates use the same annual population
+denominator; rates are crude, not age-standardized.</li>
+</ul>
+<p>Download the <a
+href="analysis/firearm-ownership-mortality/us_annual.csv">US annual
+dataset</a> and <a
+href="analysis/firearm-ownership-mortality/us_annual_sources.json">source
+manifest</a>. The full calendar year 2026 is not yet available in both
+series.</p>
+</div>
+</div>
+<div id="same-year-evidence-deaths-by-cause-and-all-method-homicide"
+class="section level2">
+<h2>Same-year evidence: deaths by cause and all-method homicide</h2>
+<p>The original GBD analysis pairs 2016 mortality with 2017 firearm
+holdings. To test both hypotheses more directly, the following analyses
+use <strong>2017 ownership and 2017 mortality</strong>, with
+independently compiled death-registration (WHO) and homicide statistics
+(UNODC via Our World in Data). The US is highlighted in every
+scatterplot. These new rates are crude (not age-standardized); compare
+associations rather than pooling the rates across sources.</p>
+<div id="firearm-mortality-and-suicide" class="section level3">
+<h3>Firearm mortality and suicide</h3>
+<p><img src="firearm_ownership_mortality_files/figure-html/who-total-1.png" alt="2017 gun ownership and total registered firearm homicide, suicide and unintentional deaths per population; the US is highlighted." width="100%" /></p>
+<p><img src="firearm_ownership_mortality_files/figure-html/who-suicide-1.png" alt="2017 firearm ownership versus firearm suicide rates, positive association, US marked in red." width="100%" /></p>
+</div>
+<div id="firearm-homicide-and-homicide-by-any-method-who"
+class="section level3">
+<h3>Firearm homicide and homicide by any method (WHO)</h3>
+<p><img src="firearm_ownership_mortality_files/figure-html/who-homicide-1.png" alt="2017 gun ownership and registered firearm homicide rates, highlighting the US." width="100%" /></p>
+<p><img src="firearm_ownership_mortality_files/figure-html/who-all-homicide-1.png" alt="2017 gun ownership and registered all-method homicide rates, highlighting the US." width="100%" /></p>
+</div>
+<div id="independent-homicide-measures-unodc" class="section level3">
+<h3>Independent homicide measures (UNODC)</h3>
+<p>UNODC statistics are compiled from criminal justice and health
+sources. Reporting coverage for firearm-specific homicide is narrower
+than for all-method homicide, and the weapon may be missing or
+unspecified. Use the common-sample comparison below to separate those
+coverage differences from differences in outcome definition.</p>
+<p><img src="firearm_ownership_mortality_files/figure-html/unodc-firearm-1.png" alt="2017 guns per 100 residents and UNODC firearm homicides per 100,000, with the US highlighted." width="100%" /></p>
+<p><img src="firearm_ownership_mortality_files/figure-html/unodc-all-1.png" alt="2017 guns per 100 residents and UNODC all-method homicides per 100,000, with the US highlighted." width="100%" /></p>
+</div>
+</div>
+<div id="how-do-the-results-change-by-outcome" class="section level2">
+<h2>How do the results change by outcome?</h2>
+<p>All entries below are computed from the available pairs for each
+outcome; no missing mortality value is treated as zero. Each
+country/territory has equal weight. OECD membership is fixed at
+2017.</p>
+<table style="width:100%;">
+<colgroup>
+<col width="49%" />
+<col width="5%" />
+<col width="14%" />
+<col width="18%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="right">Pearson r</th>
+<th align="right">Spearman rho</th>
+<th align="right">r ex-US</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">195</td>
+<td align="right">0.13</td>
+<td align="right">0.11</td>
+<td align="right">0.11</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">91</td>
+<td align="right">0.03</td>
+<td align="right">0.29</td>
+<td align="right">-0.04</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">91</td>
+<td align="right">0.79</td>
+<td align="right">0.62</td>
+<td align="right">0.61</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">91</td>
+<td align="right">-0.06</td>
+<td align="right">0.16</td>
+<td align="right">-0.09</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO unintentional firearm deaths</td>
+<td align="right">91</td>
+<td align="right">-0.05</td>
+<td align="right">0.08</td>
+<td align="right">-0.06</td>
+</tr>
+<tr class="even">
+<td align="left">WHO all homicide</td>
+<td align="right">91</td>
+<td align="right">-0.09</td>
+<td align="right">-0.06</td>
+<td align="right">-0.13</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO other/unknown-method homicide</td>
+<td align="right">91</td>
+<td align="right">-0.15</td>
+<td align="right">-0.15</td>
+<td align="right">-0.19</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">75</td>
+<td align="right">-0.10</td>
+<td align="right">0.00</td>
+<td align="right">-0.13</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">122</td>
+<td align="right">-0.08</td>
+<td align="right">-0.14</td>
+<td align="right">-0.09</td>
+</tr>
+</tbody>
+</table>
+<div id="oecd-comparison-1" class="section level3">
+<h3>OECD comparison</h3>
+<table style="width:100%;">
+<colgroup>
+<col width="43%" />
+<col width="3%" />
+<col width="12%" />
+<col width="16%" />
+<col width="10%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="right">Pearson r</th>
+<th align="right">Spearman rho</th>
+<th align="right">r ex-US</th>
+<th align="right">rho ex-US</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">35</td>
+<td align="right">0.61</td>
+<td align="right">0.55</td>
+<td align="right">0.17</td>
+<td align="right">0.52</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">34</td>
+<td align="right">0.49</td>
+<td align="right">0.59</td>
+<td align="right">0.13</td>
+<td align="right">0.56</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">34</td>
+<td align="right">0.92</td>
+<td align="right">0.73</td>
+<td align="right">0.69</td>
+<td align="right">0.70</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">34</td>
+<td align="right">0.17</td>
+<td align="right">0.31</td>
+<td align="right">-0.02</td>
+<td align="right">0.26</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO unintentional firearm deaths</td>
+<td align="right">34</td>
+<td align="right">0.00</td>
+<td align="right">0.08</td>
+<td align="right">-0.07</td>
+<td align="right">0.02</td>
+</tr>
+<tr class="even">
+<td align="left">WHO all homicide</td>
+<td align="right">34</td>
+<td align="right">0.13</td>
+<td align="right">0.16</td>
+<td align="right">-0.04</td>
+<td align="right">0.09</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO other/unknown-method homicide</td>
+<td align="right">34</td>
+<td align="right">0.01</td>
+<td align="right">0.06</td>
+<td align="right">-0.08</td>
+<td align="right">0.00</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">23</td>
+<td align="right">0.08</td>
+<td align="right">0.26</td>
+<td align="right">-0.08</td>
+<td align="right">0.17</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">34</td>
+<td align="right">0.08</td>
+<td align="right">0.06</td>
+<td align="right">-0.06</td>
+<td align="right">-0.02</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="common-reporting-sample" class="section level3">
+<h3>Common reporting sample</h3>
+<p>Use exactly the same locations reporting all four WHO/UNODC homicide
+measures and the original GBD outcome. This avoids conflating the
+difference between homicide and other firearm deaths with the difference
+between reporting populations.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">Locations</th>
+<th align="right">Pearson</th>
+<th align="right">Spearman</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">60</td>
+<td align="right">-0.02</td>
+<td align="right">-0.01</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">60</td>
+<td align="right">-0.05</td>
+<td align="right">0.04</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">60</td>
+<td align="right">0.86</td>
+<td align="right">0.67</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">60</td>
+<td align="right">-0.15</td>
+<td align="right">-0.09</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO all homicide</td>
+<td align="right">60</td>
+<td align="right">-0.19</td>
+<td align="right">-0.22</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">60</td>
+<td align="right">-0.16</td>
+<td align="right">-0.15</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">60</td>
+<td align="right">-0.21</td>
+<td align="right">-0.34</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="adjusting-for-measured-country-differences"
+class="section level2">
+<h2>Adjusting for measured country differences</h2>
+<p>These are exploratory <strong>ordinary least-squares
+associations</strong>, not causal estimates. The exposure is scaled to
+10 additional civilian firearms per 100 residents. The outcome is deaths
+per 100,000 people; a positive slope means higher mortality with higher
+estimated firearms holdings.</p>
+<p>The primary adjusted model includes log GDP per capita (PPP), share
+of population living in urban areas, and share aged 15-64, all from the
+World Bank for 2017. The unadjusted and adjusted estimates use
+<strong>identical complete cases</strong>, and the model is also fit
+after excluding the US. Intervals are 95% heteroskedasticity-robust HC3
+confidence intervals for the regression coefficient, not uncertainty
+intervals for the original source estimates. Country observations are
+treated as independent; no weighting or multiplicity correction is
+applied.</p>
+<div id="all-available-locations" class="section level3">
+<h3>All available locations</h3>
+<table>
+<colgroup>
+<col width="22%" />
+<col width="3%" />
+<col width="22%" />
+<col width="20%" />
+<col width="6%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="left">Unadjusted slope [95% CI]</th>
+<th align="left">Adjusted slope [95% CI]</th>
+<th align="right">Ex-US N</th>
+<th align="left">Adjusted ex-US slope [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">185</td>
+<td align="left">0.56 [0.20, 0.93]</td>
+<td align="left">0.91 [0.35, 1.46]</td>
+<td align="right">184</td>
+<td align="left">1.10 [0.22, 1.97]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">90</td>
+<td align="left">0.16 [-1.20, 1.53]</td>
+<td align="left">0.49 [-0.70, 1.67]</td>
+<td align="right">89</td>
+<td align="left">-0.04 [-1.23, 1.14]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">90</td>
+<td align="left">0.59 [0.49, 0.69]</td>
+<td align="left">0.55 [0.41, 0.69]</td>
+<td align="right">89</td>
+<td align="left">0.49 [0.28, 0.70]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">90</td>
+<td align="left">-0.36 [-1.56, 0.85]</td>
+<td align="left">-0.07 [-1.14, 0.99]</td>
+<td align="right">89</td>
+<td align="left">-0.54 [-1.61, 0.52]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO all homicide</td>
+<td align="right">90</td>
+<td align="left">-0.69 [-2.56, 1.18]</td>
+<td align="left">-0.17 [-1.66, 1.32]</td>
+<td align="right">89</td>
+<td align="left">-0.84 [-2.29, 0.62]</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">75</td>
+<td align="left">-0.63 [-2.01, 0.76]</td>
+<td align="left">0.12 [-0.85, 1.08]</td>
+<td align="right">74</td>
+<td align="left">-0.22 [-1.73, 1.29]</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">119</td>
+<td align="left">-0.78 [-2.10, 0.54]</td>
+<td align="left">0.16 [-0.67, 0.99]</td>
+<td align="right">118</td>
+<td align="left">-0.02 [-1.53, 1.49]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="oecd-locations" class="section level3">
+<h3>OECD locations</h3>
+<table>
+<colgroup>
+<col width="22%" />
+<col width="2%" />
+<col width="22%" />
+<col width="20%" />
+<col width="6%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="left">Unadjusted slope [95% CI]</th>
+<th align="left">Adjusted slope [95% CI]</th>
+<th align="right">Ex-US N</th>
+<th align="left">Adjusted ex-US slope [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">35</td>
+<td align="left">0.73 [-0.06, 1.52]</td>
+<td align="left">0.87 [0.45, 1.28]</td>
+<td align="right">34</td>
+<td align="left">0.68 [0.15, 1.21]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">34</td>
+<td align="left">0.84 [-0.04, 1.72]</td>
+<td align="left">1.04 [0.59, 1.48]</td>
+<td align="right">33</td>
+<td align="left">0.85 [0.06, 1.64]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">34</td>
+<td align="left">0.58 [0.43, 0.74]</td>
+<td align="left">0.58 [0.42, 0.75]</td>
+<td align="right">33</td>
+<td align="left">0.50 [0.28, 0.73]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">34</td>
+<td align="left">0.26 [-0.44, 0.96]</td>
+<td align="left">0.44 [0.10, 0.77]</td>
+<td align="right">33</td>
+<td align="left">0.33 [-0.40, 1.06]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO all homicide</td>
+<td align="right">34</td>
+<td align="left">0.27 [-0.70, 1.24]</td>
+<td align="left">0.54 [0.13, 0.96]</td>
+<td align="right">33</td>
+<td align="left">0.43 [-0.60, 1.46]</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">23</td>
+<td align="left">0.13 [-0.80, 1.06]</td>
+<td align="left">0.50 [-0.16, 1.16]</td>
+<td align="right">22</td>
+<td align="left">0.71 [-0.89, 2.31]</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">34</td>
+<td align="left">0.18 [-0.76, 1.12]</td>
+<td align="left">0.49 [0.12, 0.85]</td>
+<td align="right">33</td>
+<td align="left">0.51 [-0.67, 1.70]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="income-inequality-sensitivity" class="section level3">
+<h3>Income inequality sensitivity</h3>
+<p>Gini inequality measurements are sparse in any one year. Rather than
+imputing them or filling missing years, add Gini on the smaller 2017
+complete-case sample and compare the unadjusted and adjusted estimates
+on that sample.</p>
+<div id="all-locations-with-gini-data" class="section level4">
+<h4>All locations with Gini data</h4>
+<table>
+<colgroup>
+<col width="21%" />
+<col width="2%" />
+<col width="21%" />
+<col width="21%" />
+<col width="6%" />
+<col width="26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="left">Unadjusted slope [95% CI]</th>
+<th align="left">Adjusted + Gini [95% CI]</th>
+<th align="right">Ex-US N</th>
+<th align="left">Adjusted + Gini ex-US [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">77</td>
+<td align="left">0.40 [-0.27, 1.08]</td>
+<td align="left">0.80 [-0.02, 1.63]</td>
+<td align="right">76</td>
+<td align="left">1.16 [0.29, 2.03]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">59</td>
+<td align="left">0.56 [-0.40, 1.51]</td>
+<td align="left">0.88 [0.26, 1.50]</td>
+<td align="right">58</td>
+<td align="left">0.77 [-0.22, 1.77]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">59</td>
+<td align="left">0.60 [0.52, 0.67]</td>
+<td align="left">0.59 [0.50, 0.68]</td>
+<td align="right">58</td>
+<td align="left">0.57 [0.34, 0.80]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">59</td>
+<td align="left">-0.03 [-0.93, 0.87]</td>
+<td align="left">0.24 [-0.30, 0.79]</td>
+<td align="right">58</td>
+<td align="left">0.16 [-0.72, 1.04]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO all homicide</td>
+<td align="right">59</td>
+<td align="left">-0.16 [-1.49, 1.16]</td>
+<td align="left">0.22 [-0.52, 0.96]</td>
+<td align="right">58</td>
+<td align="left">0.07 [-1.15, 1.28]</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">45</td>
+<td align="left">-0.23 [-1.19, 0.73]</td>
+<td align="left">0.71 [-0.51, 1.93]</td>
+<td align="right">44</td>
+<td align="left">0.88 [-1.02, 2.78]</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">67</td>
+<td align="left">-0.33 [-1.47, 0.82]</td>
+<td align="left">0.41 [-0.46, 1.29]</td>
+<td align="right">66</td>
+<td align="left">0.60 [-1.01, 2.21]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="oecd-locations-with-gini-data" class="section level4">
+<h4>OECD locations with Gini data</h4>
+<p>Compare the same restricted sample with and without the Gini
+covariate, so changing the covariates is not confused with changing
+which locations are included.</p>
+<table style="width:100%;">
+<colgroup>
+<col width="23%" />
+<col width="2%" />
+<col width="27%" />
+<col width="24%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="left">Adjusted without Gini [95% CI]</th>
+<th align="left">Adjusted with Gini [95% CI]</th>
+<th align="left">With Gini ex-US [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">32</td>
+<td align="left">0.83 [0.28, 1.37]</td>
+<td align="left">0.78 [0.32, 1.24]</td>
+<td align="left">0.56 [0.32, 0.80]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">31</td>
+<td align="left">0.96 [0.33, 1.59]</td>
+<td align="left">0.92 [0.35, 1.50]</td>
+<td align="left">0.65 [0.32, 0.97]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">31</td>
+<td align="left">0.59 [0.47, 0.71]</td>
+<td align="left">0.61 [0.44, 0.77]</td>
+<td align="left">0.54 [0.27, 0.81]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">31</td>
+<td align="left">0.35 [-0.19, 0.89]</td>
+<td align="left">0.31 [-0.16, 0.79]</td>
+<td align="left">0.09 [-0.02, 0.20]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO all homicide</td>
+<td align="right">31</td>
+<td align="left">0.43 [-0.22, 1.07]</td>
+<td align="left">0.38 [-0.18, 0.93]</td>
+<td align="left">0.11 [-0.12, 0.34]</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">20</td>
+<td align="left">0.29 [-0.09, 0.67]</td>
+<td align="left">0.24 [-0.13, 0.60]</td>
+<td align="left">0.08 [-0.15, 0.31]</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">31</td>
+<td align="left">0.37 [-0.07, 0.81]</td>
+<td align="left">0.30 [-0.01, 0.61]</td>
+<td align="left">0.16 [-0.14, 0.45]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="interpretation" class="section level2">
+<h2>Interpretation</h2>
+<ul>
+<li><strong>Firearm deaths:</strong> The all-location association is
+weak in the original GBD total and the WHO registered firearm-mortality
+data, but stronger within OECD locations. The positive association is
+particularly pronounced for <strong>firearm suicide</strong> in the 2017
+WHO sample and remains positive when excluding the US.</li>
+<li><strong>All-method homicide:</strong> Neither WHO nor UNODC shows a
+strong positive unadjusted global correlation. The measured covariates
+and sample restriction can change the association, especially in OECD
+locations; this does not establish that firearm stock has no causal
+effect.</li>
+<li>An observed increase in firearm homicides need not imply an
+equivalent increase in all-method homicide, so retain the independent
+all-method outcome. The WHO “other/unknown-method” remainder includes
+unspecified mechanism, not a clean non-firearm homicide measure.</li>
+<li>These are country-level, cross-sectional associations. Reverse
+causality, confounding (e.g. organized violence, alcohol, laws and
+enforcement), model specification, population coverage and reporting
+quality remain important. The complete case sample differs by model.
+Causal inference would require stronger designs, e.g. well-measured
+longitudinal exposures and credible quasi-experimental comparisons, not
+just additional variables.</li>
+</ul>
+</div>
+<div id="data-and-interpretation" class="section level2">
+<h2>Data and interpretation</h2>
+<ul>
+<li><p><strong>Ownership:</strong> <a
+href="https://www.smallarmssurvey.org/sites/default/files/resources/SAS-BP-Civilian-held-firearms-annexe.pdf">Small
+Arms Survey, Civilian Firearms Holdings, 2017 (annex)</a>, from <a
+href="https://www.smallarmssurvey.org/resource/estimating-global-civilian-held-firearms-numbers">Karp,
+2018</a>. This counts estimated civilian-held firearms, registered and
+unregistered, per 100 people, not the percentage of people or households
+owning guns.</p></li>
+<li><p><strong>Deaths:</strong> Global Burden of Disease 2016 Injury
+Collaborators, <a href="https://doi.org/10.1001/jama.2018.10060">Global
+Mortality From Firearms, 1990-2016</a>, Figures 1-8 (JAMA, 2018). These
+are model-based, age-standardized mortality rates for firearm homicide,
+suicide and unintentional injury combined; conflict and terrorism deaths
+are not included in these rates.</p></li>
+<li><p><strong>Comparison group:</strong> <a
+href="https://www.oecd.org/en/about/legal.html">OECD official accession
+dates</a>; membership as of December 2017.</p></li>
+<li><p><strong>WHO 2017:</strong> <a
+href="https://www.who.int/data/data-collection-tools/who-mortality-database">WHO
+Mortality Database</a>, ICD-10 detailed mortality files (2017-2020
+release), country codes, population reference and documentation. Extract
+national reports (blank Admin1/SubDiv), detailed lists 103/104, all
+ages, both sexes plus unspecified sex where supplied. Rates use 2017
+World Bank national populations. With WHO reference population
+available, exclude ratios outside 80-120% of World Bank population to
+screen markedly discrepant reporting boundaries. That does not correct
+incomplete registration. Missing reference populations (including the
+US) are not grounds to exclude nationally reported deaths. No data from
+condensed ICD lists or subnational reports are used. WHO firearm deaths
+here sum W32-W34, X72-X74 and X93-X95; assault (homicide by any method)
+is X85-Y09, excluding sequelae. Undetermined intent, legal intervention
+and war deaths are not included in the firearm total. A cause absent
+from an otherwise detailed national report is treated as zero reported
+deaths, not necessarily zero actual deaths.</p></li>
+<li><p><strong>UNODC 2017 (via OWID):</strong> <a
+href="https://ourworldindata.org/grapher/homicide-rate-unodc">Intentional
+homicide rates</a> and <a
+href="https://ourworldindata.org/grapher/homicide-rates-from-firearms">firearm
+homicide rates</a>. These crude rates come from intentional homicide
+victim reports and may undercount firearm homicide where weapon type is
+unspecified. No missing weapons or mortality rates are imputed.</p></li>
+<li><p><strong>Covariates and denominators:</strong> <a
+href="https://data.worldbank.org/">World Bank World Development
+Indicators</a>. 2017 values for GDP per capita PPP (NY.GDP.PCAP.PP.KD),
+urban population share (SP.URB.TOTL.IN.ZS), population aged 15-64
+(SP.POP.1564.TO.ZS), Gini index (SI.POV.GINI), and population
+(SP.POP.TOTL).</p></li>
+<li><p><strong>Related individual-level evidence:</strong> <a
+href="https://doi.org/10.7326/M13-1301">Anglemyer et al., Annals of
+Internal Medicine (2014)</a>; <a
+href="https://doi.org/10.1056/NEJMsa1916744">Studdert et al., New
+England Journal of Medicine (2020)</a>. These studies provide evidence
+of associations between firearm accessibility and suicide or homicide
+risk in individuals/households. They do not supply the country-level
+data used in our analysis.</p></li>
+</ul>
+<p>Locations are matched by three-letter codes. All 195 original GBD
+mortality locations match ownership data after aggregating England and
+Wales, Scotland and Northern Ireland using the published firearm
+estimates and populations (rounded to one decimal). Each location has
+equal weight. Pearson and Spearman use the source point estimates,
+without propagating the uncertainty intervals. The original GBD
+ownership and mortality observations are one year apart; the subsequent
+WHO and UNODC analyses use the same year (2017).</p>
+<p>This ecological analysis describes associations, not causal effects.
+Firearm laws, access and storage, socioeconomic conditions, organized
+violence, mental health and data quality can affect cross-country
+comparisons. Neither the global weak correlation nor the OECD positive
+correlation settles what individual-level risks or policy effects would
+be.</p>
+<p>Download the <a
+href="analysis/firearm-ownership-mortality/data.csv">original paired
+dataset</a>, the <a
+href="analysis/firearm-ownership-mortality/expanded_data.csv">expanded
+dataset</a>, and <a
+href="analysis/firearm-ownership-mortality/expanded_sources.json">source
+URLs and SHA-256 checksums</a>. Source figures and the extraction script
+are documented in the <a
+href="https://github.com/cavandonohoe/cavandonohoe.github.io">GitHub
+repository</a> under
+<code>analysis/firearm-ownership-mortality/</code>.</p>
+</div>
+
+<link rel="stylesheet" href="css/footer.css">
+<footer id="footer_stuff" class="band full" role="contentinfo">
+  <div class="bandContent">
+    <p id="full_send">Feel free to contact me:</p>
+    <nav id="logos" aria-label="Social media and contact links">
+      <a href="mailto:cavandonohoe@gmail.com" aria-label="Email Cavan Donohoe"><i class="fa fa-envelope" style="font-size:22px"></i></a>
+      <a href="https://www.instagram.com/cavandonohoe" aria-label="Instagram profile" rel="noopener noreferrer"><i class="fa fa-instagram" style="font-size:22px"></i></a>
+      <a href="https://www.facebook.com/cavandonohoe" aria-label="Facebook profile" rel="noopener noreferrer"><i class="fa fa-facebook" style="font-size:22px"></i></a>
+      <a href="https://github.com/cavandonohoe" aria-label="GitHub profile" rel="noopener noreferrer"><i class="fa fa-github" style="font-size:22px"></i></a>
+      <a href="https://www.linkedin.com/in/cavan-donohoe/" aria-label="LinkedIn profile" rel="noopener noreferrer"><i class="fa fa-linkedin" style="font-size:22px"></i></a>
+      <a href="tel:+18054043321" aria-label="Phone number"><i class="fa fa-phone" style="font-size:22px"></i></a>
+    </nav>
+    <p class="project-support">
+      <a href="https://venmo.com/code?user_id=1662511258533888515&amp;created=1791508472" target="_blank" rel="noopener noreferrer" aria-label="Support my projects on Venmo (opens in a new tab)">Support my projects <span aria-hidden="true">☕</span></a>
+      <span class="project-support-note">Enjoyed a tool or analysis? Contributions are optional and appreciated.</span>
+    </p>
+  </div>
+</footer>
+<script>
+(function() {
+  function addLabel(el, label) {
+    if (!el) return;
+    if (el.hasAttribute('aria-label') && el.getAttribute('aria-label').trim()) return;
+    if (el.hasAttribute('title') && el.getAttribute('title').trim()) return;
+    el.setAttribute('aria-label', label);
+  }
+
+  function labelNavbarToggle() {
+    var toggles = document.querySelectorAll('button.navbar-toggle');
+    for (var i = 0; i < toggles.length; i++) {
+      addLabel(toggles[i], 'Toggle navigation');
+    }
+  }
+
+  function labelPlotlyModebar() {
+    var anchors = document.querySelectorAll('.modebar-container a, [id^="modebar-"] a');
+    for (var i = 0; i < anchors.length; i++) {
+      var a = anchors[i];
+      if ((a.hasAttribute('aria-label') && a.getAttribute('aria-label').trim()) ||
+          (a.hasAttribute('title') && a.getAttribute('title').trim())) {
+        // already labeled — but H91 still wants id/name on empty anchors,
+        // so ensure that too.
+      } else {
+        var dataTitle = a.getAttribute('data-title') || '';
+        var label = dataTitle.trim() || 'Plot toolbar action';
+        a.setAttribute('aria-label', label);
+      }
+      // H91 considers an empty anchor accessible if it has id or name.
+      // Give every modebar anchor a stable, unique id derived from the
+      // parent modebar id + position so HTML_CodeSniffer stops flagging.
+      if (!a.id) {
+        var parent = a.closest('[id^="modebar-"]');
+        var base = parent ? parent.id : 'modebar';
+        var idx = Array.prototype.indexOf.call(parent ? parent.querySelectorAll('a') : [a], a);
+        a.id = base + '-btn-' + (idx >= 0 ? idx : i);
+      }
+      if (!a.getAttribute('name')) a.setAttribute('name', a.id);
+    }
+  }
+
+  function dedupePlotlySymbolIds() {
+    // Plotly inlines an SVG icon set per chart that defines <g id="symbol">,
+    // so pages with two charts trip F77 (duplicate id). Drop the id on every
+    // occurrence after the first; nothing on the page references #symbol.
+    // Restrict to the known offender so we don't accidentally rename
+    // legitimate duplicates elsewhere.
+    var symbols = document.querySelectorAll('[id="symbol"]');
+    for (var i = 1; i < symbols.length; i++) {
+      symbols[i].removeAttribute('id');
+    }
+  }
+
+  function labelDataTablesControls() {
+    var inputs = document.querySelectorAll(
+      '.dataTables_wrapper input[type="search"], .dataTables_wrapper input[type="text"], ' +
+      'table.dataTable thead input[type="search"], table.dataTable thead input[type="text"]'
+    );
+    for (var i = 0; i < inputs.length; i++) {
+      var input = inputs[i];
+      if ((input.hasAttribute('aria-label') && input.getAttribute('aria-label').trim()) ||
+          (input.hasAttribute('title') && input.getAttribute('title').trim())) continue;
+      var placeholder = input.getAttribute('placeholder') || '';
+      var label = placeholder.trim() || 'Search';
+      var th = input.closest('th, td');
+      var col = th ? (th.getAttribute('aria-label') || th.textContent || '').trim() : '';
+      if (col) label = col + ' search';
+      input.setAttribute('aria-label', label);
+    }
+
+    var selects = document.querySelectorAll(
+      '.dataTables_wrapper select, table.dataTable thead select'
+    );
+    for (var j = 0; j < selects.length; j++) {
+      var sel = selects[j];
+      if ((sel.hasAttribute('aria-label') && sel.getAttribute('aria-label').trim()) ||
+          (sel.hasAttribute('title') && sel.getAttribute('title').trim())) continue;
+      var th2 = sel.closest('th, td');
+      var col2 = th2 ? (th2.getAttribute('aria-label') || th2.textContent || '').trim() : '';
+      sel.setAttribute('aria-label', col2 ? col2 + ' filter' : 'Column filter');
+    }
+  }
+
+  function fixGtRowGroupHeadings() {
+    // gt renders each row-group label as a full-width <th> row in <tbody>.
+    // HTML_CodeSniffer (H43) then counts every group <th> as a header for
+    // every cell beneath it in the column, which no headers attribute can
+    // satisfy. Render the label as a styled <td> instead (gt's CSS keys on
+    // the .gt_group_heading class, so it looks the same) and drop the group
+    // id from the cells' headers so they reference only their column.
+    var tables = document.querySelectorAll('table.gt_table');
+    for (var t = 0; t < tables.length; t++) {
+      var groups = tables[t].querySelectorAll('th.gt_group_heading');
+      if (!groups.length) continue;
+      var groupIds = [];
+      for (var i = 0; i < groups.length; i++) {
+        var th = groups[i];
+        var td = document.createElement('td');
+        for (var a = 0; a < th.attributes.length; a++) {
+          var attr = th.attributes[a];
+          if (attr.name !== 'scope') td.setAttribute(attr.name, attr.value);
+        }
+        while (th.firstChild) td.appendChild(th.firstChild);
+        th.parentNode.replaceChild(td, th);
+        if (td.id) groupIds.push(td.id);
+      }
+      var cells = tables[t].querySelectorAll('td[headers]');
+      for (var c = 0; c < cells.length; c++) {
+        var kept = cells[c].getAttribute('headers').split(/\s+/).filter(function(tok) {
+          return tok && groupIds.indexOf(tok) === -1;
+        });
+        cells[c].setAttribute('headers', kept.join(' '));
+      }
+    }
+  }
+
+  function addLeafletLayersSubmit() {
+    // Leaflet's layers control is a <form> of checkboxes/radios that apply on
+    // change, so it has no submit button (H32.2). Add a hidden no-op one and
+    // block real submission so pressing Enter can't reload the page.
+    var forms = document.querySelectorAll('form.leaflet-control-layers-list');
+    for (var i = 0; i < forms.length; i++) {
+      var form = forms[i];
+      if (form.querySelector('[type="submit"]')) continue;
+      var btn = document.createElement('button');
+      btn.type = 'submit';
+      btn.hidden = true;
+      btn.textContent = 'Apply layers';
+      form.appendChild(btn);
+      form.addEventListener('submit', function(e) { e.preventDefault(); });
+    }
+  }
+
+  function applyA11yShims() {
+    labelNavbarToggle();
+    labelPlotlyModebar();
+    labelDataTablesControls();
+    dedupePlotlySymbolIds();
+    fixGtRowGroupHeadings();
+    addLeafletLayersSubmit();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyA11yShims);
+  } else {
+    applyA11yShims();
+  }
+
+  // Plotly and DataTables can re-render after initial load; reapply on a short
+  // delay and observe further DOM changes so dynamically-inserted controls
+  // also get labelled before the pa11y wait window expires.
+  setTimeout(applyA11yShims, 250);
+  setTimeout(applyA11yShims, 1000);
+
+  if (typeof MutationObserver !== 'undefined') {
+    var observer = new MutationObserver(function() { applyA11yShims(); });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+<script>
+(function() {
+  var btn = document.createElement('button');
+  btn.className = 'dark-mode-toggle';
+  btn.setAttribute('aria-label', 'Toggle dark mode');
+  btn.innerHTML = localStorage.getItem('theme') === 'dark' ? '☀️' : '🌙';
+  btn.onclick = function() {
+    var current = document.documentElement.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    btn.innerHTML = next === 'dark' ? '☀️' : '🌙';
+  };
+  var navbar = document.querySelector('.navbar-right') || document.querySelector('.navbar-nav');
+  if (navbar) {
+    var li = document.createElement('li');
+    li.appendChild(btn);
+    navbar.appendChild(li);
+  }
+})();
+</script>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
