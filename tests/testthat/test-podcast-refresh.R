@@ -323,3 +323,58 @@ testthat::test_that("the refresh and import never write the cutoff file", {
     testthat::expect_false(any(grepl("completion_cutoff", readLines(path))), info = path)
   }
 })
+
+load_collect_saved_items_with_retry <- function() {
+  expressions <- as.list(parse("../../scripts/update_saved_episodes.R"))
+  wanted <- c("%||%", "collect_saved_items", "collect_saved_items_with_retry")
+  defs <- Filter(function(x) {
+    is.call(x) && identical(x[[1]], as.name("<-")) && as.character(x[[2]]) %in% wanted
+  }, expressions)
+  env <- new.env()
+  for (d in defs) eval(d, envir = env)
+  env$collect_saved_items_with_retry
+}
+
+testthat::test_that("a successful empty response is retried and can recover", {
+  retry <- load_collect_saved_items_with_retry()
+  attempts <- 0L
+  sleeps <- numeric()
+  collect <- function(fetch) {
+    attempts <<- attempts + 1L
+    items <- if (attempts == 1L) list() else list(list(episode = list(id = "a")))
+    list(items = items, pass_counts = c("50" = length(items)))
+  }
+  result <- retry(NULL, delays = c(15, 60), sleep = function(s) {
+    sleeps <<- c(sleeps, s)
+  }, collect = collect)
+  testthat::expect_identical(attempts, 2L)
+  testthat::expect_equal(sleeps, 15)
+  testthat::expect_equal(result$items[[1]]$episode$id, "a")
+})
+
+testthat::test_that("persistent empty responses still fail before any merge", {
+  retry <- load_collect_saved_items_with_retry()
+  attempts <- 0L
+  sleeps <- numeric()
+  collect <- function(fetch) {
+    attempts <<- attempts + 1L
+    list(items = list(), pass_counts = c("50" = 0L))
+  }
+  testthat::expect_error(
+    retry(NULL, delays = c(15, 60), sleep = function(s) {
+      sleeps <<- c(sleeps, s)
+    }, collect = collect),
+    "0 saved episodes after all attempts; refusing to overwrite"
+  )
+  testthat::expect_identical(attempts, 3L)
+  testthat::expect_equal(sleeps, c(15, 60))
+})
+
+testthat::test_that("a healthy first response avoids retries and waits", {
+  retry <- load_collect_saved_items_with_retry()
+  collect <- function(fetch) {
+    list(items = list(list(episode = list(id = "a"))), pass_counts = c("50" = 1L))
+  }
+  result <- retry(NULL, sleep = function(s) stop("Unexpected wait"), collect = collect)
+  testthat::expect_length(result$items, 1L)
+})

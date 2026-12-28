@@ -103,17 +103,34 @@ collect_saved_items <- function(fetch, limits = c(50L, 20L, 10L), max_rows = 100
   list(items = unname(by_id), pass_counts = pass_counts)
 }
 
-collected <- collect_saved_items(fetch_page)
-items <- collected$items
-cat(sprintf(
-  "Saved-episode passes (page size: episodes): %s; union %d unique\n",
-  paste(names(collected$pass_counts), collected$pass_counts, sep = ": ", collapse = ", "),
-  length(items)
-))
-
-if (!length(items)) {
-  stop("Spotify returned 0 saved episodes; refusing to overwrite the JSON.")
+# A successful HTTP response with zero usable episodes can still be a
+# transient Spotify paging failure. Retry the complete multi-size collection
+# on that signal, with bounded waits. Never merge, count removals or write an
+# empty result; a persistent zero remains an actionable workflow failure.
+collect_saved_items_with_retry <- function(fetch, delays = c(15, 60),
+                                           sleep = Sys.sleep,
+                                           collect = collect_saved_items) {
+  for (attempt in seq_len(length(delays) + 1L)) {
+    collected <- collect(fetch)
+    cat(sprintf(
+      "Saved-episode attempt %d (page size: episodes): %s; union %d unique\n",
+      attempt,
+      paste(names(collected$pass_counts), collected$pass_counts,
+            sep = ": ", collapse = ", "),
+      length(collected$items)
+    ))
+    if (length(collected$items)) return(collected)
+    if (attempt <= length(delays)) {
+      cat(sprintf("Spotify returned 0 usable saves; retrying in %d seconds.\n",
+                  delays[[attempt]]))
+      sleep(delays[[attempt]])
+    }
+  }
+  stop("Spotify returned 0 saved episodes after all attempts; refusing to overwrite the JSON.")
 }
+
+collected <- collect_saved_items_with_retry(fetch_page)
+items <- collected$items
 
 # --- normalize and merge into the full library export -----------------------
 # The dashboard now uses the Account Data export as its membership source of
