@@ -25,6 +25,7 @@ on:
       - main
     paths:
       - "apps/podcast-dashboard/**"
+      - "scripts/update_saved_episodes.R"
       - ".github/workflows/update_saved_episodes.yml"
   schedule:
     - cron: "23 8 * * *" # daily at 08:23 UTC
