@@ -1,0 +1,9 @@
+.clasp.json
+.clasprc.json
+**/.clasprc.json
+.env
+.env.*
+*.credentials.json
+node_modules/
+coverage/
+deploy-backup/
