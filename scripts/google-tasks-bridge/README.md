@@ -58,15 +58,20 @@ again before pushing, then verifies the uploaded source by reading it back.
 It is not invoked by pull requests. The new deployment workflow itself has not
 yet been exercised against the live project.
 
-Setup requires a **separate** authorization for source deployment (not the Tasks
-runtime OAuth grant):
+Source deployment uses the owner's explicitly approved, existing Apps Script
+OAuth credential from the TOHS deployment, not the Tasks runtime OAuth grant.
+The `google-tasks-bridge-production` environment supplies the independent owner
+approval; only the subsequent job uses `tohs-apps-script-production` and its
+existing protected `TOHS_CLASPRC_JSON` secret. No credential is copied or
+printed and the existing TOHS workflow is unchanged. The following describes
+initial setup or recovery:
 
 1. Enable [Apps Script API access](https://script.google.com/home/usersettings)
-   for the script owner's account. In a trusted local terminal, install the
+   for the script owner's account. Use the existing protected Apps Script
+   credential only with the owner's approval. If it expires, renew using the
    official pinned clasp release (`npm install -g @google/clasp@3.5.0`) and
-   authorize with an appropriate OAuth client using `clasp login`. Review
-   permissions carefully: source-management access is distinct from Tasks
-   access and can cover other Apps Script projects owned by the account.
+   `clasp login` in a trusted local terminal; source-management access is
+   distinct from Tasks access and can cover other scripts owned by the account.
 2. Use clasp to clone the existing script into an isolated, private directory;
    never clone over this repository or publish the raw backup. Compare it
    against the checked-in code and the exact manifest.
@@ -76,12 +81,13 @@ runtime OAuth grant):
    string properties `live` and `target` only after reviewing every
    difference. Do not expose private source or hashes in public PRs.
 4. Configure the GitHub environment `google-tasks-bridge-production`, restrict
-   it to main, and enable reviewer approval. Save the exact existing Script ID
-   as encrypted environment secret `GOOGLE_TASKS_SCRIPT_ID`, clasp credential
-   file contents as `GOOGLE_TASKS_CLASPRC_JSON`, and the fingerprint pair as
-   `GOOGLE_TASKS_BOOTSTRAP_JSON`. Enter credentials directly in GitHub settings;
-   never share them in chat, a commit, or CI log. Keep these separate from other
-   script deployment credentials. Set repository variable
+   it to main, and enable reviewer approval. The subsequent deployment job uses
+   the existing main-only `tohs-apps-script-production` environment; add only
+   the distinct encrypted `GOOGLE_TASKS_SCRIPT_ID` and
+   `GOOGLE_TASKS_BOOTSTRAP_JSON` secrets there. The existing TOHS Script ID and
+   bootstrap are not used or modified. The shared OAuth credential remains
+   under its existing name. Never share credentials in chat, a commit, or CI
+   log. Set repository variable
    `GOOGLE_TASKS_DEPLOY_ENABLED=true` only after reviewing the setup.
 5. Review every change to the deploy workflow and bridge code. Manually run
    **Deploy Google Tasks Apps Script** on main with confirmation. Verify the
