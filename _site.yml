@@ -7,6 +7,8 @@ include:
   - analysis/imdb-exceptional-episodes/results
   - analysis/annual-sp500-winner/results
   - analysis/firearm-ownership-mortality/data.csv
+  - analysis/firearm-ownership-mortality/expanded_data.csv
+  - analysis/firearm-ownership-mortality/expanded_sources.json
 exclude:
   - tools
   - private

@@ -1,6 +1,6 @@
 ---
 title: "Gun Ownership vs. Gun Deaths"
-description: "A cross-country look at civilian firearm holdings and firearm mortality, with the United States highlighted."
+description: "Cross-country firearm ownership, gun mortality, suicide and all-method homicide, with the United States highlighted."
 lang: "en"
 output:
   html_document:
@@ -30,7 +30,8 @@ r <- function(d, method = "pearson") {
 }
 fmt <- function(x) sprintf("%.2f", x)
 
-plot_countries <- function(d, labels) {
+plot_countries <- function(d, labels,
+                           y_label = "Firearm deaths per 100,000 residents (2016)") {
   other <- without_usa(d)
   highlighted <- subset(d, code == "USA")
   label_data <- subset(other, code %in% labels)
@@ -60,7 +61,7 @@ plot_countries <- function(d, labels) {
                                expand = ggplot2::expansion(mult = c(0.03, 0.09))) +
     ggplot2::labs(
       x = "Estimated civilian firearms per 100 residents (2017)",
-      y = "Firearm deaths per 100,000 residents (2016)",
+      y = y_label,
       subtitle = sprintf("n = %d | Pearson r = %s | Spearman rho = %s",
                          nrow(d), fmt(r(d)), fmt(r(d, "spearman"))),
       caption = "Dashed line: unadjusted linear fit. Each dot is one country or territory."
@@ -75,9 +76,15 @@ plot_countries <- function(d, labels) {
 }
 ```
 
-Is higher gun ownership associated with more gun deaths? The relationship
-is **weak across all countries and territories**, but substantially stronger
-among OECD members. The United States is an unusually influential observation.
+Is higher gun ownership associated with more gun deaths? In the original
+GBD total-firearm-deaths analysis, the relationship is **weak across all
+countries and territories**, but substantially stronger among OECD members. The United States is an unusually influential observation.
+
+Two separate hypotheses motivate the analysis: (1) higher civilian firearm
+stocks are associated with greater firearm mortality; and (2) higher stocks
+are associated with more homicides **by any method**. Both can be tested
+against the data, but a cross-sectional relationship cannot establish a
+causal effect.
 
 The US had an estimated **`r usa$guns_per_100` firearms per 100 residents**
 in 2017, the highest of the matched locations, and an age-standardized
@@ -146,6 +153,282 @@ knitr::kable(comparison, digits = 1, row.names = FALSE,
                            "Firearm deaths per 100,000 (2016)"))
 ```
 
+
+## Same-year evidence: deaths by cause and all-method homicide
+
+The original GBD analysis pairs 2016 mortality with 2017 firearm
+holdings. To test both hypotheses more directly, the following analyses
+use **2017 ownership and 2017 mortality**, with independently compiled
+death-registration (WHO) and homicide statistics (UNODC via Our World in
+Data). The US is highlighted in every scatterplot. These new rates are
+crude (not age-standardized); compare associations rather than pooling the
+rates across sources.
+
+```{r expanded-setup, include=FALSE}
+extra <- read.csv("analysis/firearm-ownership-mortality/expanded_data.csv",
+                  stringsAsFactors = FALSE)
+stopifnot(!anyDuplicated(extra$code), setequal(extra$code, firearms$code))
+expanded <- merge(firearms, extra, by = "code", all.x = TRUE, sort = FALSE)
+outcomes <- c(
+  deaths_per_100k = "GBD firearm deaths (2016)",
+  who_firearm_deaths = "WHO firearm deaths",
+  who_firearm_suicide = "WHO firearm suicide",
+  who_firearm_homicide = "WHO firearm homicide",
+  who_firearm_unintentional = "WHO unintentional firearm deaths",
+  who_all_homicide = "WHO all homicide",
+  who_other_homicide = "WHO other/unknown-method homicide",
+  unodc_firearm_homicide = "UNODC firearm homicide",
+  unodc_all_homicide = "UNODC all homicide"
+)
+subset_outcome <- function(d, outcome) {
+  d <- d[is.finite(d[[outcome]]), , drop = FALSE]
+  d$deaths_per_100k <- d[[outcome]]
+  d
+}
+stopifnot(nrow(expanded) == 195L,
+          all(vapply(names(outcomes), function(x) {
+            all(expanded[[x]] >= 0, na.rm = TRUE) &&
+              is.finite(expanded[expanded$code == "USA", x])
+          }, logical(1))))
+plot_metric <- function(outcome, label, peer_codes) {
+  d <- subset_outcome(expanded, outcome)
+  plot_countries(d, peer_codes, paste0(label, " per 100,000 (2017)"))
+}
+```
+
+### Firearm mortality and suicide
+
+```{r who-total, fig.alt="2017 gun ownership and total registered firearm homicide, suicide and unintentional deaths per population; the US is highlighted."}
+plot_metric("who_firearm_deaths", "Firearm deaths",
+            c("SLV", "BRA", "CAN", "GBR", "JPN"))
+```
+
+```{r who-suicide, fig.alt="2017 firearm ownership versus firearm suicide rates, positive association, US marked in red."}
+plot_metric("who_firearm_suicide", "Firearm suicide deaths",
+            c("URY", "CAN", "CHE", "GBR", "JPN"))
+```
+
+### Firearm homicide and homicide by any method (WHO)
+
+```{r who-homicide, fig.alt="2017 gun ownership and registered firearm homicide rates, highlighting the US."}
+plot_metric("who_firearm_homicide", "Firearm homicide deaths",
+            c("SLV", "BRA", "MEX", "CAN", "GBR"))
+```
+
+```{r who-all-homicide, fig.alt="2017 gun ownership and registered all-method homicide rates, highlighting the US."}
+plot_metric("who_all_homicide", "All homicide deaths",
+            c("SLV", "MEX", "JAM", "CAN", "GBR"))
+```
+
+### Independent homicide measures (UNODC)
+
+UNODC statistics are compiled from criminal justice and health sources.
+Reporting coverage for firearm-specific homicide is narrower than for
+all-method homicide, and the weapon may be missing or unspecified.
+Use the common-sample comparison below to separate those coverage
+differences from differences in outcome definition.
+
+```{r unodc-firearm, fig.alt="2017 guns per 100 residents and UNODC firearm homicides per 100,000, with the US highlighted."}
+plot_metric("unodc_firearm_homicide", "Firearm homicides",
+            c("SLV", "JAM", "HND", "CAN", "GBR"))
+```
+
+```{r unodc-all, fig.alt="2017 guns per 100 residents and UNODC all-method homicides per 100,000, with the US highlighted."}
+plot_metric("unodc_all_homicide", "All homicides",
+            c("SLV", "JAM", "VEN", "MEX", "CAN", "GBR"))
+```
+
+## How do the results change by outcome?
+
+All entries below are computed from the available pairs for each outcome;
+no missing mortality value is treated as zero. Each country/territory
+has equal weight. OECD membership is fixed at 2017.
+
+```{r expanded-correlations}
+cor_cells <- function(d, outcome) {
+  s <- subset_outcome(d, outcome)
+  c(nrow(s), r(s), r(s, "spearman"))
+}
+cor_table <- do.call(rbind, lapply(names(outcomes), function(outcome) {
+  global <- cor_cells(expanded, outcome)
+  ex_us <- cor_cells(without_usa(expanded), outcome)
+  peer <- cor_cells(subset(expanded, oecd_2017 == 1), outcome)
+  peer_ex <- cor_cells(subset(expanded, oecd_2017 == 1 & code != "USA"), outcome)
+  data.frame(Outcome = unname(outcomes[outcome]),
+             N = global[1], Pearson = global[2], Spearman = global[3],
+             GlobalExUS = ex_us[2], OECDn = peer[1], OECD = peer[2],
+             OECDExUS = peer_ex[2], OECDCorrRank = peer[3],
+             OECDExUSRank = peer_ex[3])
+}))
+knitr::kable(cor_table[, c("Outcome", "N", "Pearson", "Spearman", "GlobalExUS")],
+             digits = 2, row.names = FALSE,
+             col.names = c("Outcome", "N", "Pearson r", "Spearman rho", "r ex-US"))
+```
+
+### OECD comparison
+
+```{r oecd-expanded-correlations}
+knitr::kable(cor_table[, c("Outcome", "OECDn", "OECD", "OECDCorrRank",
+                         "OECDExUS", "OECDExUSRank")],
+             digits = 2, row.names = FALSE,
+             col.names = c("Outcome", "N", "Pearson r", "Spearman rho",
+                           "r ex-US", "rho ex-US"))
+```
+
+### Common reporting sample
+
+Use exactly the same locations reporting all four WHO/UNODC homicide
+measures and the original GBD outcome. This avoids conflating the
+difference between homicide and other firearm deaths with the difference
+between reporting populations.
+
+```{r common-sample}
+common_cols <- c("who_firearm_homicide", "who_all_homicide",
+                 "unodc_firearm_homicide", "unodc_all_homicide")
+common <- expanded[complete.cases(expanded[, common_cols]), ]
+same_outcomes <- c("deaths_per_100k", "who_firearm_deaths",
+                   "who_firearm_suicide", common_cols)
+common_table <- do.call(rbind, lapply(same_outcomes, function(outcome) {
+  s <- cor_cells(common, outcome)
+  data.frame(Outcome = unname(outcomes[outcome]),
+             Locations = s[1], Pearson = s[2], Spearman = s[3])
+}))
+knitr::kable(common_table, digits = 2, row.names = FALSE)
+```
+
+## Adjusting for measured country differences
+
+These are exploratory **ordinary least-squares associations**, not causal
+estimates. The exposure is scaled to 10 additional civilian firearms per
+100 residents. The outcome is deaths per 100,000 people; a positive slope
+means higher mortality with higher estimated firearms holdings.
+
+The primary adjusted model includes log GDP per capita (PPP), share of
+population living in urban areas, and share aged 15-64, all from the World
+Bank for 2017. The unadjusted and adjusted estimates use **identical
+complete cases**, and the model is also fit after excluding the US.
+Intervals are 95% heteroskedasticity-robust HC3 confidence intervals
+for the regression coefficient, not uncertainty intervals for the
+original source estimates. Country observations are treated as independent;
+no weighting or multiplicity correction is applied.
+
+```{r regression-setup, include=FALSE}
+model_outcomes <- c("deaths_per_100k", "who_firearm_deaths",
+                    "who_firearm_suicide", "who_firearm_homicide",
+                    "who_all_homicide", "unodc_firearm_homicide",
+                    "unodc_all_homicide")
+slope_ci <- function(model) {
+  x <- model.matrix(model)
+  bread <- solve(crossprod(x))
+  h <- hatvalues(model)
+  scaled <- sweep(x, 1, residuals(model) / (1 - h), "*")
+  hc3 <- bread %*% crossprod(scaled) %*% bread
+  estimate <- coef(model)[["gun10"]]
+  se <- sqrt(hc3["gun10", "gun10"])
+  if (!is.finite(se)) stop("Non-finite robust standard error")
+  margin <- qt(0.975, df.residual(model)) * se
+  sprintf("%.2f [%.2f, %.2f]", estimate, estimate - margin, estimate + margin)
+}
+fit_spec <- function(d, outcome, add_gini = FALSE, require_gini = add_gini) {
+  vars <- c(outcome, "guns_per_100", "gdp_ppp", "urban_pct", "working_age_pct")
+  if (require_gini) vars <- c(vars, "gini")
+  d <- d[complete.cases(d[, vars]) & d$gdp_ppp > 0, ]
+  d$response <- d[[outcome]]
+  d$gun10 <- d$guns_per_100 / 10
+  d$log_gdp <- log(d$gdp_ppp)
+  f <- response ~ gun10 + log_gdp + urban_pct + working_age_pct
+  if (add_gini) f <- update(f, . ~ . + gini)
+  fit <- lm(f, data = d)
+  fit_ex <- lm(f, data = without_usa(d))
+  data.frame(N = nrow(d), Unadjusted = slope_ci(lm(response ~ gun10, data = d)),
+             Adjusted = slope_ci(fit), ExUSn = nobs(fit_ex),
+             AdjustedExUS = slope_ci(fit_ex))
+}
+reg_table <- function(locations, add_gini = FALSE) {
+  do.call(rbind, lapply(model_outcomes, function(outcome) {
+    data.frame(Outcome = unname(outcomes[outcome]),
+               fit_spec(locations, outcome, add_gini))
+  }))
+}
+```
+
+### All available locations
+
+```{r global-regression}
+knitr::kable(reg_table(expanded), row.names = FALSE,
+             col.names = c("Outcome", "N", "Unadjusted slope [95% CI]",
+                           "Adjusted slope [95% CI]", "Ex-US N",
+                           "Adjusted ex-US slope [95% CI]"))
+```
+
+### OECD locations
+
+```{r oecd-regression}
+knitr::kable(reg_table(subset(expanded, oecd_2017 == 1)), row.names = FALSE,
+             col.names = c("Outcome", "N", "Unadjusted slope [95% CI]",
+                           "Adjusted slope [95% CI]", "Ex-US N",
+                           "Adjusted ex-US slope [95% CI]"))
+```
+
+### Income inequality sensitivity
+
+Gini inequality measurements are sparse in any one year. Rather than
+imputing them or filling missing years, add Gini on the smaller 2017
+complete-case sample and compare the unadjusted and adjusted estimates
+on that sample.
+
+#### All locations with Gini data
+
+```{r inequality-sensitivity}
+knitr::kable(reg_table(expanded, add_gini = TRUE), row.names = FALSE,
+             col.names = c("Outcome", "N", "Unadjusted slope [95% CI]",
+                           "Adjusted + Gini [95% CI]", "Ex-US N",
+                           "Adjusted + Gini ex-US [95% CI]"))
+```
+
+#### OECD locations with Gini data
+
+Compare the same restricted sample with and without the Gini covariate,
+so changing the covariates is not confused with changing which locations
+are included.
+
+```{r oecd-inequality-sensitivity}
+oecd_gini <- subset(expanded, oecd_2017 == 1 & is.finite(gini))
+gini_compare <- do.call(rbind, lapply(model_outcomes, function(outcome) {
+  without <- fit_spec(oecd_gini, outcome)
+  with <- fit_spec(oecd_gini, outcome, add_gini = TRUE)
+  stopifnot(without$N == with$N)
+  data.frame(Outcome = unname(outcomes[outcome]), N = with$N,
+             WithoutGini = without$Adjusted, WithGini = with$Adjusted,
+             WithGiniExUS = with$AdjustedExUS)
+}))
+knitr::kable(gini_compare, row.names = FALSE,
+             col.names = c("Outcome", "N", "Adjusted without Gini [95% CI]",
+                           "Adjusted with Gini [95% CI]", "With Gini ex-US [95% CI]"))
+```
+
+## Interpretation
+
+- **Firearm deaths:** The all-location association is weak in the original
+  GBD total and the WHO registered firearm-mortality data, but stronger
+  within OECD locations. The positive association is particularly pronounced
+  for **firearm suicide** in the 2017 WHO sample and remains positive when
+  excluding the US.
+- **All-method homicide:** Neither WHO nor UNODC shows a strong positive
+  unadjusted global correlation. The measured covariates and sample
+  restriction can change the association, especially in OECD locations;
+  this does not establish that firearm stock has no causal effect.
+- An observed increase in firearm homicides need not imply an equivalent
+  increase in all-method homicide, so retain the independent all-method
+  outcome. The WHO "other/unknown-method" remainder includes unspecified
+  mechanism, not a clean non-firearm homicide measure.
+- These are country-level, cross-sectional associations. Reverse causality,
+  confounding (e.g. organized violence, alcohol, laws and enforcement),
+  model specification, population coverage and reporting quality remain
+  important. The complete case sample differs by model. Causal inference
+  would require stronger designs, e.g. well-measured longitudinal exposures
+  and credible quasi-experimental comparisons, not just additional variables.
+
 ## Data and interpretation
 
 - **Ownership:** [Small Arms Survey, Civilian Firearms Holdings, 2017
@@ -161,12 +444,44 @@ knitr::kable(comparison, digits = 1, row.names = FALSE,
 - **Comparison group:** [OECD official accession dates](https://www.oecd.org/en/about/legal.html);
   membership as of December 2017.
 
-Locations are matched by three-letter codes. All 195 mortality locations
+- **WHO 2017:** [WHO Mortality Database](https://www.who.int/data/data-collection-tools/who-mortality-database),
+  ICD-10 detailed mortality files (2017-2020 release), country codes,
+  population reference and documentation. Extract national reports (blank
+  Admin1/SubDiv), detailed lists 103/104, all ages, both sexes plus unspecified
+  sex where supplied. Rates use 2017 World Bank national populations.
+  With WHO reference population available, exclude ratios outside 80-120%
+  of World Bank population to screen markedly discrepant reporting boundaries.
+  That does not correct incomplete registration. Missing reference populations
+  (including the US) are not grounds to exclude nationally reported deaths.
+  No data from condensed ICD lists or subnational reports are used. WHO
+  firearm deaths here sum W32-W34, X72-X74 and X93-X95; assault (homicide by
+  any method) is X85-Y09, excluding sequelae. Undetermined intent, legal
+  intervention and war deaths are not included in the firearm total. A
+  cause absent from an otherwise detailed national report is treated as
+  zero reported deaths, not necessarily zero actual deaths.
+- **UNODC 2017 (via OWID):** [Intentional homicide rates](https://ourworldindata.org/grapher/homicide-rate-unodc)
+  and [firearm homicide rates](https://ourworldindata.org/grapher/homicide-rates-from-firearms).
+  These crude rates come from intentional homicide victim reports and may
+  undercount firearm homicide where weapon type is unspecified. No missing
+  weapons or mortality rates are imputed.
+- **Covariates and denominators:** [World Bank World Development Indicators](https://data.worldbank.org/).
+  2017 values for GDP per capita PPP (NY.GDP.PCAP.PP.KD), urban population
+  share (SP.URB.TOTL.IN.ZS), population aged 15-64 (SP.POP.1564.TO.ZS),
+  Gini index (SI.POV.GINI), and population (SP.POP.TOTL).
+- **Related individual-level evidence:** [Anglemyer et al., Annals of
+  Internal Medicine (2014)](https://doi.org/10.7326/M13-1301);
+  [Studdert et al., New England Journal of Medicine (2020)](https://doi.org/10.1056/NEJMsa1916744).
+  These studies provide evidence of associations between firearm accessibility
+  and suicide or homicide risk in individuals/households. They do not supply
+  the country-level data used in our analysis.
+
+Locations are matched by three-letter codes. All 195 original GBD mortality locations
 match ownership data after aggregating England and Wales, Scotland and
 Northern Ireland using the published firearm estimates and populations
 (rounded to one decimal). Each location has equal weight. Pearson and
 Spearman use the source point estimates, without propagating the uncertainty
-intervals. The ownership and mortality observations are one year apart.
+intervals. The original GBD ownership and mortality observations are one year
+apart; the subsequent WHO and UNODC analyses use the same year (2017).
 
 This ecological analysis describes associations, not causal effects. Firearm
 laws, access and storage, socioeconomic conditions, organized violence, mental
@@ -174,6 +489,7 @@ health and data quality can affect cross-country comparisons. Neither the
 global weak correlation nor the OECD positive correlation settles what
 individual-level risks or policy effects would be.
 
-The [paired dataset](analysis/firearm-ownership-mortality/data.csv) can be
-downloaded directly. Source figures and the extraction script are documented
+Download the [original paired dataset](analysis/firearm-ownership-mortality/data.csv),
+the [expanded dataset](analysis/firearm-ownership-mortality/expanded_data.csv),
+and [source URLs and SHA-256 checksums](analysis/firearm-ownership-mortality/expanded_sources.json). Source figures and the extraction script are documented
 in the [GitHub repository](https://github.com/cavandonohoe/cavandonohoe.github.io) under `analysis/firearm-ownership-mortality/`.
