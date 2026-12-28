@@ -230,6 +230,7 @@ shows <- tibble::tribble(
   "community",          "tt1439629",   "community",
   "futurama",           "tt0149460",   "futurama",
   "arcane",             "tt11126994",  "arcane",
+  "loki",               "tt9140554",   "loki",
   "star wars visions",  "tt13622982",  "star_wars_visions"
 )
 
