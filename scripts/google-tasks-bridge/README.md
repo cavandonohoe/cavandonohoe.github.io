@@ -37,8 +37,9 @@ it already has a time trigger and private list ID.
 ## Testing
 
 From this directory, run `node --test tests/*.test.cjs`. The tests mock the
-Google Tasks service; they do not touch a real account. CI runs when bridge files
-change. The deployed v1.1 create, update, complete and delete paths were
+Google Tasks service; they do not touch a real account. CI also installs and
+runs the same pinned clasp CLI as production, without credentials, when the bridge
+or its deployment workflow changes. The deployed v1.1 create, update, complete and delete paths were
 also smoke-tested using a disposable task.
 
 ## Controlled deployment
@@ -69,7 +70,7 @@ initial setup or recovery:
 1. Enable [Apps Script API access](https://script.google.com/home/usersettings)
    for the script owner's account. Use the existing protected Apps Script
    credential only with the owner's approval. If it expires, renew using the
-   official pinned clasp release (`npm install -g @google/clasp@3.5.0`) and
+   pinned npm release (`bash install-clasp.sh` from this directory) and
    `clasp login` in a trusted local terminal; source-management access is
    distinct from Tasks access and can cover other scripts owned by the account.
 2. Use clasp to clone the existing script into an isolated, private directory;

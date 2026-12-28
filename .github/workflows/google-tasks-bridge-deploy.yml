@@ -43,7 +43,7 @@ jobs:
       - name: Run tests before touching production
         run: node --test tests/*.test.cjs
       - name: Install pinned official clasp CLI
-        run: npm install --global @google/clasp@3.5.0
+        run: bash install-clasp.sh
       - name: Preflight, deploy, and verify existing script
         env:
           GOOGLE_TASKS_DEPLOY_ENABLED: ${{ vars.GOOGLE_TASKS_DEPLOY_ENABLED }}

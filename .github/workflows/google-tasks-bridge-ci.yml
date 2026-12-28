@@ -5,10 +5,12 @@ on:
     paths:
       - 'scripts/google-tasks-bridge/**'
       - '.github/workflows/google-tasks-bridge-ci.yml'
+      - '.github/workflows/google-tasks-bridge-deploy.yml'
   pull_request:
     paths:
       - 'scripts/google-tasks-bridge/**'
       - '.github/workflows/google-tasks-bridge-ci.yml'
+      - '.github/workflows/google-tasks-bridge-deploy.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,5 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify the production clasp installation (no credentials)
+        run: bash install-clasp.sh
+        working-directory: scripts/google-tasks-bridge
       - run: node --test tests/*.test.cjs
         working-directory: scripts/google-tasks-bridge
