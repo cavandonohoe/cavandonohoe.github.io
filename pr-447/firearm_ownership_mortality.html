@@ -743,15 +743,33 @@ id="toc-how-strong-is-the-correlation">How strong is the
 correlation?</a></li>
 <li><a href="#selected-comparisons"
 id="toc-selected-comparisons">Selected comparisons</a></li>
+<li><a
+href="#same-year-evidence-deaths-by-cause-and-all-method-homicide"
+id="toc-same-year-evidence-deaths-by-cause-and-all-method-homicide">Same-year
+evidence: deaths by cause and all-method homicide</a></li>
+<li><a href="#how-do-the-results-change-by-outcome"
+id="toc-how-do-the-results-change-by-outcome">How do the results change
+by outcome?</a></li>
+<li><a href="#adjusting-for-measured-country-differences"
+id="toc-adjusting-for-measured-country-differences">Adjusting for
+measured country differences</a></li>
+<li><a href="#interpretation"
+id="toc-interpretation">Interpretation</a></li>
 <li><a href="#data-and-interpretation"
 id="toc-data-and-interpretation">Data and interpretation</a></li>
 </ul>
 </div>
 
-<p>Is higher gun ownership associated with more gun deaths? The
-relationship is <strong>weak across all countries and
-territories</strong>, but substantially stronger among OECD members. The
-United States is an unusually influential observation.</p>
+<p>Is higher gun ownership associated with more gun deaths? In the
+original GBD total-firearm-deaths analysis, the relationship is
+<strong>weak across all countries and territories</strong>, but
+substantially stronger among OECD members. The United States is an
+unusually influential observation.</p>
+<p>Two separate hypotheses motivate the analysis: (1) higher civilian
+firearm stocks are associated with greater firearm mortality; and (2)
+higher stocks are associated with more homicides <strong>by any
+method</strong>. Both can be tested against the data, but a
+cross-sectional relationship cannot establish a causal effect.</p>
 <p>The US had an estimated <strong>120.5 firearms per 100
 residents</strong> in 2017, the highest of the matched locations, and an
 age-standardized firearm mortality rate of <strong>10.6 deaths per
@@ -879,42 +897,735 @@ relationship.</p>
 </tbody>
 </table>
 </div>
+<div id="same-year-evidence-deaths-by-cause-and-all-method-homicide"
+class="section level2">
+<h2>Same-year evidence: deaths by cause and all-method homicide</h2>
+<p>The original GBD analysis pairs 2016 mortality with 2017 firearm
+holdings. To test both hypotheses more directly, the following analyses
+use <strong>2017 ownership and 2017 mortality</strong>, with
+independently compiled death-registration (WHO) and homicide statistics
+(UNODC via Our World in Data). The US is highlighted in every
+scatterplot. These new rates are crude (not age-standardized); compare
+associations rather than pooling the rates across sources.</p>
+<div id="firearm-mortality-and-suicide" class="section level3">
+<h3>Firearm mortality and suicide</h3>
+<p><img src="firearm_ownership_mortality_files/figure-html/who-total-1.png" alt="2017 gun ownership and total registered firearm homicide, suicide and unintentional deaths per population; the US is highlighted." width="100%" /></p>
+<p><img src="firearm_ownership_mortality_files/figure-html/who-suicide-1.png" alt="2017 firearm ownership versus firearm suicide rates, positive association, US marked in red." width="100%" /></p>
+</div>
+<div id="firearm-homicide-and-homicide-by-any-method-who"
+class="section level3">
+<h3>Firearm homicide and homicide by any method (WHO)</h3>
+<p><img src="firearm_ownership_mortality_files/figure-html/who-homicide-1.png" alt="2017 gun ownership and registered firearm homicide rates, highlighting the US." width="100%" /></p>
+<p><img src="firearm_ownership_mortality_files/figure-html/who-all-homicide-1.png" alt="2017 gun ownership and registered all-method homicide rates, highlighting the US." width="100%" /></p>
+</div>
+<div id="independent-homicide-measures-unodc" class="section level3">
+<h3>Independent homicide measures (UNODC)</h3>
+<p>UNODC statistics are compiled from criminal justice and health
+sources. Reporting coverage for firearm-specific homicide is narrower
+than for all-method homicide, and the weapon may be missing or
+unspecified. Use the common-sample comparison below to separate those
+coverage differences from differences in outcome definition.</p>
+<p><img src="firearm_ownership_mortality_files/figure-html/unodc-firearm-1.png" alt="2017 guns per 100 residents and UNODC firearm homicides per 100,000, with the US highlighted." width="100%" /></p>
+<p><img src="firearm_ownership_mortality_files/figure-html/unodc-all-1.png" alt="2017 guns per 100 residents and UNODC all-method homicides per 100,000, with the US highlighted." width="100%" /></p>
+</div>
+</div>
+<div id="how-do-the-results-change-by-outcome" class="section level2">
+<h2>How do the results change by outcome?</h2>
+<p>All entries below are computed from the available pairs for each
+outcome; no missing mortality value is treated as zero. Each
+country/territory has equal weight. OECD membership is fixed at
+2017.</p>
+<table style="width:100%;">
+<colgroup>
+<col width="49%" />
+<col width="5%" />
+<col width="14%" />
+<col width="18%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="right">Pearson r</th>
+<th align="right">Spearman rho</th>
+<th align="right">r ex-US</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">195</td>
+<td align="right">0.13</td>
+<td align="right">0.11</td>
+<td align="right">0.11</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">91</td>
+<td align="right">0.03</td>
+<td align="right">0.29</td>
+<td align="right">-0.04</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">91</td>
+<td align="right">0.79</td>
+<td align="right">0.62</td>
+<td align="right">0.61</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">91</td>
+<td align="right">-0.06</td>
+<td align="right">0.16</td>
+<td align="right">-0.09</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO unintentional firearm deaths</td>
+<td align="right">91</td>
+<td align="right">-0.05</td>
+<td align="right">0.08</td>
+<td align="right">-0.06</td>
+</tr>
+<tr class="even">
+<td align="left">WHO all homicide</td>
+<td align="right">91</td>
+<td align="right">-0.09</td>
+<td align="right">-0.06</td>
+<td align="right">-0.13</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO other/unknown-method homicide</td>
+<td align="right">91</td>
+<td align="right">-0.15</td>
+<td align="right">-0.15</td>
+<td align="right">-0.19</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">75</td>
+<td align="right">-0.10</td>
+<td align="right">0.00</td>
+<td align="right">-0.13</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">122</td>
+<td align="right">-0.08</td>
+<td align="right">-0.14</td>
+<td align="right">-0.09</td>
+</tr>
+</tbody>
+</table>
+<div id="oecd-comparison-1" class="section level3">
+<h3>OECD comparison</h3>
+<table style="width:100%;">
+<colgroup>
+<col width="43%" />
+<col width="3%" />
+<col width="12%" />
+<col width="16%" />
+<col width="10%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="right">Pearson r</th>
+<th align="right">Spearman rho</th>
+<th align="right">r ex-US</th>
+<th align="right">rho ex-US</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">35</td>
+<td align="right">0.61</td>
+<td align="right">0.55</td>
+<td align="right">0.17</td>
+<td align="right">0.52</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">34</td>
+<td align="right">0.49</td>
+<td align="right">0.59</td>
+<td align="right">0.13</td>
+<td align="right">0.56</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">34</td>
+<td align="right">0.92</td>
+<td align="right">0.73</td>
+<td align="right">0.69</td>
+<td align="right">0.70</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">34</td>
+<td align="right">0.17</td>
+<td align="right">0.31</td>
+<td align="right">-0.02</td>
+<td align="right">0.26</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO unintentional firearm deaths</td>
+<td align="right">34</td>
+<td align="right">0.00</td>
+<td align="right">0.08</td>
+<td align="right">-0.07</td>
+<td align="right">0.02</td>
+</tr>
+<tr class="even">
+<td align="left">WHO all homicide</td>
+<td align="right">34</td>
+<td align="right">0.13</td>
+<td align="right">0.16</td>
+<td align="right">-0.04</td>
+<td align="right">0.09</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO other/unknown-method homicide</td>
+<td align="right">34</td>
+<td align="right">0.01</td>
+<td align="right">0.06</td>
+<td align="right">-0.08</td>
+<td align="right">0.00</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">23</td>
+<td align="right">0.08</td>
+<td align="right">0.26</td>
+<td align="right">-0.08</td>
+<td align="right">0.17</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">34</td>
+<td align="right">0.08</td>
+<td align="right">0.06</td>
+<td align="right">-0.06</td>
+<td align="right">-0.02</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="common-reporting-sample" class="section level3">
+<h3>Common reporting sample</h3>
+<p>Use exactly the same locations reporting all four WHO/UNODC homicide
+measures and the original GBD outcome. This avoids conflating the
+difference between homicide and other firearm deaths with the difference
+between reporting populations.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">Locations</th>
+<th align="right">Pearson</th>
+<th align="right">Spearman</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">60</td>
+<td align="right">-0.02</td>
+<td align="right">-0.01</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">60</td>
+<td align="right">-0.05</td>
+<td align="right">0.04</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">60</td>
+<td align="right">0.86</td>
+<td align="right">0.67</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">60</td>
+<td align="right">-0.15</td>
+<td align="right">-0.09</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO all homicide</td>
+<td align="right">60</td>
+<td align="right">-0.19</td>
+<td align="right">-0.22</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">60</td>
+<td align="right">-0.16</td>
+<td align="right">-0.15</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">60</td>
+<td align="right">-0.21</td>
+<td align="right">-0.34</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="adjusting-for-measured-country-differences"
+class="section level2">
+<h2>Adjusting for measured country differences</h2>
+<p>These are exploratory <strong>ordinary least-squares
+associations</strong>, not causal estimates. The exposure is scaled to
+10 additional civilian firearms per 100 residents. The outcome is deaths
+per 100,000 people; a positive slope means higher mortality with higher
+estimated firearms holdings.</p>
+<p>The primary adjusted model includes log GDP per capita (PPP), share
+of population living in urban areas, and share aged 15-64, all from the
+World Bank for 2017. The unadjusted and adjusted estimates use
+<strong>identical complete cases</strong>, and the model is also fit
+after excluding the US. Intervals are 95% heteroskedasticity-robust HC3
+confidence intervals for the regression coefficient, not uncertainty
+intervals for the original source estimates. Country observations are
+treated as independent; no weighting or multiplicity correction is
+applied.</p>
+<div id="all-available-locations" class="section level3">
+<h3>All available locations</h3>
+<table>
+<colgroup>
+<col width="22%" />
+<col width="3%" />
+<col width="22%" />
+<col width="20%" />
+<col width="6%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="left">Unadjusted slope [95% CI]</th>
+<th align="left">Adjusted slope [95% CI]</th>
+<th align="right">Ex-US N</th>
+<th align="left">Adjusted ex-US slope [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">185</td>
+<td align="left">0.56 [0.20, 0.93]</td>
+<td align="left">0.91 [0.35, 1.46]</td>
+<td align="right">184</td>
+<td align="left">1.10 [0.22, 1.97]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">90</td>
+<td align="left">0.16 [-1.20, 1.53]</td>
+<td align="left">0.49 [-0.70, 1.67]</td>
+<td align="right">89</td>
+<td align="left">-0.04 [-1.23, 1.14]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">90</td>
+<td align="left">0.59 [0.49, 0.69]</td>
+<td align="left">0.55 [0.41, 0.69]</td>
+<td align="right">89</td>
+<td align="left">0.49 [0.28, 0.70]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">90</td>
+<td align="left">-0.36 [-1.56, 0.85]</td>
+<td align="left">-0.07 [-1.14, 0.99]</td>
+<td align="right">89</td>
+<td align="left">-0.54 [-1.61, 0.52]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO all homicide</td>
+<td align="right">90</td>
+<td align="left">-0.69 [-2.56, 1.18]</td>
+<td align="left">-0.17 [-1.66, 1.32]</td>
+<td align="right">89</td>
+<td align="left">-0.84 [-2.29, 0.62]</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">75</td>
+<td align="left">-0.63 [-2.01, 0.76]</td>
+<td align="left">0.12 [-0.85, 1.08]</td>
+<td align="right">74</td>
+<td align="left">-0.22 [-1.73, 1.29]</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">119</td>
+<td align="left">-0.78 [-2.10, 0.54]</td>
+<td align="left">0.16 [-0.67, 0.99]</td>
+<td align="right">118</td>
+<td align="left">-0.02 [-1.53, 1.49]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="oecd-locations" class="section level3">
+<h3>OECD locations</h3>
+<table>
+<colgroup>
+<col width="22%" />
+<col width="2%" />
+<col width="22%" />
+<col width="20%" />
+<col width="6%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="left">Unadjusted slope [95% CI]</th>
+<th align="left">Adjusted slope [95% CI]</th>
+<th align="right">Ex-US N</th>
+<th align="left">Adjusted ex-US slope [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">35</td>
+<td align="left">0.73 [-0.06, 1.52]</td>
+<td align="left">0.87 [0.45, 1.28]</td>
+<td align="right">34</td>
+<td align="left">0.68 [0.15, 1.21]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">34</td>
+<td align="left">0.84 [-0.04, 1.72]</td>
+<td align="left">1.04 [0.59, 1.48]</td>
+<td align="right">33</td>
+<td align="left">0.85 [0.06, 1.64]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">34</td>
+<td align="left">0.58 [0.43, 0.74]</td>
+<td align="left">0.58 [0.42, 0.75]</td>
+<td align="right">33</td>
+<td align="left">0.50 [0.28, 0.73]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">34</td>
+<td align="left">0.26 [-0.44, 0.96]</td>
+<td align="left">0.44 [0.10, 0.77]</td>
+<td align="right">33</td>
+<td align="left">0.33 [-0.40, 1.06]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO all homicide</td>
+<td align="right">34</td>
+<td align="left">0.27 [-0.70, 1.24]</td>
+<td align="left">0.54 [0.13, 0.96]</td>
+<td align="right">33</td>
+<td align="left">0.43 [-0.60, 1.46]</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">23</td>
+<td align="left">0.13 [-0.80, 1.06]</td>
+<td align="left">0.50 [-0.16, 1.16]</td>
+<td align="right">22</td>
+<td align="left">0.71 [-0.89, 2.31]</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">34</td>
+<td align="left">0.18 [-0.76, 1.12]</td>
+<td align="left">0.49 [0.12, 0.85]</td>
+<td align="right">33</td>
+<td align="left">0.51 [-0.67, 1.70]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="income-inequality-sensitivity" class="section level3">
+<h3>Income inequality sensitivity</h3>
+<p>Gini inequality measurements are sparse in any one year. Rather than
+imputing them or filling missing years, add Gini on the smaller 2017
+complete-case sample and compare the unadjusted and adjusted estimates
+on that sample.</p>
+<div id="all-locations-with-gini-data" class="section level4">
+<h4>All locations with Gini data</h4>
+<table>
+<colgroup>
+<col width="21%" />
+<col width="2%" />
+<col width="21%" />
+<col width="21%" />
+<col width="6%" />
+<col width="26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="left">Unadjusted slope [95% CI]</th>
+<th align="left">Adjusted + Gini [95% CI]</th>
+<th align="right">Ex-US N</th>
+<th align="left">Adjusted + Gini ex-US [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">77</td>
+<td align="left">0.40 [-0.27, 1.08]</td>
+<td align="left">0.80 [-0.02, 1.63]</td>
+<td align="right">76</td>
+<td align="left">1.16 [0.29, 2.03]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">59</td>
+<td align="left">0.56 [-0.40, 1.51]</td>
+<td align="left">0.88 [0.26, 1.50]</td>
+<td align="right">58</td>
+<td align="left">0.77 [-0.22, 1.77]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">59</td>
+<td align="left">0.60 [0.52, 0.67]</td>
+<td align="left">0.59 [0.50, 0.68]</td>
+<td align="right">58</td>
+<td align="left">0.57 [0.34, 0.80]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">59</td>
+<td align="left">-0.03 [-0.93, 0.87]</td>
+<td align="left">0.24 [-0.30, 0.79]</td>
+<td align="right">58</td>
+<td align="left">0.16 [-0.72, 1.04]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO all homicide</td>
+<td align="right">59</td>
+<td align="left">-0.16 [-1.49, 1.16]</td>
+<td align="left">0.22 [-0.52, 0.96]</td>
+<td align="right">58</td>
+<td align="left">0.07 [-1.15, 1.28]</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">45</td>
+<td align="left">-0.23 [-1.19, 0.73]</td>
+<td align="left">0.71 [-0.51, 1.93]</td>
+<td align="right">44</td>
+<td align="left">0.88 [-1.02, 2.78]</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">67</td>
+<td align="left">-0.33 [-1.47, 0.82]</td>
+<td align="left">0.41 [-0.46, 1.29]</td>
+<td align="right">66</td>
+<td align="left">0.60 [-1.01, 2.21]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="oecd-locations-with-gini-data" class="section level4">
+<h4>OECD locations with Gini data</h4>
+<p>Compare the same restricted sample with and without the Gini
+covariate, so changing the covariates is not confused with changing
+which locations are included.</p>
+<table style="width:100%;">
+<colgroup>
+<col width="23%" />
+<col width="2%" />
+<col width="27%" />
+<col width="24%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Outcome</th>
+<th align="right">N</th>
+<th align="left">Adjusted without Gini [95% CI]</th>
+<th align="left">Adjusted with Gini [95% CI]</th>
+<th align="left">With Gini ex-US [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">GBD firearm deaths (2016)</td>
+<td align="right">32</td>
+<td align="left">0.83 [0.28, 1.37]</td>
+<td align="left">0.78 [0.32, 1.24]</td>
+<td align="left">0.56 [0.32, 0.80]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm deaths</td>
+<td align="right">31</td>
+<td align="left">0.96 [0.33, 1.59]</td>
+<td align="left">0.92 [0.35, 1.50]</td>
+<td align="left">0.65 [0.32, 0.97]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO firearm suicide</td>
+<td align="right">31</td>
+<td align="left">0.59 [0.47, 0.71]</td>
+<td align="left">0.61 [0.44, 0.77]</td>
+<td align="left">0.54 [0.27, 0.81]</td>
+</tr>
+<tr class="even">
+<td align="left">WHO firearm homicide</td>
+<td align="right">31</td>
+<td align="left">0.35 [-0.19, 0.89]</td>
+<td align="left">0.31 [-0.16, 0.79]</td>
+<td align="left">0.09 [-0.02, 0.20]</td>
+</tr>
+<tr class="odd">
+<td align="left">WHO all homicide</td>
+<td align="right">31</td>
+<td align="left">0.43 [-0.22, 1.07]</td>
+<td align="left">0.38 [-0.18, 0.93]</td>
+<td align="left">0.11 [-0.12, 0.34]</td>
+</tr>
+<tr class="even">
+<td align="left">UNODC firearm homicide</td>
+<td align="right">20</td>
+<td align="left">0.29 [-0.09, 0.67]</td>
+<td align="left">0.24 [-0.13, 0.60]</td>
+<td align="left">0.08 [-0.15, 0.31]</td>
+</tr>
+<tr class="odd">
+<td align="left">UNODC all homicide</td>
+<td align="right">31</td>
+<td align="left">0.37 [-0.07, 0.81]</td>
+<td align="left">0.30 [-0.01, 0.61]</td>
+<td align="left">0.16 [-0.14, 0.45]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="interpretation" class="section level2">
+<h2>Interpretation</h2>
+<ul>
+<li><strong>Firearm deaths:</strong> The all-location association is
+weak in the original GBD total and the WHO registered firearm-mortality
+data, but stronger within OECD locations. The positive association is
+particularly pronounced for <strong>firearm suicide</strong> in the 2017
+WHO sample and remains positive when excluding the US.</li>
+<li><strong>All-method homicide:</strong> Neither WHO nor UNODC shows a
+strong positive unadjusted global correlation. The measured covariates
+and sample restriction can change the association, especially in OECD
+locations; this does not establish that firearm stock has no causal
+effect.</li>
+<li>An observed increase in firearm homicides need not imply an
+equivalent increase in all-method homicide, so retain the independent
+all-method outcome. The WHO “other/unknown-method” remainder includes
+unspecified mechanism, not a clean non-firearm homicide measure.</li>
+<li>These are country-level, cross-sectional associations. Reverse
+causality, confounding (e.g. organized violence, alcohol, laws and
+enforcement), model specification, population coverage and reporting
+quality remain important. The complete case sample differs by model.
+Causal inference would require stronger designs, e.g. well-measured
+longitudinal exposures and credible quasi-experimental comparisons, not
+just additional variables.</li>
+</ul>
+</div>
 <div id="data-and-interpretation" class="section level2">
 <h2>Data and interpretation</h2>
 <ul>
-<li><strong>Ownership:</strong> <a
+<li><p><strong>Ownership:</strong> <a
 href="https://www.smallarmssurvey.org/sites/default/files/resources/SAS-BP-Civilian-held-firearms-annexe.pdf">Small
 Arms Survey, Civilian Firearms Holdings, 2017 (annex)</a>, from <a
 href="https://www.smallarmssurvey.org/resource/estimating-global-civilian-held-firearms-numbers">Karp,
 2018</a>. This counts estimated civilian-held firearms, registered and
 unregistered, per 100 people, not the percentage of people or households
-owning guns.</li>
-<li><strong>Deaths:</strong> Global Burden of Disease 2016 Injury
+owning guns.</p></li>
+<li><p><strong>Deaths:</strong> Global Burden of Disease 2016 Injury
 Collaborators, <a href="https://doi.org/10.1001/jama.2018.10060">Global
 Mortality From Firearms, 1990-2016</a>, Figures 1-8 (JAMA, 2018). These
 are model-based, age-standardized mortality rates for firearm homicide,
 suicide and unintentional injury combined; conflict and terrorism deaths
-are not included in these rates.</li>
-<li><strong>Comparison group:</strong> <a
+are not included in these rates.</p></li>
+<li><p><strong>Comparison group:</strong> <a
 href="https://www.oecd.org/en/about/legal.html">OECD official accession
-dates</a>; membership as of December 2017.</li>
+dates</a>; membership as of December 2017.</p></li>
+<li><p><strong>WHO 2017:</strong> <a
+href="https://www.who.int/data/data-collection-tools/who-mortality-database">WHO
+Mortality Database</a>, ICD-10 detailed mortality files (2017-2020
+release), country codes, population reference and documentation. Extract
+national reports (blank Admin1/SubDiv), detailed lists 103/104, all
+ages, both sexes plus unspecified sex where supplied. Rates use 2017
+World Bank national populations. With WHO reference population
+available, exclude ratios outside 80-120% of World Bank population to
+screen markedly discrepant reporting boundaries. That does not correct
+incomplete registration. Missing reference populations (including the
+US) are not grounds to exclude nationally reported deaths. No data from
+condensed ICD lists or subnational reports are used. WHO firearm deaths
+here sum W32-W34, X72-X74 and X93-X95; assault (homicide by any method)
+is X85-Y09, excluding sequelae. Undetermined intent, legal intervention
+and war deaths are not included in the firearm total. A cause absent
+from an otherwise detailed national report is treated as zero reported
+deaths, not necessarily zero actual deaths.</p></li>
+<li><p><strong>UNODC 2017 (via OWID):</strong> <a
+href="https://ourworldindata.org/grapher/homicide-rate-unodc">Intentional
+homicide rates</a> and <a
+href="https://ourworldindata.org/grapher/homicide-rates-from-firearms">firearm
+homicide rates</a>. These crude rates come from intentional homicide
+victim reports and may undercount firearm homicide where weapon type is
+unspecified. No missing weapons or mortality rates are imputed.</p></li>
+<li><p><strong>Covariates and denominators:</strong> <a
+href="https://data.worldbank.org/">World Bank World Development
+Indicators</a>. 2017 values for GDP per capita PPP (NY.GDP.PCAP.PP.KD),
+urban population share (SP.URB.TOTL.IN.ZS), population aged 15-64
+(SP.POP.1564.TO.ZS), Gini index (SI.POV.GINI), and population
+(SP.POP.TOTL).</p></li>
+<li><p><strong>Related individual-level evidence:</strong> <a
+href="https://doi.org/10.7326/M13-1301">Anglemyer et al., Annals of
+Internal Medicine (2014)</a>; <a
+href="https://doi.org/10.1056/NEJMsa1916744">Studdert et al., New
+England Journal of Medicine (2020)</a>. These studies provide evidence
+of associations between firearm accessibility and suicide or homicide
+risk in individuals/households. They do not supply the country-level
+data used in our analysis.</p></li>
 </ul>
-<p>Locations are matched by three-letter codes. All 195 mortality
-locations match ownership data after aggregating England and Wales,
-Scotland and Northern Ireland using the published firearm estimates and
-populations (rounded to one decimal). Each location has equal weight.
-Pearson and Spearman use the source point estimates, without propagating
-the uncertainty intervals. The ownership and mortality observations are
-one year apart.</p>
+<p>Locations are matched by three-letter codes. All 195 original GBD
+mortality locations match ownership data after aggregating England and
+Wales, Scotland and Northern Ireland using the published firearm
+estimates and populations (rounded to one decimal). Each location has
+equal weight. Pearson and Spearman use the source point estimates,
+without propagating the uncertainty intervals. The original GBD
+ownership and mortality observations are one year apart; the subsequent
+WHO and UNODC analyses use the same year (2017).</p>
 <p>This ecological analysis describes associations, not causal effects.
 Firearm laws, access and storage, socioeconomic conditions, organized
 violence, mental health and data quality can affect cross-country
 comparisons. Neither the global weak correlation nor the OECD positive
 correlation settles what individual-level risks or policy effects would
 be.</p>
-<p>The <a href="analysis/firearm-ownership-mortality/data.csv">paired
-dataset</a> can be downloaded directly. Source figures and the
-extraction script are documented in the <a
+<p>Download the <a
+href="analysis/firearm-ownership-mortality/data.csv">original paired
+dataset</a>, the <a
+href="analysis/firearm-ownership-mortality/expanded_data.csv">expanded
+dataset</a>, and <a
+href="analysis/firearm-ownership-mortality/expanded_sources.json">source
+URLs and SHA-256 checksums</a>. Source figures and the extraction script
+are documented in the <a
 href="https://github.com/cavandonohoe/cavandonohoe.github.io">GitHub
 repository</a> under
 <code>analysis/firearm-ownership-mortality/</code>.</p>

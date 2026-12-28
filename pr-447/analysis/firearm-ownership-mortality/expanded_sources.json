@@ -1,0 +1,42 @@
+{
+  "NY.GDP.PCAP.PP.KD.json": {
+    "sha256": "a15c36fbbcc82c72b4a6ac687bebf323bb5d82130af3c1b40960c3c018f5c668",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?date=2017&format=json&per_page=500"
+  },
+  "SI.POV.GINI.json": {
+    "sha256": "56c3b829394fda086c1b3161de1a337d375e690d5236940eb876476f3349bb8a",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SI.POV.GINI?date=2017&format=json&per_page=500"
+  },
+  "SP.POP.1564.TO.ZS.json": {
+    "sha256": "dac22c4125ac0582f07d08a98afe5a0214f8cf9cbada293536e632cadad480d7",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.1564.TO.ZS?date=2017&format=json&per_page=500"
+  },
+  "SP.POP.TOTL.json": {
+    "sha256": "7f8a22feb607ac2d56e78544ac7000a0c18318b500bfb6d38b3f71f05d61095c",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2017&format=json&per_page=500"
+  },
+  "SP.URB.TOTL.IN.ZS.json": {
+    "sha256": "3d6f840971f4e2d02c1f39fcf71f0696d2bf49a5ca5f5074d372b27475011f0f",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=2017&format=json&per_page=500"
+  },
+  "all.csv": {
+    "sha256": "9fc0dee2bbf91d09da037c0fdc2258333a81fe0fdafc811892674d57f4815e70",
+    "url": "https://ourworldindata.org/grapher/homicide-rate-unodc.csv?v=1&csvType=full&useColumnShortNames=false"
+  },
+  "firearm.csv": {
+    "sha256": "8e9640f2bb5f86653082de8135f0af01492ba7a011a8a7cdf42eb0a6aa6930b3",
+    "url": "https://ourworldindata.org/grapher/homicide-rates-from-firearms.csv?v=1&csvType=full&useColumnShortNames=false"
+  },
+  "mort_country_codes.zip": {
+    "sha256": "8c410820356fc572845b5281b36f638e044a565f808c4e72efc8fb69b07df6b2",
+    "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip?sfvrsn=800faac2_5&ua=1"
+  },
+  "mort_pop.zip": {
+    "sha256": "948a71a91c0d877e9b762982f21a12519d54b12cbcb46f6a18eae7f51868952d",
+    "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_pop.zip?sfvrsn=937039fc_26&ua=1"
+  },
+  "morticd10_part5.zip": {
+    "sha256": "6baa52d694e95b1bc5c97c2905ea29e3502e43cc7e6bee8610e4c10862ac0d6f",
+    "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part5.zip?sfvrsn=ad970d0b_34&ua=1"
+  }
+}
