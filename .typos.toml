@@ -1,5 +1,7 @@
 [default]
 extend-ignore-re = [
+  # WHO national-area code mappings use valid ISO alpha-3 identifiers.
+  '\b[0-9]{4}:(TTO|THA)\b',
   # CloudFront request IDs are opaque metadata, not prose.
   '"X-Amz-Cf-Id": "[^"]*"',
   # Skip URLs
