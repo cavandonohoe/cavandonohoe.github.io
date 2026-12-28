@@ -17,11 +17,19 @@ concurrency:
   group: google-tasks-bridge-production
   cancel-in-progress: false
 jobs:
+  approve:
+    if: github.ref == 'refs/heads/main' && inputs.confirm && vars.GOOGLE_TASKS_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: google-tasks-bridge-production
+    steps:
+      - run: echo 'Google Tasks deployment approval received.'
   deploy:
+    needs: approve
     if: github.ref == 'refs/heads/main' && inputs.confirm && vars.GOOGLE_TASKS_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: google-tasks-bridge-production
+    # Existing main-only credential environment. Approval above remains Tasks-specific.
+    environment: tohs-apps-script-production
     defaults:
       run:
         working-directory: scripts/google-tasks-bridge
@@ -40,7 +48,7 @@ jobs:
         env:
           GOOGLE_TASKS_DEPLOY_ENABLED: ${{ vars.GOOGLE_TASKS_DEPLOY_ENABLED }}
           GOOGLE_TASKS_SCRIPT_ID: ${{ secrets.GOOGLE_TASKS_SCRIPT_ID }}
-          GOOGLE_TASKS_CLASPRC_JSON: ${{ secrets.GOOGLE_TASKS_CLASPRC_JSON }}
+          GOOGLE_TASKS_CLASPRC_JSON: ${{ secrets.TOHS_CLASPRC_JSON }}
           GOOGLE_TASKS_BOOTSTRAP_JSON: ${{ secrets.GOOGLE_TASKS_BOOTSTRAP_JSON }}
           PREVIOUS_DEPLOYED_COMMIT: ${{ inputs.previous_deployed_commit }}
         run: node deploy.cjs deploy
