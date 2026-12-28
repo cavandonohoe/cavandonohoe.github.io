@@ -6,6 +6,9 @@ include:
   - css
   - analysis/imdb-exceptional-episodes/results
   - analysis/annual-sp500-winner/results
+  - analysis/firearm-ownership-mortality/data.csv
+  - analysis/firearm-ownership-mortality/expanded_data.csv
+  - analysis/firearm-ownership-mortality/expanded_sources.json
 exclude:
   - tools
   - private
@@ -69,6 +72,8 @@ navbar:
       - text: "Site Traffic"
         href: site_traffic.html
       - text: "--- Visualizations ---"
+      - text: "Gun Ownership vs. Gun Deaths"
+        href: firearm_ownership_mortality.html
       - text: "Saved Podcast Episodes"
         href: https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/
       - text: "QR X-ray: How a QR Code Becomes Words"

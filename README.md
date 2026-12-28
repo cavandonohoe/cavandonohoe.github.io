@@ -65,6 +65,8 @@ Check out my website at <https://cavandonohoe.github.io>
 
 ### Visualizations
 
+- [Gun Ownership vs. Gun
+  Deaths](https://cavandonohoe.github.io/firearm_ownership_mortality.html)
 - [Saved Podcast
   Episodes](https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/)
   (Shiny)
