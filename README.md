@@ -65,7 +65,7 @@ Check out my website at <https://cavandonohoe.github.io>
 
 ### Visualizations
 
-- [Gun Ownership vs. Gun
+- [Gun Ownership vs. Gun
   Deaths](https://cavandonohoe.github.io/firearm_ownership_mortality.html)
 - [Saved Podcast
   Episodes](https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/)
@@ -274,8 +274,8 @@ above. Regenerated each time `README.Rmd` is knit.
 
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
-*1,833 commits from Dec 2020 to Dec 2026 (756 by me, 1,077 by scheduled
-bots), touching 4,065,463 lines in total.*
+*1,842 commits from Dec 2020 to Dec 2026 (757 by me, 1,085 by scheduled
+bots), touching 4,141,284 lines in total.*
 
 ## Setup and Local Development
 
