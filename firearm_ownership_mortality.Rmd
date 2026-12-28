@@ -1,0 +1,179 @@
+---
+title: "Gun Ownership vs. Gun Deaths"
+description: "A cross-country look at civilian firearm holdings and firearm mortality, with the United States highlighted."
+lang: "en"
+output:
+  html_document:
+    includes:
+      in_header: header/header.html
+      after_body: include_footer.html
+    toc: true
+    toc_depth: 2
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                     fig.width = 9, fig.height = 5.5, out.width = "100%")
+firearms <- read.csv("analysis/firearm-ownership-mortality/data.csv",
+                     stringsAsFactors = FALSE)
+stopifnot(nrow(firearms) == 195L, !anyDuplicated(firearms$code),
+          !anyNA(firearms), all(firearms$guns_per_100 >= 0),
+          all(firearms$deaths_per_100k >= 0),
+          sum(firearms$oecd_2017) == 35L)
+usa <- subset(firearms, code == "USA")
+stopifnot(nrow(usa) == 1L, usa$guns_per_100 == 120.5,
+          usa$deaths_per_100k == 10.6)
+oecd <- subset(firearms, oecd_2017 == 1)
+without_usa <- function(d) subset(d, code != "USA")
+r <- function(d, method = "pearson") {
+  cor(d$guns_per_100, d$deaths_per_100k, method = method)
+}
+fmt <- function(x) sprintf("%.2f", x)
+
+plot_countries <- function(d, labels) {
+  other <- without_usa(d)
+  highlighted <- subset(d, code == "USA")
+  label_data <- subset(other, code %in% labels)
+  ggplot2::ggplot(d, ggplot2::aes(guns_per_100, deaths_per_100k)) +
+    ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+                         color = "#64748b", linetype = "dashed",
+                         linewidth = 0.7) +
+    ggplot2::geom_point(data = other, color = "#64748b", alpha = 0.65,
+                        size = 2.3) +
+    ggplot2::geom_point(data = highlighted, shape = 21, fill = "#b91c1c",
+                        color = "white", size = 5, stroke = 1.1) +
+    ggrepel::geom_text_repel(
+      data = label_data, ggplot2::aes(label = country),
+      color = "#334155", size = 3.4, seed = 2017, max.overlaps = Inf,
+      min.segment.length = 0, box.padding = 0.4
+    ) +
+    ggrepel::geom_label_repel(
+      data = highlighted, ggplot2::aes(label = "United States"),
+      color = "#b91c1c", fill = "white", fontface = "bold",
+      size = 4.1, seed = 2017, nudge_x = -15,
+      nudge_y = max(d$deaths_per_100k) * 0.08,
+      min.segment.length = 0, box.padding = 0.6
+    ) +
+    ggplot2::scale_x_continuous(breaks = seq(0, 120, 20),
+                               limits = c(0, 132)) +
+    ggplot2::scale_y_continuous(limits = c(0, NA),
+                               expand = ggplot2::expansion(mult = c(0.03, 0.09))) +
+    ggplot2::labs(
+      x = "Estimated civilian firearms per 100 residents (2017)",
+      y = "Firearm deaths per 100,000 residents (2016)",
+      subtitle = sprintf("n = %d | Pearson r = %s | Spearman rho = %s",
+                         nrow(d), fmt(r(d)), fmt(r(d, "spearman"))),
+      caption = "Dashed line: unadjusted linear fit. Each dot is one country or territory."
+    ) +
+    ggplot2::theme_minimal(base_size = 12) +
+    ggplot2::theme(panel.grid.minor = ggplot2::element_blank(),
+                   plot.subtitle = ggplot2::element_text(color = "#475569"),
+                   plot.caption = ggplot2::element_text(
+                     hjust = 0, color = "#475569", size = 9
+                   ),
+                   plot.margin = ggplot2::margin(10, 16, 10, 10))
+}
+```
+
+Is higher gun ownership associated with more gun deaths? The relationship
+is **weak across all countries and territories**, but substantially stronger
+among OECD members. The United States is an unusually influential observation.
+
+The US had an estimated **`r usa$guns_per_100` firearms per 100 residents**
+in 2017, the highest of the matched locations, and an age-standardized
+firearm mortality rate of **`r usa$deaths_per_100k` deaths per 100,000
+residents** in 2016. These are historical estimates, not current rates.
+
+## All countries and territories
+
+```{r global-scatter, fig.alt="Scatterplot of 195 countries and territories. Most have fewer than 40 civilian guns per 100 residents. The US stands far to the right at 120.5 guns per 100 residents and 10.6 firearm deaths per 100,000."}
+plot_countries(firearms, c("SLV", "VEN", "GRL", "BRA", "HND", "YEM",
+                          "CAN", "GBR", "JPN"))
+```
+
+The global Pearson correlation is **`r fmt(r(firearms))`**; the
+rank-based Spearman correlation is **`r fmt(r(firearms, "spearman"))`**.
+Both are weak positive associations. Locations with relatively low
+civilian firearm stocks can still have high firearm mortality, while
+other locations with many firearms have low mortality.
+
+## OECD comparison
+
+```{r oecd-scatter, fig.alt="Scatterplot for the 35 countries that were OECD members in 2017. The US has far more civilian firearms per person than every other member, and a much higher death rate than most members. Mexico has a slightly higher death rate."}
+plot_countries(oecd, c("MEX", "CAN", "CHE", "FIN", "JPN", "GBR", "AUS"))
+```
+
+This uses the OECD membership list as of the end of 2017, not today's list.
+It is a useful comparison group, not a definition of all high-income
+countries. In this subset the Pearson correlation is **`r fmt(r(oecd))`**,
+but the US has a large influence on the linear relationship.
+
+## How strong is the correlation?
+
+```{r correlation-table}
+groups <- list(
+  "All matched locations" = firearms,
+  "All, excluding US" = without_usa(firearms),
+  "OECD members (2017)" = oecd,
+  "OECD, excluding US" = without_usa(oecd)
+)
+summary_table <- data.frame(
+  Group = names(groups),
+  N = vapply(groups, nrow, integer(1)),
+  Pearson = vapply(groups, r, numeric(1)),
+  Spearman = vapply(groups, r, numeric(1), method = "spearman"),
+  check.names = FALSE,
+  row.names = NULL
+)
+knitr::kable(summary_table, digits = 2, align = c("l", "r", "r", "r"),
+             col.names = c("Comparison group", "N", "Pearson r", "Spearman rho"))
+```
+
+Pearson measures the strength of a linear association; Spearman compares the
+ranks and is less sensitive to extreme values. Removing the US substantially
+reduces the OECD Pearson correlation, but the OECD rank association remains
+moderately positive. The difference is informative: the US is a high-leverage
+point rather than the sole source of the rank relationship.
+
+## Selected comparisons
+
+```{r selected-countries}
+peers <- c("USA", "MEX", "CAN", "CHE", "AUS", "DEU", "GBR", "JPN")
+comparison <- firearms[match(peers, firearms$code),
+                       c("country", "guns_per_100", "deaths_per_100k")]
+knitr::kable(comparison, digits = 1, row.names = FALSE,
+             col.names = c("Country", "Firearms per 100 (2017)",
+                           "Firearm deaths per 100,000 (2016)"))
+```
+
+## Data and interpretation
+
+- **Ownership:** [Small Arms Survey, Civilian Firearms Holdings, 2017
+  (annex)](https://www.smallarmssurvey.org/sites/default/files/resources/SAS-BP-Civilian-held-firearms-annexe.pdf),
+  from [Karp, 2018](https://www.smallarmssurvey.org/resource/estimating-global-civilian-held-firearms-numbers).
+  This counts estimated civilian-held firearms, registered and unregistered,
+  per 100 people, not the percentage of people or households owning guns.
+- **Deaths:** Global Burden of Disease 2016 Injury Collaborators,
+  [Global Mortality From Firearms, 1990-2016](https://doi.org/10.1001/jama.2018.10060),
+  Figures 1-8 (JAMA, 2018). These are model-based, age-standardized mortality
+  rates for firearm homicide, suicide and unintentional injury combined;
+  conflict and terrorism deaths are not included in these rates.
+- **Comparison group:** [OECD official accession dates](https://www.oecd.org/en/about/legal.html);
+  membership as of December 2017.
+
+Locations are matched by three-letter codes. All 195 mortality locations
+match ownership data after aggregating England and Wales, Scotland and
+Northern Ireland using the published firearm estimates and populations
+(rounded to one decimal). Each location has equal weight. Pearson and
+Spearman use the source point estimates, without propagating the uncertainty
+intervals. The ownership and mortality observations are one year apart.
+
+This ecological analysis describes associations, not causal effects. Firearm
+laws, access and storage, socioeconomic conditions, organized violence, mental
+health and data quality can affect cross-country comparisons. Neither the
+global weak correlation nor the OECD positive correlation settles what
+individual-level risks or policy effects would be.
+
+The [paired dataset](analysis/firearm-ownership-mortality/data.csv) can be
+downloaded directly. Source figures and the extraction script are documented
+in the [GitHub repository](https://github.com/cavandonohoe/cavandonohoe.github.io) under `analysis/firearm-ownership-mortality/`.
