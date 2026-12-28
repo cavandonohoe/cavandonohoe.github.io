@@ -1,73 +1,73 @@
 {
-  "analyzed_utc": "2026-12-21T18:56:04.066017+00:00",
-  "repo_commit": "2319c4a88939a9252f17cf1bb21ca16d5e180c73",
+  "analyzed_utc": "2026-12-28T20:00:38.534979+00:00",
+  "repo_commit": "09b97c6e6de575b2e7c0c2067b6aa4fc3e919d49",
   "cohort_note": "Live Top 250 blocked (403); saved cohort is historical, not verified current.",
   "saved_cohort_unique_shows": 250,
   "eligible_title_types": {
-    "tvSeries": 1154,
-    "tvMiniSeries": 215
+    "tvSeries": 1159,
+    "tvMiniSeries": 214
   },
   "eligible_without_linked_episodes": 0,
   "eligible_without_rated_episodes": 0,
   "datasets": {
     "title.basics": {
-      "sha256": "e0088eeaaced6a53af0278ac7b10eb235eca4e37ea0237ea0da2076050b8b28b",
+      "sha256": "7d46c2423b8c7dc9f072b40303b92634a48046e9a66b8e1ddb895e880440d040",
       "headers": {
         "Content-Type": "binary/octet-stream",
-        "Content-Length": "232569897",
+        "Content-Length": "232946785",
         "Connection": "close",
         "Accept-Ranges": "bytes",
-        "Date": "Mon, 21 Dec 2026 08:31:30 GMT",
+        "Date": "Sun, 27 Dec 2026 23:11:13 GMT",
         "Server": "AmazonS3",
-        "Last-Modified": "Mon, 21 Dec 2026 00:46:32 GMT",
-        "ETag": "\"da53329b2c607198d4ff7e7251bcc09a-28\"",
-        "x-amz-meta-run-date": "2026-12-20",
+        "Last-Modified": "Sun, 27 Dec 2026 12:41:11 GMT",
+        "ETag": "\"7f45bed49a38503cd4854b7af2660165-28\"",
+        "x-amz-meta-run-date": "2026-12-27",
         "x-amz-server-side-encryption": "AES256",
         "X-Cache": "Hit from cloudfront",
-        "Via": "1.1 5af791ca18a6e9426e143453d0fd1ce8.cloudfront.net (CloudFront)",
-        "X-Amz-Cf-Pop": "ATL59-P17",
-        "X-Amz-Cf-Id": "EJ6hLoRss83M-p40WJWZD2nTSu9LszaYzQChJiIZh2Y20SBx5zNBxA==",
-        "Age": "37409"
+        "Via": "1.1 e3b74c5ea6f5a7e36b663b57ddd24d84.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "IAD61-P13",
+        "X-Amz-Cf-Id": "8ijP2vvCX5Dk2WxjOK8rU8wV6VLDhmya02YcQhzhktCO1JKJRJ60eA==",
+        "Age": "74899"
       }
     },
     "title.episode": {
-      "sha256": "50bc4d8743768619f466261e336bca87193364253849ebb02ba5630d358a02e6",
+      "sha256": "c9cea3cba1a833a2b8a7df971c1e144b932cb9ead913b987e4cd1fcf18e1397a",
       "headers": {
         "Content-Type": "binary/octet-stream",
-        "Content-Length": "56014578",
+        "Content-Length": "56109789",
         "Connection": "close",
-        "Accept-Ranges": "bytes",
-        "Date": "Sun, 20 Dec 2026 23:35:27 GMT",
         "Server": "AmazonS3",
-        "Last-Modified": "Sun, 20 Dec 2026 13:01:30 GMT",
-        "ETag": "\"06f8a1326d45a7dac1c8b3c78cbc2668-7\"",
-        "x-amz-meta-run-date": "2026-12-20",
+        "Date": "Mon, 28 Dec 2026 10:00:04 GMT",
+        "Last-Modified": "Mon, 28 Dec 2026 00:33:46 GMT",
+        "ETag": "\"db23e4b420bda4198054f15f9bb1dc52-7\"",
         "x-amz-server-side-encryption": "AES256",
+        "x-amz-meta-run-date": "2026-12-27",
+        "Accept-Ranges": "bytes",
         "X-Cache": "Hit from cloudfront",
-        "Via": "1.1 58c4b22ac16c422f215823031e608962.cloudfront.net (CloudFront)",
-        "X-Amz-Cf-Pop": "ATL59-P17",
-        "X-Amz-Cf-Id": "v2XZnTJPUK4LGHzwb4TLIXe9e3nFagIwzamXsTMpkDewnFNkCZCg2Q==",
-        "Age": "69572"
+        "Via": "1.1 5c9fa559bf1fa84bffe57960993209fe.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "IAD61-P13",
+        "X-Amz-Cf-Id": "U-GmoE4491LpWYpO4irQywvYrurBpm9Hg5CAx7CKYmMRMy0wiAasvA==",
+        "Age": "35969"
       }
     },
     "title.ratings": {
-      "sha256": "7d7a108ff397f97eca411f049b36d6146952bc4fd95db7c490f9a3f31dcd6bf5",
+      "sha256": "ebce98b89a204e34f2c1932bce3eb61f936886fd885549126836d11b0eaebac2",
       "headers": {
         "Content-Type": "binary/octet-stream",
-        "Content-Length": "8822349",
+        "Content-Length": "8837595",
         "Connection": "close",
-        "Server": "AmazonS3",
-        "Date": "Mon, 21 Dec 2026 09:00:01 GMT",
-        "Last-Modified": "Mon, 21 Dec 2026 00:47:29 GMT",
-        "ETag": "\"cdb84f19dd38d964283a7bbcebf941c5-2\"",
-        "x-amz-server-side-encryption": "AES256",
-        "x-amz-meta-run-date": "2026-12-20",
         "Accept-Ranges": "bytes",
+        "Date": "Mon, 28 Dec 2026 08:00:00 GMT",
+        "Server": "AmazonS3",
+        "Last-Modified": "Mon, 28 Dec 2026 00:34:28 GMT",
+        "ETag": "\"96330480ce44fc9d93e2e27957c6e0f7-2\"",
+        "x-amz-meta-run-date": "2026-12-27",
+        "x-amz-server-side-encryption": "AES256",
         "X-Cache": "Hit from cloudfront",
-        "Via": "1.1 92db291b063026c34ebf1ccb6eb80ee8.cloudfront.net (CloudFront)",
-        "X-Amz-Cf-Pop": "ATL59-P17",
-        "X-Amz-Cf-Id": "Z3zFX1RNfWHzZz_OtZYrfQZ0tdjmuyujqag8JRDS80-HfSWKAPXqJA==",
-        "Age": "35699"
+        "Via": "1.1 9065c4ad35bae1168d1fb00ce27ee2ec.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "IAD61-P13",
+        "X-Amz-Cf-Id": "cx49CnYWWbRdcmVi4zpJ384SVqRnZMXA0ucJ75Xbo2jOXEO8UW7y6Q==",
+        "Age": "43172"
       }
     }
   }
