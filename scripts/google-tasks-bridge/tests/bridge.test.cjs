@@ -54,3 +54,23 @@ test('invalid dates, times, unsupported actions, blank create are rejected witho
 test('failed API mutations are not reported as successful',()=>{const {run}=harness({createError:true});assert.throws(()=>run('CREATE',{title:'test'}),/API error/)});
 test('formula-like strings are escaped before writing task snapshots',()=>{const {context}=harness();assert.equal(context.cellText_('=IMPORTXML("x")'),"'=IMPORTXML(\"x\")");assert.equal(context.cellText_('Plain title'),'Plain title')});
 test('manifest preserves only the existing Tasks advanced service and V8',()=>{const m=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/appsscript.json'),'utf8'));assert.deepEqual(m.dependencies.enabledAdvancedServices,[{userSymbol:'Tasks',version:'v1',serviceId:'tasks'}]);assert.equal(m.runtimeVersion,'V8')});
+test('Deployment fingerprints ignore JSON key order and line ending differences',()=>{
+  const d=require('../deploy.cjs');
+  const a={'Code.js':'const x = 1;\r\n','appsscript.json':'{"runtimeVersion":"V8","timeZone":"UTC"}'};
+  const b={'Code.js':'const x = 1;\n','appsscript.json':'{"timeZone":"UTC","runtimeVersion":"V8"}'};
+  assert.equal(d.fingerprint(a),d.fingerprint(b));assert.equal(d.sameManifest(a,b),true);
+});
+test('Deployment refuses drift unless bound to an explicit reviewed baseline',()=>{
+  const {allowedBaseline}=require('../deploy.cjs');
+  assert.equal(allowedBaseline('live','target',null,null),false);
+  assert.equal(allowedBaseline('target','target',null,null),true);
+  assert.equal(allowedBaseline('live','target','live',null),true);
+  assert.equal(allowedBaseline('live','target',null,{live:'live',target:'target'}),true);
+  assert.equal(allowedBaseline('live','target2',null,{live:'live',target:'target'}),false);
+});
+test('Deployment refuses extra files or manifest changes',()=>{
+  const d=require('../deploy.cjs');const files=d.readSource();
+  assert.equal(d.inventory(files),true);
+  assert.equal(d.inventory({...files,'Unknown.js':'function x(){}'}),false);
+  assert.equal(d.sameManifest(files,{...files,'appsscript.json':'{"runtimeVersion":"V8"}'}),false);
+});
