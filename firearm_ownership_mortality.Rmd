@@ -154,6 +154,156 @@ knitr::kable(comparison, digits = 1, row.names = FALSE,
 ```
 
 
+## US firearm sales and deaths over time
+
+How closely do annual US firearm purchases and firearm deaths move together?
+The chart below compares **estimated firearm sales** (bars, left axis) with
+**firearm deaths** (line, right axis) for every complete calendar year from
+1999 through 2025. Both axes start at zero but have independent units;
+the apparent overlap depends on their scales.
+
+```{r us-annual-setup, include=FALSE}
+us_annual <- read.csv("analysis/firearm-ownership-mortality/us_annual.csv",
+                      stringsAsFactors = FALSE)
+stopifnot(identical(as.integer(us_annual$year), 1999:2025),
+          all(us_annual$estimated_sales > 0),
+          all(us_annual$firearm_deaths > 0),
+          all(us_annual$population > 0))
+sales_peak <- us_annual[which.max(us_annual$estimated_sales), ]
+deaths_peak <- us_annual[which.max(us_annual$firearm_deaths), ]
+latest_us <- tail(us_annual, 1)
+us_sales_color <- "#287A87"
+us_death_color <- "#B91C1C"
+us_year_breaks <- c(seq(1999, 2023, 4), 2025)
+```
+
+```{r us-sales-deaths-overlay, fig.alt="Annual bars for estimated US firearm sales and a red line for US firearm deaths, 1999 to 2025. Sales peak in 2020 and deaths peak in 2021; the two series have distinct axes and units."}
+# Express deaths on an independently labeled secondary axis:
+# 5 million sales and 10,000 deaths are one major tick interval.
+deaths_per_axis_unit <- 2000
+ggplot2::ggplot(us_annual, ggplot2::aes(x = year)) +
+  ggplot2::geom_col(ggplot2::aes(y = estimated_sales / 1e6),
+                    fill = us_sales_color, width = 0.78, alpha = 0.82) +
+  ggplot2::geom_line(ggplot2::aes(y = firearm_deaths / deaths_per_axis_unit),
+                     color = us_death_color, linewidth = 1.2) +
+  ggplot2::geom_point(ggplot2::aes(y = firearm_deaths / deaths_per_axis_unit),
+                      color = us_death_color, size = 1.7) +
+  ggplot2::scale_x_continuous(breaks = us_year_breaks) +
+  ggplot2::scale_y_continuous(
+    name = "Estimated firearm sales (millions)",
+    breaks = seq(0, 25, 5),
+    limits = c(0, 26),
+    expand = ggplot2::expansion(mult = c(0, 0.02)),
+    sec.axis = ggplot2::sec_axis(
+      ~ . * deaths_per_axis_unit, name = "Firearm deaths (people)",
+      breaks = seq(0, 50000, 10000),
+      labels = scales::label_comma()
+    )
+  ) +
+  ggplot2::labs(x = NULL, caption = paste(
+    "Bars: NICS-based estimated sales; red line: CDC firearm deaths.",
+    "Different units; vertical intersections have no statistical meaning."
+  )) +
+  ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme(
+    panel.grid.minor = ggplot2::element_blank(),
+    axis.title.y.left = ggplot2::element_text(color = us_sales_color),
+    axis.text.y.left = ggplot2::element_text(color = us_sales_color),
+    axis.title.y.right = ggplot2::element_text(color = us_death_color),
+    axis.text.y.right = ggplot2::element_text(color = us_death_color),
+    plot.caption = ggplot2::element_text(hjust = 0, size = 9),
+    plot.margin = ggplot2::margin(10, 16, 10, 10)
+  )
+```
+
+Estimated firearm sales reached a peak of
+**`r sprintf("%.1f", sales_peak$estimated_sales / 1e6)` million in
+`r sales_peak$year`**, while firearm deaths peaked at
+**`r format(deaths_peak$firearm_deaths, big.mark = ",", scientific = FALSE)`
+in `r deaths_peak$year`**. In `r latest_us$year`, the estimates were
+`r sprintf("%.1f", latest_us$estimated_sales / 1e6)` million sales and
+`r format(latest_us$firearm_deaths, big.mark = ",", scientific = FALSE)`
+firearm deaths. These are national annual totals, not incident-level data.
+
+### Population-adjusted trends
+
+To account for population growth and compare changes without a dual
+axis, divide both series by the annual US population and index each
+rate to its own 1999 value (1999 = 100). An index of 150 means the
+rate is 50% above its baseline, not 150 events per 100,000.
+
+```{r us-indexed-trend, fig.alt="Population-adjusted US estimated firearm sales and firearm deaths, indexed to 1999 equals 100. Both increased overall, but their changes from year to year differ."}
+us_index <- rbind(
+  data.frame(year = us_annual$year, series = "Estimated sales",
+             index = 100 * us_annual$estimated_sales_per_100k /
+               us_annual$estimated_sales_per_100k[1]),
+  data.frame(year = us_annual$year, series = "Firearm deaths",
+             index = 100 * us_annual$firearm_deaths_per_100k /
+               us_annual$firearm_deaths_per_100k[1])
+)
+ggplot2::ggplot(us_index, ggplot2::aes(year, index, color = series)) +
+  ggplot2::geom_hline(yintercept = 100, color = "#94A3B8", linetype = "dashed") +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_color_manual(values = c("Estimated sales" = us_sales_color,
+                                         "Firearm deaths" = us_death_color)) +
+  ggplot2::scale_x_continuous(breaks = us_year_breaks) +
+  ggplot2::labs(x = NULL, y = "Per-capita rate index (1999 = 100)", color = NULL) +
+  ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme(legend.position = "top", panel.grid.minor = ggplot2::element_blank())
+```
+
+```{r us-annual-correlation}
+sales_rate <- us_annual$estimated_sales_per_100k
+death_rate <- us_annual$firearm_deaths_per_100k
+us_trend_summary <- data.frame(
+  Comparison = c("Annual counts", "Annual rates per 100,000 residents",
+                 "Year-to-year changes in rates"),
+  Years = c(nrow(us_annual), nrow(us_annual), nrow(us_annual) - 1),
+  Pearson = c(cor(us_annual$estimated_sales, us_annual$firearm_deaths),
+              cor(sales_rate, death_rate),
+              cor(diff(sales_rate), diff(death_rate)))
+)
+knitr::kable(us_trend_summary, digits = 2, row.names = FALSE,
+             col.names = c("Comparison", "N", "Pearson r"))
+```
+
+The annual levels are positively correlated. The year-to-year changes
+are a more stringent descriptive comparison because long-run trends
+and population growth can inflate correlations in levels. These are
+not independent observations, and neither the correlations nor the
+one-year gap between peaks establishes causation. Annual transactions
+are a flow, not the total stock of firearms in circulation. Existing
+firearms, changes in reporting, economic conditions, firearm access,
+policy, and other shared factors may all matter.
+
+### US time-series sources
+
+- **Estimated firearm sales:** [FBI NICS background-check data](https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/nics/),
+  parsed by the [Data Liberation Project](https://github.com/data-liberation-project/nics-firearm-background-checks).
+  Following the historical sales-estimation method documented by that
+  project (Brauer and The New York Times), sum 1.1 times handgun and long-gun
+  checks plus twice multiple-gun checks, excluding California multiple
+  checks. Use the 50 states and DC; exclude territories, permit checks,
+  redemptions, other firearm categories, and separately identified private
+  sales. Round the estimate to a whole firearm. There is no comprehensive
+  national count of actual gun sales: some checks lead to no transaction,
+  some to multiple purchases, and some transfers occur without checks.
+  Changing check requirements also affect comparability.
+- **Deaths:** CDC/NCHS [Deaths: Final Data for 2019, Table I-26](https://www.cdc.gov/nchs/data/nvsr/nvsr70/nvsr70-08-tables-508.pdf)
+  (1999-2018) and the [CDC Mapping Injury, Overdose, and Violence national dataset](https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-National/t6u2-f84c)
+  (2019-2025, annual firearm deaths). Both sources agree for 2019.
+  Counts include firearm suicides, homicides, accidental deaths,
+  undetermined intent and legal intervention, unlike the narrower WHO
+  definition used in the cross-country section. The 2025 dashboard count
+  is from its December 7, 2026 analysis; subsequent revisions are possible.
+- **Population:** [World Bank US population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US).
+  Both rates use the same annual population denominator; rates are crude,
+  not age-standardized.
+
+Download the [US annual dataset](analysis/firearm-ownership-mortality/us_annual.csv)
+and [source manifest](analysis/firearm-ownership-mortality/us_annual_sources.json).
+The full calendar year 2026 is not yet available in both series.
+
 ## Same-year evidence: deaths by cause and all-method homicide
 
 The original GBD analysis pairs 2016 mortality with 2017 firearm

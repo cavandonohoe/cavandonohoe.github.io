@@ -79,3 +79,37 @@ OLS models with HC3 confidence intervals (log GDP per capita, urban share,
 working-age share; Gini as sensitivity). The new mortality rates are crude
 rather than age-standardized. The analysis remains ecological and
 cross-sectional; the estimates are not causal effects.
+
+## US annual estimated firearm sales and mortality (1999-2025)
+
+`prepare_us_annual.py` produces `us_annual.csv` and
+`us_annual_sources.json` (input URLs and SHA-256 checksums). Run:
+
+```sh
+python analysis/firearm-ownership-mortality/prepare_us_annual.py
+# Or reuse a directory containing the source downloads:
+python analysis/firearm-ownership-mortality/prepare_us_annual.py --cache /tmp/us-firearm-sources
+```
+
+Requires Python 3 and Poppler's pdftotext. Inputs:
+
+- FBI NICS state/month/type counts via the
+  [Data Liberation Project](https://github.com/data-liberation-project/nics-firearm-background-checks).
+  The 50 states and DC must have all 12 months for each year. The historical
+  Brauer/NYT formula documented in that repository approximates sales as
+  1.1 times handgun and long-gun checks plus 2 times multiple-gun checks
+  (excluding California multiple checks due to inconsistent reporting).
+  Exclude other categories, territories, and separate private-sale checks;
+  these are estimated transactions, not a census of firearm sales or holdings.
+- [CDC/NCHS NVSR 70(8), Table I-26](https://www.cdc.gov/nchs/data/nvsr/nvsr70/nvsr70-08-tables-508.pdf)
+  PDF page 88, total both-sexes firearm injury deaths (1999-2018).
+- [CDC national injury dashboard](https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-National/t6u2-f84c),
+  API annual FA_Deaths counts (2019-2025). Validate the common 2019 count
+  against Table I-26. The dashboard may be revised; the manifest and annual
+  data-as-of field document the source snapshot.
+- [World Bank US total population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US)
+  provides a consistent denominator for both crude rates.
+
+Both the count overlay and the 1999-indexed per-capita plot use complete
+years only. Correlations compare counts, rates, and rate first differences;
+none establish causality. 2026 is excluded because it is incomplete.
