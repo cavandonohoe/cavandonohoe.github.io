@@ -1,0 +1,60 @@
+name: Deploy Apps Script
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Confirm update of live Apps Script (HEAD)'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: google-tasks-bridge-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: apps-script-production
+    defaults:
+      run:
+        working-directory: scripts/google-tasks-bridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run tests before touching production
+        run: node --test tests/*.test.cjs
+      - name: Install pinned official clasp CLI
+        run: npm install --global @google/clasp@3.5.0
+      - name: Prepare ephemeral credentials and config
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          APPS_SCRIPT_ID: ${{ vars.APPS_SCRIPT_ID }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$CLASPRC_JSON" || -z "$APPS_SCRIPT_ID" ]]; then
+            echo 'Deployment is not configured. Add the protected environment credentials and project ID first.'
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
+          node -e 'JSON.parse(require("fs").readFileSync(process.env.HOME + "/.clasprc.json", "utf8"))'
+          node -e 'require("fs").writeFileSync(".clasp.json", JSON.stringify({scriptId:process.env.APPS_SCRIPT_ID,rootDir:"src"}))'
+      - name: Refuse to overwrite unexpected remote files
+        run: |
+          set -euo pipefail
+          BACKUP="$(mktemp -d)"
+          trap 'rm -rf "$BACKUP"' EXIT
+          node -e 'let cfg=JSON.parse(require("fs").readFileSync(".clasp.json","utf8")); delete cfg.rootDir; require("fs").writeFileSync(process.argv[1],JSON.stringify(cfg))' "$BACKUP/.clasp.json"
+          (cd "$BACKUP" && clasp pull)
+          # Google Apps Script returns server source as .js or .gs.
+          node -e 'const fs=require("fs"); const files=fs.readdirSync(process.argv[1]).filter(f=>!f.startsWith(".")).map(f=>f.replace(/\.gs$|\.js$/,".server")).sort(); if(JSON.stringify(files)!==JSON.stringify(["Code.server","appsscript.json"]))throw Error("Unexpected remote file inventory; pull and review before deploying.");' "$BACKUP"
+      - name: Update live script HEAD
+        run: clasp push --force
+      - name: Clean up credentials
+        if: always()
+        run: rm -f "$HOME/.clasprc.json" .clasp.json
