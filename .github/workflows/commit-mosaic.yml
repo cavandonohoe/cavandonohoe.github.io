@@ -1,0 +1,36 @@
+name: Refresh commit SHA mosaic
+on:
+  schedule:
+    - cron: '23 16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+
+# Per-workflow group: never cancels another workflow's pending run.
+# Cross-workflow push races are handled by push_generated_changes.sh.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  mosaic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Draw mosaic from commits across public repos
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/build_commit_mosaic.py
+          --repository-override "$GITHUB_REPOSITORY=$GITHUB_WORKSPACE"
+      - name: Commit and safely push mosaic
+        id: push
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          scripts/push_generated_changes.sh
+          'Refresh commit SHA mosaic'
+          'python3 scripts/build_commit_mosaic.py --repository-override "$GITHUB_REPOSITORY=$GITHUB_WORKSPACE"'
+          images/readme/commit-mosaic.svg
