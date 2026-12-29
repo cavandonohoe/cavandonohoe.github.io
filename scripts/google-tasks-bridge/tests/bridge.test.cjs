@@ -82,9 +82,9 @@ test('UPDATE can clear a due date by sending the task without it',()=>{
   run('UPDATE',{id:'task-1',due:'__CLEAR__'});
   assert.equal(writes(calls)[0][0],'update');assert.equal('due' in store.get('list').get('task-1'),false);
 });
-test('COMPLETE sets only completed status; UNCOMPLETE reopens',()=>{
+test('COMPLETE sets only completed status; REOPEN reopens',()=>{
   const {run,calls}=harness();run('COMPLETE',{id:'task-1'});deq(calls[0][1],{status:'completed'});
-  run('UNCOMPLETE',{id:'task-1'});deq(calls[1][1],{status:'needsAction'});
+  run('REOPEN',{id:'task-1'});deq(calls[1][1],{status:'needsAction'});
 });
 test('DELETE requires an exact existing ID and rejects extra fields',()=>{
   const {run,calls,store}=harness();

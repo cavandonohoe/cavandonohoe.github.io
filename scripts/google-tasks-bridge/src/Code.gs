@@ -279,7 +279,7 @@ function executeCommand_(row, ctx) {
     return {listId, message:'Completed tasks cleared (hidden) from the list.'};
   }
 
-  const known = ['UPDATE','COMPLETE','UNCOMPLETE','SKIP','DELETE','MOVE'];
+  const known = ['UPDATE','COMPLETE','REOPEN','SKIP','DELETE','MOVE'];
   if (!known.includes(action)) throw new Error('Unsupported action: ' + action);
   needTask();
   const rule = findRule_(ctx, f.task);
@@ -336,7 +336,7 @@ function executeCommand_(row, ctx) {
     }
   }
 
-  if (action === 'UNCOMPLETE') {
+  if (action === 'REOPEN') {
     only(['task','list']);
     const task = Tasks.Tasks.patch({status:'needsAction'}, listId, f.task);
     if (!task || task.status !== 'needsAction') throw new Error('Reopen not confirmed; verify before retrying.');

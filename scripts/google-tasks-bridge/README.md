@@ -33,7 +33,7 @@ on an existing task, a blank `list` is looked up from the Tasks tab.
 | CREATE | title, due_date, notes, list, parent, previous, repeat | New task. `parent` makes it a subtask; `previous` places it after that sibling. |
 | UPDATE | task_id, title, due_date, notes, list, repeat | Changes only the filled fields. `__CLEAR__` clears notes, due_date, or repeat. |
 | COMPLETE | task_id, list | Marks done. On a repeating task, also creates the next occurrence. |
-| UNCOMPLETE | task_id, list | Marks a completed task not done again. |
+| REOPEN | task_id, list | Marks a completed task not done again. |
 | SKIP | task_id, list | Repeating tasks only: creates the next occurrence, deletes this one. |
 | DELETE | task_id, list | Deletes the task (and stops its repeat). Refuses assigned or missing tasks. |
 | MOVE | task_id, list, parent, previous | Reorders, nests/un-nests, or moves to another list (`list` is the destination; blank `parent` means top level). |
