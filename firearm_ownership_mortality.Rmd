@@ -9,26 +9,21 @@ output:
       after_body: include_footer.html
     toc: true
     toc_depth: 2
+    code_folding: hide
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
                      fig.width = 9, fig.height = 5.5, out.width = "100%")
-firearms <- read.csv("analysis/firearm-ownership-mortality/data.csv",
-                     stringsAsFactors = FALSE)
-stopifnot(nrow(firearms) == 195L, !anyDuplicated(firearms$code),
-          !anyNA(firearms), all(firearms$guns_per_100 >= 0),
-          all(firearms$deaths_per_100k >= 0),
-          sum(firearms$oecd_2017) == 35L)
-usa <- subset(firearms, code == "USA")
-stopifnot(nrow(usa) == 1L, usa$guns_per_100 == 120.5,
-          usa$deaths_per_100k == 10.6)
-oecd <- subset(firearms, oecd_2017 == 1)
 without_usa <- function(d) subset(d, code != "USA")
 r <- function(d, method = "pearson") {
   cor(d$guns_per_100, d$deaths_per_100k, method = method)
 }
 fmt <- function(x) sprintf("%.2f", x)
+long_date <- function(x) {
+  d <- as.Date(x)
+  paste0(format(d, "%B "), as.integer(format(d, "%d")), format(d, ", %Y"))
+}
 
 plot_countries <- function(d, labels,
                            y_label = "Firearm deaths per 100,000 residents (2016)") {
@@ -74,6 +69,172 @@ plot_countries <- function(d, labels,
                    ),
                    plot.margin = ggplot2::margin(10, 16, 10, 10))
 }
+```
+
+Every number on this page is pulled from its original source when the page
+builds: PDFs are parsed with pdftools, and APIs and CSV files are read
+directly from their URLs. Click **Show** next to any chunk (or **Code** at
+the top right to open them all) to see the source URL and how each value is
+extracted. If a source cannot be reached, the page
+falls back to a copy of the same raw file kept in the repository, and the
+[source log](#source-log) at the end says which was used.
+
+```{r fetch-helper, echo=TRUE}
+# Every input is fetched from its source URL when the page renders. If a
+# fetch or parse fails (network, site change, rate limit), the page uses
+# the copy committed under raw/ instead. FIREARM_OFFLINE=1 skips the network;
+# FIREARM_REFRESH_RAW=1 replaces the committed copies with fresh downloads.
+fa_dir <- "analysis/firearm-ownership-mortality"
+raw_dir <- file.path(fa_dir, "raw")
+manifest_path <- file.path(raw_dir, "manifest.csv")
+snapshot <- read.csv(manifest_path, stringsAsFactors = FALSE)
+go_live <- !identical(Sys.getenv("FIREARM_OFFLINE"), "1")
+refresh_raw <- identical(Sys.getenv("FIREARM_REFRESH_RAW"), "1")
+source_log <- NULL
+fetched <- new.env()
+sha256_file <- function(path) as.character(openssl::sha256(file(path)))
+
+from_source <- function(name, url, parse) {
+  cached <- file.path(raw_dir, name)
+  used <- NULL
+  if (!is.null(fetched[[name]])) {
+    used <- list(value = parse(fetched[[name]]), path = fetched[[name]])
+  } else if (go_live) {
+    live <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+    used <- tryCatch({
+      httr2::request(url) |>
+        httr2::req_user_agent("Research data fetch/1.0") |>
+        httr2::req_timeout(120) |>
+        httr2::req_retry(max_tries = 2) |>
+        httr2::req_perform(path = live)
+      value <- parse(live)
+      fetched[[name]] <- live
+      list(value = value, path = live)
+    }, error = function(e) {
+      message("Live fetch failed for ", name, ": ", conditionMessage(e))
+      NULL
+    })
+  }
+  if (is.null(used)) {
+    stopifnot(file.exists(cached))
+    used <- list(value = parse(cached), path = cached)
+  }
+  sha <- sha256_file(used$path)
+  snap_sha <- snapshot$sha256[snapshot$file == name]
+  status <- if (used$path == cached) {
+    "committed copy"
+  } else if (isTRUE(sha == snap_sha)) {
+    "live, same as committed copy"
+  } else {
+    "live, changed since committed copy"
+  }
+  if (refresh_raw && used$path != cached) {
+    file.copy(used$path, cached, overwrite = TRUE)
+  }
+  if (name %in% source_log$file) return(used$value)
+  source_log <<- rbind(source_log, data.frame(
+    file = name, url = url, status = status, sha256 = sha,
+    stringsAsFactors = FALSE
+  ))
+  used$value
+}
+```
+
+```{r country-data, echo=TRUE}
+# Split a PDF text line into fields wherever there are 2+ spaces.
+fields <- function(line) strsplit(trimws(line), "\\s{2,}")[[1]]
+pdf_lines <- function(path, pages = NULL) {
+  text <- pdftools::pdf_text(path)
+  if (!is.null(pages)) text <- text[pages]
+  unlist(strsplit(text, "\n", fixed = TRUE))
+}
+
+# Small Arms Survey 2017 annex: one row per location with code, population,
+# total civilian firearms and firearms per 100 residents.
+parse_sas <- function(path) {
+  lines <- pdf_lines(path)
+  lines <- lines[grepl("^\\s*[A-Z]{3}\\s{2,}", lines)]
+  pattern <- "([0-9,]+)\\s{2,}([0-9,]+|-)\\s{2,}([0-9]+\\.[0-9])\\s{2,}[123]\\s{2,}"
+  hit <- regmatches(lines, regexec(pattern, lines))
+  stopifnot(all(lengths(hit) == 4))
+  number <- function(x) as.numeric(gsub(",", "", sub("^-$", "0", x)))
+  out <- data.frame(
+    code = vapply(lines, function(x) fields(x)[1], ""),
+    population = number(vapply(hit, `[`, "", 2)),
+    guns = number(vapply(hit, `[`, "", 3)),
+    guns_per_100 = as.numeric(vapply(hit, `[`, "", 4)),
+    row.names = NULL
+  )
+  stopifnot(!anyDuplicated(out$code))
+  # The UK appears as England and Wales, Scotland and Northern Ireland.
+  uk <- subset(out, code %in% c("ENG", "SCO", "NIR"))
+  stopifnot(nrow(uk) == 3)
+  rbind(out, data.frame(code = "GBR", population = sum(uk$population),
+                        guns = sum(uk$guns),
+                        guns_per_100 = round(100 * sum(uk$guns) / sum(uk$population), 1)))
+}
+
+# JAMA 2018 (GBD 2016), Figures 1-8: the fifth column of each country row is
+# the 2016 age-standardized firearm death rate per 100,000.
+parse_gbd <- function(path) {
+  text <- pdftools::pdf_text(path)
+  pages <- grep("Figure [1-8]\\. Number of Firearm Deaths", text)
+  rows <- list()
+  for (page in text[pages]) {
+    lines <- strsplit(page, "\n", fixed = TRUE)[[1]]
+    for (i in seq_along(lines)) {
+      parts <- fields(lines[i])
+      if (length(parts) < 7 || !grepl("^[0-9]+\\.[0-9]$", parts[5]) ||
+            !grepl("^[0-9][0-9 .]*$", parts[2])) {
+        next
+      }
+      name <- parts[1]
+      if (!grepl("\\([A-Z]{3}\\)", name) && i < length(lines)) {
+        following <- fields(lines[i + 1])[1]
+        if (grepl("\\([A-Z]{3}\\)", following)) name <- paste(name, following)
+      }
+      code <- regmatches(name, regexpr("(?<=\\()[A-Z]{3}(?=\\))", name, perl = TRUE))
+      if (length(code) == 0) next
+      rows[[length(rows) + 1]] <- data.frame(
+        code = code, country = sub(" \\(.*$", "", name),
+        deaths_per_100k = as.numeric(parts[5])
+      )
+    }
+  }
+  out <- do.call(rbind, rows)
+  stopifnot(nrow(out) == 195L, !anyDuplicated(out$code))
+  out
+}
+
+sas <- from_source(
+  "sas-civilian-firearms-annex-2017.pdf",
+  paste0("https://www.smallarmssurvey.org/sites/default/files/resources/",
+         "SAS-BP-Civilian-held-firearms-annexe.pdf"),
+  parse_sas
+)
+gbd <- from_source(
+  "jama-gbd-2016-firearm-mortality.pdf",
+  paste0("https://ntc-legacy-assets.s3.amazonaws.com/document_dev/2018/09/02/",
+         "jama_Naghavi_2018_oi_180081_1535921122756_13028291_ver1.0.pdf"),
+  parse_gbd
+)
+# OECD members at the end of 2017 (official accession dates, oecd.org).
+oecd_2017 <- strsplit(paste(
+  "AUS AUT BEL CAN CHL CZE DNK EST FIN FRA DEU GRC HUN ISL IRL ISR ITA JPN",
+  "KOR LVA LUX MEX NLD NZL NOR POL PRT SVK SVN ESP SWE CHE TUR GBR USA"
+), " ")[[1]]
+stopifnot(length(oecd_2017) == 35, all(gbd$code %in% sas$code))
+firearms <- merge(gbd, sas[, c("code", "guns_per_100")], by = "code")
+firearms$oecd_2017 <- as.integer(firearms$code %in% oecd_2017)
+firearms <- firearms[order(firearms$code),
+                     c("code", "country", "guns_per_100", "deaths_per_100k", "oecd_2017")]
+rownames(firearms) <- NULL
+write.csv(firearms, file.path(fa_dir, "data.csv"), row.names = FALSE)
+stopifnot(nrow(firearms) == 195L, !anyNA(firearms), all(firearms$guns_per_100 >= 0),
+          all(firearms$deaths_per_100k >= 0), sum(firearms$oecd_2017) == 35L)
+usa <- subset(firearms, code == "USA")
+stopifnot(nrow(usa) == 1L, usa$guns_per_100 == 120.5, usa$deaths_per_100k == 10.6)
+oecd <- subset(firearms, oecd_2017 == 1)
 ```
 
 Is higher gun ownership associated with more gun deaths? In the original
@@ -162,9 +323,102 @@ The chart below compares **estimated firearm sales** (bars, left axis) with
 1999 through 2025. Both axes start at zero but have independent units;
 the apparent overlap depends on their scales.
 
+```{r us-annual-data, echo=TRUE}
+us_years <- 1999:2025
+territories <- c("American Samoa", "Guam", "Mariana Islands", "Puerto Rico",
+                 "Virgin Islands")
+
+# FBI NICS checks by state and month (Data Liberation Project parse).
+# Brauer/NYT sales estimate: 1.1 x (handgun + long gun) + 2 x multiple,
+# leaving out California multiple checks, which are reported inconsistently.
+nics <- from_source(
+  "nics-firearm-background-checks.csv",
+  paste0("https://raw.githubusercontent.com/data-liberation-project/",
+         "nics-firearm-background-checks/main/data/nics-firearm-background-checks.csv"),
+  function(path) {
+    d <- read.csv(path, stringsAsFactors = FALSE)
+    d$year <- as.integer(substr(d$month, 1, 4))
+    d <- d[d$year %in% us_years & !d$state %in% territories, ]
+    stopifnot(!anyDuplicated(d[, c("month", "state")]),
+              all(table(d$month) == 51), length(unique(d$month)) == 12 * length(us_years),
+              "District of Columbia" %in% d$state,
+              !anyNA(d[, c("handgun", "long_gun", "multiple")]),
+              min(d[, c("handgun", "long_gun", "multiple")]) >= 0)
+    d$multiple_ex_ca <- ifelse(d$state == "California", 0, d$multiple)
+    stats::aggregate(cbind(handgun, long_gun, multiple_ex_ca) ~ year, data = d, FUN = sum)
+  }
+)
+nics$estimated_sales <- (11 * (nics$handgun + nics$long_gun) + 20 * nics$multiple_ex_ca +
+                           5) %/% 10
+
+# NVSR 70(8), Table I-26 (PDF page 88): total firearm deaths, 1999-2019.
+nvsr_2019_url <- "https://www.cdc.gov/nchs/data/nvsr/nvsr70/nvsr70-08-tables-508.pdf"
+deaths_old <- from_source("nvsr70-08-tables-2019.pdf", nvsr_2019_url, function(path) {
+  page <- pdftools::pdf_text(path)[88]
+  stopifnot(grepl("Table I.26\\.", page), grepl("injury by firearms", page))
+  hit <- regmatches(page, gregexpr("(?m)^\\s*\\d{4}[. ]+\\d{1,3}(,\\d{3})+", page, perl = TRUE))
+  hit <- trimws(hit[[1]])
+  year <- as.integer(substr(hit, 1, 4))
+  count <- as.integer(gsub("[^0-9]", "", sub("^\\d{4}[. ]+", "", hit)))
+  d <- unique(data.frame(year, count))
+  stopifnot(!anyDuplicated(d$year), setequal(d$year, 1999:2019))
+  d
+})
+
+# CDC Mapping Injury, Overdose, and Violence (national), annual counts.
+cdc_national <- from_source(
+  "cdc-injury-national.json",
+  "https://data.cdc.gov/resource/t6u2-f84c.json?$limit=1000&$where=type%3D%27year%27",
+  function(path) {
+    d <- jsonlite::fromJSON(path)
+    d <- d[d$geoid == "USA" & d$type == "year", ]
+    d$year <- as.integer(substr(d$period, 1, 4))
+    d$count <- as.integer(d$count)
+    d$data_as_of <- substr(d$data_as_of, 1, 10)
+    d <- d[d$year %in% 2019:max(us_years), c("year", "intent", "count", "data_as_of")]
+    stopifnot(!anyDuplicated(d[, c("year", "intent")]))
+    d
+  }
+)
+cdc_fa <- subset(cdc_national, intent == "FA_Deaths")
+stopifnot(setequal(cdc_fa$year, 2019:2025),
+          deaths_old$count[deaths_old$year == 2019] == cdc_fa$count[cdc_fa$year == 2019])
+
+us_pop <- from_source(
+  "wb-us-population-1999-2025.json",
+  paste0("https://api.worldbank.org/v2/country/USA/indicator/SP.POP.TOTL?",
+         "date=1999:2025&format=json&per_page=100"),
+  function(path) {
+    d <- jsonlite::fromJSON(path)[[2]]
+    d <- d[!is.na(d$value), ]
+    stopifnot(setequal(as.integer(d$date), us_years), all(d$value > 0))
+    data.frame(year = as.integer(d$date), population = d$value)
+  }
+)
+
+deaths <- rbind(
+  data.frame(subset(deaths_old, year < 2019), mortality_source = "CDC NVSR Table I-26",
+             cdc_data_as_of = ""),
+  data.frame(year = cdc_fa$year, count = cdc_fa$count,
+             mortality_source = "CDC national injury dashboard",
+             cdc_data_as_of = cdc_fa$data_as_of)
+)
+us_annual <- merge(merge(nics, deaths, by = "year"), us_pop, by = "year")
+us_annual <- us_annual[order(us_annual$year), ]
+us_annual <- data.frame(
+  year = us_annual$year, handgun_checks = us_annual$handgun,
+  long_gun_checks = us_annual$long_gun, multiple_checks_ex_ca = us_annual$multiple_ex_ca,
+  estimated_sales = us_annual$estimated_sales, firearm_deaths = us_annual$count,
+  population = us_annual$population,
+  estimated_sales_per_100k = round(1e5 * us_annual$estimated_sales / us_annual$population, 6),
+  firearm_deaths_per_100k = round(1e5 * us_annual$count / us_annual$population, 6),
+  mortality_source = us_annual$mortality_source, cdc_data_as_of = us_annual$cdc_data_as_of
+)
+stopifnot(identical(us_annual$year, us_years))
+write.csv(us_annual, file.path(fa_dir, "us_annual.csv"), row.names = FALSE)
+```
+
 ```{r us-annual-setup, include=FALSE}
-us_annual <- read.csv("analysis/firearm-ownership-mortality/us_annual.csv",
-                      stringsAsFactors = FALSE)
 stopifnot(identical(as.integer(us_annual$year), 1999:2025),
           all(us_annual$estimated_sales > 0),
           all(us_annual$firearm_deaths > 0),
@@ -295,14 +549,14 @@ policy, and other shared factors may all matter.
   Counts include firearm suicides, homicides, accidental deaths,
   undetermined intent and legal intervention, unlike the narrower WHO
   definition used in the cross-country section. The 2025 dashboard count
-  is from its December 7, 2026 analysis; subsequent revisions are possible.
+  is from its `r long_date(latest_us$cdc_data_as_of)`
+  analysis; subsequent revisions are possible.
 - **Population:** [World Bank US population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US).
   Both rates use the same annual population denominator; rates are crude,
   not age-standardized.
 
-Download the [US annual dataset](analysis/firearm-ownership-mortality/us_annual.csv)
-and [source manifest](analysis/firearm-ownership-mortality/us_annual_sources.json).
-The full calendar year 2026 is not yet available in both series.
+The code above writes the [US annual dataset](analysis/firearm-ownership-mortality/us_annual.csv)
+each time the page builds. The full calendar year 2026 is not yet available in both series.
 
 ## US firearm deaths by intent
 
@@ -310,9 +564,91 @@ The totals above combine very different kinds of death. Most US firearm
 deaths are **suicides**, not homicides, and that has been true in every
 year since 1999. The chart splits the same annual CDC totals by intent.
 
+```{r us-intent-data, echo=TRUE}
+intent_keys <- c("Suicide" = "suicide", "Homicide" = "homicide",
+                 "Unintentional" = "unintentional", "Undetermined" = "undetermined",
+                 "Legal intervention/war" = "legal_intervention")
+
+# NCHS Injury Mortality: United States, firearm deaths by intent, 1999-2016.
+intent_1999 <- from_source(
+  "nchs-injury-mortality-firearm.json",
+  paste0("https://data.cdc.gov/resource/nt65-c7a7.json?$limit=5000&",
+         "injury_mechanism=Firearm&sex=Both%20sexes&age_years=All%20Ages&race=All%20races"),
+  function(path) {
+    d <- jsonlite::fromJSON(path)
+    d$key <- ifelse(d$injury_intent == "All Intentions", "total",
+                    intent_keys[d$injury_intent])
+    stopifnot(!anyNA(d$key), !anyDuplicated(d[, c("year", "key")]))
+    w <- stats::reshape(data.frame(year = as.integer(d$year), key = d$key,
+                                   deaths = as.integer(d$deaths)),
+                        idvar = "year", timevar = "key", direction = "wide")
+    names(w) <- sub("^deaths\\.", "", names(w))
+    stopifnot(setequal(w$year, 1999:2016),
+              all(rowSums(w[, intent_keys]) == w$total))
+    w[order(w$year), c("year", "total", intent_keys)]
+  }
+)
+
+# NVSR injury deaths by mechanism and intent: the "Firearm" row and the five
+# intent rows under it. Returns counts (first number after the ICD codes).
+parse_nvsr_firearm <- function(page_number, year) {
+  function(path) {
+    page <- pdftools::pdf_text(path)[page_number]
+    stopifnot(grepl("mechanism and intent of death", page), grepl(year, page))
+    lines <- strsplit(page, "\n", fixed = TRUE)[[1]]
+    start <- grep("^\\s*Firearm[ .].*U01\\.4", lines)
+    stopifnot(length(start) == 1)
+    count <- function(line) {
+      as.integer(gsub(",", "", sub(".*\\)\\s+([0-9,]+)\\s+[0-9]+\\.[0-9].*$", "\\1", line)))
+    }
+    labels <- trimws(sub("^\\s*([A-Za-z/ ]+?)[ .]*\\(.*$", "\\1", lines[start + 1:5]))
+    stopifnot(setequal(labels, names(intent_keys)))
+    out <- data.frame(year = year, total = count(lines[start]))
+    out[unname(intent_keys[labels])] <- as.list(vapply(lines[start + 1:5], count, 1L))
+    stopifnot(sum(out[intent_keys]) == out$total)
+    out[, c("year", "total", intent_keys)]
+  }
+}
+intent_2017 <- rbind(
+  from_source("nvsr68-09-final-2017.pdf",
+              "https://www.cdc.gov/nchs/data/nvsr/nvsr68/nvsr68_09-508.pdf",
+              parse_nvsr_firearm(51, 2017)),
+  from_source("nvsr69-13-final-2018.pdf",
+              "https://www.cdc.gov/nchs/data/nvsr/nvsr69/nvsr69-13-508.pdf",
+              parse_nvsr_firearm(57, 2018)),
+  from_source("nvsr70-08-tables-2019.pdf", nvsr_2019_url, parse_nvsr_firearm(54, 2019))
+)
+
+# 2020 onward: CDC dashboard firearm total, suicide and homicide.
+dash <- stats::reshape(
+  subset(cdc_national, intent %in% c("FA_Deaths", "FA_Suicide", "FA_Homicide"),
+         c("year", "intent", "count")),
+  idvar = "year", timevar = "intent", direction = "wide"
+)
+dash <- data.frame(year = dash$year, total = dash$count.FA_Deaths,
+                   suicide = dash$count.FA_Suicide, homicide = dash$count.FA_Homicide)
+check_2019 <- subset(intent_2017, year == 2019)
+stopifnot(all(unlist(subset(dash, year == 2019)[c("total", "suicide", "homicide")]) ==
+                unlist(check_2019[c("total", "suicide", "homicide")])))
+
+us_intent <- rbind(intent_1999, intent_2017)
+dash_later <- subset(dash, year >= 2020)
+for (k in c("unintentional", "undetermined", "legal_intervention")) dash_later[[k]] <- NA
+us_intent <- rbind(us_intent, dash_later[, names(us_intent)])
+us_intent <- us_intent[order(us_intent$year), ]
+us_intent$other <- us_intent$total - us_intent$suicide - us_intent$homicide
+us_intent$source <- ifelse(us_intent$year <= 2016, "NCHS Injury Mortality: United States",
+                           ifelse(us_intent$year <= 2019, "CDC/NCHS NVSR final death data",
+                                  "CDC national injury dashboard"))
+us_intent$year <- as.integer(us_intent$year)
+stopifnot(identical(us_intent$year, us_years), all(us_intent$other >= 0))
+rownames(us_intent) <- NULL
+us_intent <- us_intent[, c("year", "total", "suicide", "homicide", "other",
+                           "unintentional", "undetermined", "legal_intervention", "source")]
+write.csv(us_intent, file.path(fa_dir, "us_firearm_intent.csv"), row.names = FALSE, na = "")
+```
+
 ```{r us-intent-setup, include=FALSE}
-us_intent <- read.csv("analysis/firearm-ownership-mortality/us_firearm_intent.csv",
-                      stringsAsFactors = FALSE)
 stopifnot(identical(as.integer(us_intent$year), us_annual$year),
           identical(as.numeric(us_intent$total), as.numeric(us_annual$firearm_deaths)),
           all(us_intent$suicide + us_intent$homicide + us_intent$other ==
@@ -393,9 +729,9 @@ over the period.
 Firearm homicide follows the NCHS definition (X93-X95 plus U01.4,
 terrorism by firearm); legal intervention (Y35.0) is counted separately, and
 undetermined intent (Y22-Y24) is not reassigned. Every year's total matches
-the series in the previous section. Download the
+the series in the previous section. The code writes the
 [intent dataset](analysis/firearm-ownership-mortality/us_firearm_intent.csv)
-and [source manifest](analysis/firearm-ownership-mortality/intent_states_sources.json).
+on each build.
 
 ## Do other methods make up the difference? A state check
 
@@ -406,9 +742,76 @@ logic applies to homicide. This section checks that across the 50 states
 and DC, pooling 2022-2024 to steady the small-state rates. It does not use
 an ownership measure (see the note at the end of this section).
 
+```{r state-data, echo=TRUE}
+state_years <- 2022:2024
+
+# CDC Mapping Injury, Overdose, and Violence (state of residence), annual.
+cdc_state <- from_source(
+  "cdc-injury-state-2022-2024.json",
+  paste0("https://data.cdc.gov/resource/fpsi-y8tj.json?$limit=50000&$where=",
+         "period%20in%20%28%272022%27%2C%272023%27%2C%272024%27%29"),
+  function(path) {
+    d <- jsonlite::fromJSON(path)
+    d <- d[d$intent != "Drug_OD", ]
+    # Suppressed cells ("1-9") would make pooled counts inexact.
+    stopifnot(nrow(d) == 51 * 5 * length(state_years), all(d$period %in% state_years),
+              !anyDuplicated(d[, c("geoid", "intent", "period")]),
+              all(grepl("^[0-9]+$", d$count_sup)), length(unique(d$data_as_of)) == 1)
+    data.frame(fips = d$geoid, state = d$name, intent = d$intent,
+               year = as.integer(d$period), count = as.integer(d$count_sup),
+               rate = as.numeric(d$rate), data_as_of = substr(d$data_as_of, 1, 10))
+  }
+)
+
+# Census Vintage 2024 state population estimates (July 1 of each year).
+census_pop <- from_source(
+  "census-nst-est2024-alldata.csv",
+  paste0("https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/",
+         "state/totals/NST-EST2024-ALLDATA.csv"),
+  function(path) {
+    d <- read.csv(path, colClasses = "character", fileEncoding = "latin1")
+    d <- d[d$SUMLEV == "040" & d$STATE != "72", ]
+    stopifnot(nrow(d) == 51)
+    out <- do.call(rbind, lapply(state_years, function(y) {
+      data.frame(fips = d$STATE, year = y, population = as.numeric(d[[paste0("POPESTIMATE", y)]]))
+    }))
+    out
+  }
+)
+
+cdc_state <- merge(cdc_state, census_pop, by = c("fips", "year"))
+stopifnot(nrow(cdc_state) == 51 * 5 * length(state_years))
+# CDC's published crude rates use an earlier population vintage; Census
+# Vintage 2024 should agree within a few percent where counts are not tiny.
+big <- subset(cdc_state, count >= 20)
+rate_gap <- max(abs(1e5 * big$count / big$population / big$rate - 1))
+stopifnot(rate_gap < 0.05)
+
+pooled <- stats::aggregate(count ~ fips + state + intent, data = cdc_state, FUN = sum)
+pooled <- stats::reshape(pooled, idvar = c("fips", "state"), timevar = "intent",
+                         direction = "wide")
+person_years <- stats::aggregate(population ~ fips, data = census_pop, FUN = sum)
+states <- merge(pooled, person_years, by = "fips")
+states <- data.frame(
+  fips = states$fips, state = states$state, person_years = states$population,
+  firearm_deaths = states$count.FA_Deaths,
+  firearm_suicide = states$count.FA_Suicide,
+  nonfirearm_suicide = states$count.All_Suicide - states$count.FA_Suicide,
+  firearm_homicide = states$count.FA_Homicide,
+  nonfirearm_homicide = states$count.All_Homicide - states$count.FA_Homicide
+)
+states$firearm_suicide_per_100k <- 1e5 * states$firearm_suicide / states$person_years
+states$nonfirearm_suicide_per_100k <- 1e5 * states$nonfirearm_suicide / states$person_years
+states$firearm_homicide_per_100k <- 1e5 * states$firearm_homicide / states$person_years
+states$nonfirearm_homicide_per_100k <- 1e5 * states$nonfirearm_homicide / states$person_years
+states <- states[order(states$fips), ]
+rownames(states) <- NULL
+stopifnot(nrow(states) == 51, min(states[, 5:8]) >= 0)
+state_data_as_of <- unique(cdc_state$data_as_of)
+write.csv(states, file.path(fa_dir, "state_suicide_homicide.csv"), row.names = FALSE)
+```
+
 ```{r state-setup, include=FALSE}
-states <- read.csv("analysis/firearm-ownership-mortality/state_suicide_homicide.csv",
-                   stringsAsFactors = FALSE, colClasses = c(fips = "character"))
 stopifnot(nrow(states) == 51L, !anyDuplicated(states$fips),
           !anyNA(states[, -(1:2)]), all(states$person_years > 0))
 states$total_suicide_per_100k <- states$firearm_suicide_per_100k +
@@ -509,13 +912,15 @@ correlations are harder to interpret than ownership-suicide ones.
 
 - **Deaths:** [CDC Mapping Injury, Overdose, and Violence state dataset](https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-State/fpsi-y8tj)
   (by state of residence), annual All_Suicide, FA_Suicide, All_Homicide and
-  FA_Homicide counts for 2022, 2023 and 2024, analysis dated June 22, 2026.
+  FA_Homicide counts for 2022, 2023 and 2024, analysis dated
+  `r long_date(state_data_as_of)`.
   Other-method deaths are the all-method count minus the firearm count. No
   cell in these three years is suppressed, so the pooled counts are exact.
 - **Population:** [Census Bureau Vintage 2024 state estimates](https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv),
   summed over the three years. CDC's own published rates use an earlier
-  population vintage and differ by up to about 4% in a few fast-growing
-  states, which does not change the picture.
+  population vintage and differ by up to
+  `r sprintf("%.0f%%", 100 * rate_gap)` in a few fast-growing states, which
+  does not change the picture.
 - Rates are crude, not age-adjusted, and each state counts once regardless
   of size. This is ecological: it says nothing about any individual.
 - **Why no ownership axis:** the natural comparison is state household gun
@@ -524,9 +929,8 @@ correlations are harder to interpret than ownership-suicide ones.
   copied from a secondary source. Firearm suicide share is a common proxy
   for ownership, but using it against suicide would be circular.
 
-Download the [state dataset](analysis/firearm-ownership-mortality/state_suicide_homicide.csv);
-sources and checksums are in the same
-[manifest](analysis/firearm-ownership-mortality/intent_states_sources.json).
+The code writes the [state dataset](analysis/firearm-ownership-mortality/state_suicide_homicide.csv)
+on each build.
 
 ## Same-year evidence: deaths by cause and all-method homicide
 
@@ -538,9 +942,160 @@ Data). The US is highlighted in every scatterplot. These new rates are
 crude (not age-standardized); compare associations rather than pooling the
 rates across sources.
 
+```{r expanded-data, echo=TRUE}
+codes <- firearms$code
+owid <- "https://ourworldindata.org/grapher/"
+owid_query <- "?v=1&csvType=full&useColumnShortNames=false"
+who <- paste0("https://cdn.who.int/media/docs/default-source/",
+              "world-health-data-platform/mortality-raw-data/")
+
+# Our World in Data (UNODC) homicide rates per 100,000 for 2017.
+parse_owid <- function(path) {
+  d <- read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
+  value <- grep("^Homicide rate", names(d), value = TRUE)
+  stopifnot(length(value) == 1)
+  d <- d[d$Year == 2017 & d$Code %in% codes & !is.na(d[[value]]), ]
+  stopifnot(!anyDuplicated(d$Code))
+  data.frame(code = d$Code, rate = d[[value]],
+             region = d[["World region according to OWID"]])
+}
+unodc_all <- from_source("owid-homicide-rate-unodc.csv",
+                         paste0(owid, "homicide-rate-unodc.csv", owid_query),
+                         parse_owid)
+unodc_gun <- from_source("owid-homicide-rates-from-firearms.csv",
+                         paste0(owid, "homicide-rates-from-firearms.csv", owid_query),
+                         parse_owid)
+
+# World Bank World Development Indicators, 2017 values by country.
+wdi_codes <- c(gdp_ppp = "NY.GDP.PCAP.PP.KD", gini = "SI.POV.GINI",
+               urban_pct = "SP.URB.TOTL.IN.ZS", working_age_pct = "SP.POP.1564.TO.ZS",
+               wb_population = "SP.POP.TOTL")
+parse_wdi <- function(path) {
+  d <- jsonlite::fromJSON(path)
+  stopifnot(d[[1]]$pages == 1)
+  d <- d[[2]]
+  d <- d[d$date == "2017" & d$countryiso3code %in% codes & !is.na(d$value), ]
+  stopifnot(!anyDuplicated(d$countryiso3code))
+  stats::setNames(d$value, d$countryiso3code)
+}
+wdi <- lapply(wdi_codes, function(indicator) {
+  from_source(paste0("wb-", indicator, "-2017.json"),
+              paste0("https://api.worldbank.org/v2/country/all/indicator/", indicator,
+                     "?date=2017&format=json&per_page=500"),
+              parse_wdi)
+})
+
+# WHO Mortality Database: national area codes mapped to ISO alpha-3 for the
+# matched locations. UK national total (4308), never its constituent regions.
+who_iso <- strsplit(strsplit(paste(
+  "1125:EGY 1250:LBY 1300:MUS 1430:ZAF 1520:TUN 2010:ATG 2020:ARG 2045:BLZ",
+  "2050:BMU 2070:BRA 2090:CAN 2120:CHL 2130:COL 2140:CRI 2150:CUB 2160:DMA",
+  "2170:DOM 2180:ECU 2190:SLV 2230:GRD 2250:GTM 2260:GUY 2290:JAM 2310:MEX",
+  "2340:NIC 2350:PAN 2360:PRY 2370:PER 2380:PRI 2385:KNA 2400:LCA 2420:VCT",
+  "2440:TTO 2450:USA 2455:VIR 2460:URY 3030:BRN 3080:CYP 3130:IRN 3150:ISR",
+  "3160:JPN 3170:JOR 3190:KWT 3236:MYS 3255:MDV 3260:MNG 3285:OMN 3300:PHL",
+  "3320:QAT 3325:KOR 3350:SGP 3380:THA 3400:TUR 4007:ARM 4010:AUT 4020:BEL",
+  "4025:BIH 4030:BGR 4038:HRV 4045:CZE 4050:DNK 4055:EST 4070:FIN 4080:FRA",
+  "4084:GEO 4085:DEU 4140:GRC 4150:HUN 4160:ISL 4170:IRL 4180:ITA 4182:KAZ",
+  "4184:KGZ 4186:LVA 4188:LTU 4190:LUX 4195:MKD 4200:MLT 4207:MNE 4210:NLD",
+  "4230:POL 4240:PRT 4260:MDA 4270:ROU 4273:SRB 4274:SVK 4276:SVN 4280:ESP",
+  "4290:SWE 4300:CHE 4301:TJK 4308:GBR 4335:UZB 5020:AUS 5150:NZL 5198:SLB"
+), " ")[[1]], ":")
+who_iso <- stats::setNames(vapply(who_iso, `[`, "", 2), vapply(who_iso, `[`, "", 1))
+
+read_who <- function(path, columns) {
+  inner <- utils::unzip(path, list = TRUE)$Name
+  stopifnot(length(inner) == 1)
+  readr::read_csv(unz(path, inner), col_types = readr::cols(.default = "c"),
+                  col_select = dplyr::all_of(columns), progress = FALSE)
+}
+# Admin1 and SubDiv blank = national report; Sex 1/2 = male/female.
+national_2017 <- function(d) {
+  d[d$Year == "2017" & is.na(d$Admin1) & is.na(d$SubDiv) &
+      d$Country %in% names(who_iso), ]
+}
+who_names <- from_source(
+  "who-mort-country-codes.zip",
+  paste0(who, "mort_country_codes.zip?sfvrsn=800faac2_5&ua=1"),
+  function(path) read_who(path, c("country", "name"))
+)
+stopifnot(all(names(who_iso) %in% who_names$country))
+who_pop <- from_source(
+  "who-mort-pop.zip", paste0(who, "mort_pop.zip?sfvrsn=937039fc_26&ua=1"),
+  function(path) {
+    d <- national_2017(read_who(path, c("Country", "Admin1", "SubDiv", "Year",
+                                        "Sex", "Pop1")))
+    d <- d[d$Sex %in% c("1", "2") & !is.na(d$Pop1), ]
+    stopifnot(!anyDuplicated(d[, c("Country", "Sex")]))
+    d
+  }
+)
+# Detailed ICD-10 lists 103/104 only. Deaths1 is all ages.
+who_deaths <- from_source(
+  "who-morticd10-part5.zip",
+  paste0(who, "morticd10_part5.zip?sfvrsn=ad970d0b_34&ua=1"),
+  function(path) {
+    d <- national_2017(read_who(path, c("Country", "Admin1", "SubDiv", "Year",
+                                        "List", "Cause", "Sex", "Deaths1")))
+    d[d$List %in% c("103", "104"), ]
+  }
+)
+
+icd3 <- substr(who_deaths$Cause, 1, 3)
+who_deaths$outcome <- ifelse(icd3 >= "X72" & icd3 <= "X74", "firearm_suicide",
+                      ifelse(icd3 >= "X93" & icd3 <= "X95", "firearm_homicide",
+                      ifelse(icd3 >= "W32" & icd3 <= "W34", "firearm_unintentional",
+                             NA)))
+who_deaths$assault <- (icd3 >= "X85" & icd3 <= "X99") | (icd3 >= "Y00" & icd3 <= "Y09")
+counted <- who_deaths[!is.na(who_deaths$outcome) | who_deaths$assault, ]
+stopifnot(!anyDuplicated(counted[, c("Country", "Sex", "Cause")]),
+          !anyNA(counted$Deaths1))
+counted$Deaths1 <- as.numeric(counted$Deaths1)
+
+who_rows <- lapply(split(who_deaths, who_deaths$Country), function(d) {
+  code <- unname(who_iso[d$Country[1]])
+  pop <- wdi$wb_population[code]
+  if (!all(c("1", "2") %in% d$Sex) || is.na(pop)) return(NULL)
+  stopifnot(length(unique(d$List)) == 1)
+  ref <- who_pop[who_pop$Country == d$Country[1], ]
+  ref_pop <- if (setequal(ref$Sex, c("1", "2"))) sum(as.numeric(ref$Pop1)) else NA
+  # Screen out national reports whose WHO reference population is far from WDI.
+  if (!is.na(ref_pop) && (ref_pop / pop < 0.8 || ref_pop / pop > 1.2)) return(NULL)
+  c_rows <- counted[counted$Country == d$Country[1], ]
+  n <- function(x) sum(c_rows$Deaths1[!is.na(c_rows$outcome) & c_rows$outcome == x])
+  homicide <- sum(c_rows$Deaths1[c_rows$assault])
+  out <- c(firearm_homicide = n("firearm_homicide"),
+           firearm_suicide = n("firearm_suicide"),
+           firearm_unintentional = n("firearm_unintentional"), all_homicide = homicide)
+  out <- c(firearm_deaths = sum(out[1:3]), out,
+           other_homicide = homicide - out[["firearm_homicide"]])
+  stopifnot(out[["other_homicide"]] >= 0)
+  rates <- as.list(1e5 * out / pop)
+  names(rates) <- paste0("who_", names(rates))
+  data.frame(code = code, who_reference_population = ref_pop, rates)
+})
+who_rates <- do.call(rbind, who_rows)
+
+extra <- data.frame(code = codes)
+extra <- merge(extra, stats::setNames(unodc_all, c("code", "unodc_all_homicide", "region")),
+               all.x = TRUE)
+extra <- merge(extra, stats::setNames(unodc_gun[, 1:2], c("code", "unodc_firearm_homicide")),
+               all.x = TRUE)
+extra <- merge(extra, who_rates, all.x = TRUE)
+for (v in names(wdi)) extra[[v]] <- unname(wdi[[v]][extra$code])
+extra <- extra[order(extra$code), c(
+  "code", "region", "unodc_all_homicide", "unodc_firearm_homicide",
+  "who_reference_population", "who_firearm_deaths", "who_firearm_homicide",
+  "who_firearm_suicide", "who_firearm_unintentional", "who_all_homicide",
+  "who_other_homicide", names(wdi)
+)]
+rownames(extra) <- NULL
+stopifnot(all(c("USA") %in% unodc_all$code), "USA" %in% unodc_gun$code,
+          "USA" %in% who_rates$code)
+write.csv(extra, file.path(fa_dir, "expanded_data.csv"), row.names = FALSE, na = "")
+```
+
 ```{r expanded-setup, include=FALSE}
-extra <- read.csv("analysis/firearm-ownership-mortality/expanded_data.csv",
-                  stringsAsFactors = FALSE)
 stopifnot(!anyDuplicated(extra$code), setequal(extra$code, firearms$code))
 expanded <- merge(firearms, extra, by = "code", all.x = TRUE, sort = FALSE)
 outcomes <- c(
@@ -867,7 +1422,36 @@ health and data quality can affect cross-country comparisons. Neither the
 global weak correlation nor the OECD positive correlation settles what
 individual-level risks or policy effects would be.
 
-Download the [original paired dataset](analysis/firearm-ownership-mortality/data.csv),
-the [expanded dataset](analysis/firearm-ownership-mortality/expanded_data.csv),
-and [source URLs and SHA-256 checksums](analysis/firearm-ownership-mortality/expanded_sources.json). Source figures and the extraction script are documented
-in the [GitHub repository](https://github.com/cavandonohoe/cavandonohoe.github.io) under `analysis/firearm-ownership-mortality/`.
+The code on this page writes the [original paired dataset](analysis/firearm-ownership-mortality/data.csv)
+and the [expanded dataset](analysis/firearm-ownership-mortality/expanded_data.csv)
+on each build. They are outputs of the code, not inputs.
+
+## Source log {#source-log}
+
+Every input used for this build, whether it came from the live source or
+from the committed copy under
+[`raw/`](https://github.com/cavandonohoe/cavandonohoe.github.io/tree/main/analysis/firearm-ownership-mortality/raw),
+and its SHA-256 checksum. "Changed since committed copy" means the source
+has been revised since the copy was saved, so numbers on this page may
+differ slightly from an earlier build.
+
+```{r source-log}
+if (refresh_raw) {
+  # Refresh mode: record the new committed copies.
+  write.csv(data.frame(file = source_log$file, url = source_log$url,
+                       sha256 = source_log$sha256, retrieved = format(Sys.Date())),
+            manifest_path, row.names = FALSE)
+}
+source_table <- source_log
+source_table$file <- sprintf('<a href="%s">%s</a>', htmltools::htmlEscape(source_table$url),
+                             source_table$file)
+source_table$sha256 <- paste0("<code>", substr(source_table$sha256, 1, 16), "...</code>")
+knitr::kable(source_table[, c("file", "status", "sha256")], format = "html",
+             escape = FALSE, row.names = FALSE,
+             table.attr = 'class="table table-condensed"',
+             col.names = c("Source file (links to source URL)", "Used in this build",
+                           "SHA-256 (first 16)"))
+```
+
+Full checksums and retrieval dates for the committed copies are in
+[`raw/manifest.csv`](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/analysis/firearm-ownership-mortality/raw/manifest.csv).

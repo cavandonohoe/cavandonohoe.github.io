@@ -8,9 +8,9 @@ include:
   - analysis/annual-sp500-winner/results
   - analysis/firearm-ownership-mortality/data.csv
   - analysis/firearm-ownership-mortality/expanded_data.csv
-  - analysis/firearm-ownership-mortality/expanded_sources.json
   - analysis/firearm-ownership-mortality/us_annual.csv
-  - analysis/firearm-ownership-mortality/us_annual_sources.json
+  - analysis/firearm-ownership-mortality/us_firearm_intent.csv
+  - analysis/firearm-ownership-mortality/state_suicide_homicide.csv
 exclude:
   - tools
   - private
