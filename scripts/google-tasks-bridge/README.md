@@ -5,29 +5,94 @@ spreadsheet connector to queue Google Tasks changes. This repository contains
 **source code only**; the live spreadsheet, tasks, queue rows, task list IDs,
 OAuth credentials, and script properties must remain private.
 
-## Current production behavior (v1.1.0)
+## Behavior (v2.0.0)
 
-Supported commands: CREATE, UPDATE, COMPLETE, DELETE, SYNC. The worker checks
-one private spreadsheet every five minutes. Date-only tasks are visible in
-Google Calendar with Tasks enabled. Native times and recurring tasks are not
-supported by the standard Tasks REST API; do not simulate them with calendar
-events or repeated task creation without an explicit request.
+The worker checks one private spreadsheet every five minutes. Date-only tasks
+are visible in Google Calendar with Tasks enabled. The spreadsheet has these
+tabs:
+
+- **Queue**: commands to run (below).
+- **Tasks**: snapshot of open tasks in every list, with `list`, `list_id`,
+  `parent` (for subtasks), `position`, `notes`, `repeat` and `link` columns.
+- **Lists**: every task list, its ID, and which one is the default.
+- **Repeats**: one row per repeat rule (see Repeating tasks).
+- **Bridge**: version, state, last poll, last sync, last error.
 
 The queue has these columns:
 
-| request_id | action | task_id | title | due_date | notes | status | result | processed_utc |
-|---|---|---|---|---|---|---|---|---|
+| request_id | action | task_id | title | due_date | notes | status | result | processed_utc | list | parent | previous | repeat |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
-- Provide a unique request ID and set status to PENDING.
-- CREATE accepts title, optional YYYY-MM-DD date, and notes. Leave task_id blank.
-- UPDATE accepts the exact task ID and title, date, or notes, leaving other
-  fields blank to preserve them. Use __CLEAR__ to clear notes.
-- COMPLETE and DELETE require the precise task ID and blank replacement fields.
-  DELETE refuses assigned, missing, or already-deleted tasks; never submit it
-  based on title alone or without an explicit deletion request.
-- SYNC takes no task fields. It refreshes the active Tasks tab.
-- DONE indicates success; ERROR or PROCESSING requires reconciliation before
-  another attempt. Never replay an uncertain mutation blindly.
+Provide a unique request ID and set status to PENDING. Leave unused columns
+blank; a command that gets a column it does not use is rejected. `list` takes a
+list ID or an exact list title and defaults to the default list. For commands
+on an existing task, a blank `list` is looked up from the Tasks tab.
+
+| action | uses | what it does |
+|---|---|---|
+| CREATE | title, due_date, notes, list, parent, previous, repeat | New task. `parent` makes it a subtask; `previous` places it after that sibling. |
+| UPDATE | task_id, title, due_date, notes, list, repeat | Changes only the filled fields. `__CLEAR__` clears notes, due_date, or repeat. |
+| COMPLETE | task_id, list | Marks done. On a repeating task, also creates the next occurrence. |
+| UNCOMPLETE | task_id, list | Marks a completed task not done again. |
+| SKIP | task_id, list | Repeating tasks only: creates the next occurrence, deletes this one. |
+| DELETE | task_id, list | Deletes the task (and stops its repeat). Refuses assigned or missing tasks. |
+| MOVE | task_id, list, parent, previous | Reorders, nests/un-nests, or moves to another list (`list` is the destination; blank `parent` means top level). |
+| CLEAR_COMPLETED | list | Hides all completed tasks in the list, like "Delete all completed" in the app. |
+| CREATE_LIST | title | New list; its ID is written to the `list` column. |
+| RENAME_LIST | list, title | Renames a list. |
+| DELETE_LIST | list | Deletes a list **and all its tasks**. Needs the exact list ID; refuses the default list. |
+| SYNC | (none) | Refreshes the Tasks and Lists tabs. |
+
+DONE indicates success; ERROR or PROCESSING requires reconciliation before
+another attempt. Never replay an uncertain mutation blindly. Never submit
+DELETE or DELETE_LIST based on a title alone or without an explicit request.
+
+### Repeating tasks
+
+The Tasks REST API has no recurrence field (repeat settings made in the Tasks
+app are not visible to it), so the bridge runs repeats itself. A rule lives in
+the Repeats tab and follows one task at a time. When that task is completed,
+through COMPLETE or directly in the Tasks app or Calendar, the bridge creates
+the next occurrence with the same title and notes and moves the rule to it.
+Completions made in the app are picked up on the next poll.
+
+`repeat` takes a shortcut (`daily`, `weekdays`, `weekly`, `biweekly`,
+`monthly`, `yearly`) or an RRULE subset, which covers the Tasks app's repeat
+options:
+
+| Example | Meaning |
+|---|---|
+| `FREQ=DAILY;INTERVAL=3` | Every 3 days |
+| `FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,TH` | Every other week on Monday and Thursday |
+| `FREQ=MONTHLY;BYMONTHDAY=15` | The 15th of each month (`-1` is the last day) |
+| `FREQ=MONTHLY;BYDAY=2TU` | The second Tuesday of each month (`-1FR` is the last Friday) |
+| `FREQ=YEARLY` | Every year on the start date |
+| `...;COUNT=10` or `...;UNTIL=20271231` | Ends after 10 occurrences, or after that date |
+
+- The due date is the start date (today if blank). If it does not fall on the
+  schedule, it moves forward to the first date that does.
+- Monthly days past the end of a short month land on its last day; Feb 29
+  yearly lands on Feb 28.
+- A late completion skips missed dates: the next occurrence is the first
+  scheduled date after both the old due date and today.
+- UPDATE with a new due date re-anchors the series on that date. UPDATE with
+  a new `repeat` replaces the rule. `repeat=__CLEAR__` stops it.
+- DELETE (in the queue or the app) stops the series; SKIP keeps it going.
+- Subtasks cannot repeat.
+- A rule left in GENERATING means a next-occurrence write was interrupted.
+  Check Google Tasks, then fix the row's `task_id`, `current_due` and `state`
+  (ACTIVE) by hand. The bridge never retries it on its own.
+
+### Not supported by the Tasks API
+
+Times of day (the API stores the date only), starring, assigning to others,
+and native Tasks-app repeat rules. See Planned below.
+
+### Upgrading from v1
+
+Deploying v2 over the live v1 project needs no reinstall. On its next poll the
+worker appends the new Queue and Tasks columns, adds the Lists and Repeats
+tabs, and keeps the existing trigger, list ID and queue rows.
 
 Install this worker only on a new, private spreadsheet: paste src/Code.gs into
 a bound Apps Script project, enable the Google Tasks v1 advanced service, and
@@ -40,7 +105,8 @@ From this directory, run `node --test tests/*.test.cjs`. The tests mock the
 Google Tasks service; they do not touch a real account. CI also installs and
 runs the same pinned clasp CLI as production, without credentials, when the bridge
 or its deployment workflow changes. The deployed v1.1 create, update, complete and delete paths were
-also smoke-tested using a disposable task.
+also smoke-tested using a disposable task; v2 has not yet been smoke-tested
+against a live account.
 
 ## Controlled deployment
 
@@ -104,13 +170,12 @@ deployment identity with only the target project's edit privileges. Public
 source does not require public credentials. No credentials or IDs are provided
 in this repo.
 
-## Planned: native times and recurring tasks
+## Planned: native times and native recurrence
 
-Google's official [Tasks MCP server](https://developers.google.com/workspace/tasks/guides/configure-mcp-server)
-supports native scheduled times and recurrence. Apps Script requires a separate
-AI-agent OAuth client and the official OAuth2 library to access that server;
-its default OAuth token is insufficient. Use Tasks-only access, keep the
-credential and refresh token private, and verify the supported actions before
-enabling them. Keep the working REST bridge isolated until the new authorization
-and disposable-task tests succeed. Native recurrence cannot be added to an
-existing non-recurring task via update_task.
+The bridge's repeat rules are its own. Google's official [Tasks MCP server](https://developers.google.com/workspace/tasks/guides/configure-mcp-server)
+supports native scheduled times and recurrence that show up as repeating in
+the Tasks app. Apps Script requires a separate AI-agent OAuth client and the
+official OAuth2 library to access that server; its default OAuth token is
+insufficient. Use Tasks-only access, keep the credential and refresh token
+private, and verify the supported actions before enabling them. Native
+recurrence cannot be added to an existing non-recurring task via update_task.
