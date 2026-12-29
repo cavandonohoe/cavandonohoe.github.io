@@ -1,6 +1,54 @@
 {
-  "generated_at": "2026-12-27T20:53:52.399537+00:00",
+  "generated_at": "2026-12-29T00:43:52.967807+00:00",
   "events": [
+    {
+      "date": "2026-12-28",
+      "type": "merged_pr",
+      "title": "deps: bump @supabase/supabase-js from 2.120.1 to 2.121.0 in /movie-ranker in the npm-minor-patch group",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/444"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "merged_pr",
+      "title": "Version and test Google Tasks Apps Script bridge",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/441"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "merged_pr",
+      "title": "Reuse approved Apps Script deployment credential for Google Tasks",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/442"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "merged_pr",
+      "title": "Retry empty Spotify saved-episode responses safely",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/439"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "merged_pr",
+      "title": "Gun ownership, firearm deaths and all-method homicide: country-level analysis",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/447"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "merged_pr",
+      "title": "Fix Google Tasks clasp installation and test pin in CI",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/443"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "merged_pr",
+      "title": "Add yearly US firearm sales and firearm deaths overlay",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/448"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "merged_pr",
+      "title": "Add Loki to IMDb episode rating plots",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/440"
+    },
     {
       "date": "2026-12-27",
       "type": "merged_pr",
@@ -340,6 +388,25 @@
   ],
   "daily_summaries": [
     {
+      "date": "2026-12-28",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "2 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/c0b010923d85153b9b215a532fb26ff8ffc17019"
+        },
+        {
+          "emoji": "\ud83d\udcbb",
+          "text": "8 PRs merged"
+        },
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "Podcast + Spotify experience improved",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/439"
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "items": [
         {
@@ -538,16 +605,6 @@
           "emoji": "\ud83c\udfac",
           "text": "Movie & TV data refreshed",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/44427a4c17c653f8ebac034161ba3a18b8b932e6"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-14",
-      "items": [
-        {
-          "emoji": "\ud83c\udfac",
-          "text": "Movie & TV projects updated",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/393"
         }
       ]
     }
