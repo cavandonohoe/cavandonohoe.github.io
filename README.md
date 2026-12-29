@@ -188,7 +188,6 @@ manual is a click away on the Actions tab.
 - `year-in-review.yml` – daily current-year developer review, plus a Jan
   1 snapshot of the year that just ended.
 - `activity-art.yml` – daily 30-day commit activity SVG.
-- `commit-mosaic.yml` – daily commit SHA mosaic SVG for this README.
 - `lately.yml` – daily summary of the last 30 days of my commits
   (`data/lately.json`).
 - `personal-changelog.yml` – daily changelog of PRs merged in the last
@@ -277,18 +276,6 @@ above. Regenerated each time `README.Rmd` is knit.
 
 *1,860 commits from Dec 2020 to Dec 2026 (760 by me, 1,100 by scheduled
 bots), touching 4,170,290 lines in total.*
-
-### Commit SHA mosaic
-
-Every square is one commit I’ve made to any of my public repos. A
-commit’s SHA is a hex string, and its first six characters happen to be
-a valid color, so each commit gets painted its own color. Years run
-newest first, so the size of each block shows how much I committed that
-year. Bot commits and automated deploys are left out.
-`commit-mosaic.yml` redraws it daily.
-
-<img src="images/readme/commit-mosaic.svg" alt="Commit SHA mosaic: one square per commit across my
-public repos, colored by the first six hex characters of its SHA and grouped by year." />
 
 ## Setup and Local Development
 
