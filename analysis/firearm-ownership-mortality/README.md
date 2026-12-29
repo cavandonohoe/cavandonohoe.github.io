@@ -113,3 +113,45 @@ Requires Python 3 and Poppler's pdftotext. Inputs:
 Both the count overlay and the 1999-indexed per-capita plot use complete
 years only. Correlations compare counts, rates, and rate first differences;
 none establish causality. 2026 is excluded because it is incomplete.
+
+## US firearm deaths by intent and state method check
+
+`prepare_intent_states.py` produces `us_firearm_intent.csv`,
+`state_suicide_homicide.csv` and `intent_states_sources.json` (input URLs
+and SHA-256 checksums). Run:
+
+```sh
+python analysis/firearm-ownership-mortality/prepare_intent_states.py
+# Or reuse a directory containing the source downloads:
+python analysis/firearm-ownership-mortality/prepare_intent_states.py --cache /tmp/intent-sources
+```
+
+Requires Python 3 and Poppler's pdftotext. Inputs:
+
+- [NCHS Injury Mortality: United States](https://data.cdc.gov/NCHS/NCHS-Injury-Mortality-United-States/nt65-c7a7),
+  firearm deaths by intent for 1999-2016 (both sexes, all ages, all races).
+  Intents must sum to the all-intent total.
+- CDC/NCHS final death data, injury deaths by mechanism and intent, for
+  2017 ([NVSR 68(9)](https://www.cdc.gov/nchs/data/nvsr/nvsr68/nvsr68_09-508.pdf),
+  Table 11, PDF page 51), 2018 ([NVSR 69(13)](https://www.cdc.gov/nchs/data/nvsr/nvsr69/nvsr69-13-508.pdf),
+  Table 11, PDF page 57) and 2019 ([NVSR 70(8) tables](https://www.cdc.gov/nchs/data/nvsr/nvsr70/nvsr70-08-tables-508.pdf),
+  Table I-14, PDF page 54).
+- [CDC national injury dashboard](https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-National/t6u2-f84c)
+  for 2020-2025 firearm total, suicide and homicide. Its 2019 counts must
+  match Table I-14. The other intents are not split out, so `other` is the
+  total minus suicide and homicide; the detail columns are blank after 2019.
+  Every annual total matches `us_annual.csv`.
+- [CDC state injury dashboard](https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-State/fpsi-y8tj),
+  2022-2024 All_Suicide, FA_Suicide, All_Homicide and FA_Homicide counts by
+  state of residence (50 states and DC). No cell may be suppressed. Other
+  methods are all-method minus firearm.
+- [Census Vintage 2024 state population estimates](https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv),
+  summed over 2022-2024 as the denominator for pooled crude rates. The
+  script checks these reproduce CDC's published annual rates within 5%
+  (CDC uses an earlier population vintage).
+
+RAND's state household firearm ownership estimates would be the natural
+exposure for the state comparison, but rand.org returned HTTP 403 to
+automated requests when this was built, so the state section uses no
+ownership measure. All results are descriptive and ecological.
+

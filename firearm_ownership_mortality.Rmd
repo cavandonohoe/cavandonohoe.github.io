@@ -1,6 +1,6 @@
 ---
 title: "Gun Ownership vs. Gun Deaths"
-description: "Cross-country firearm ownership, gun mortality, suicide and all-method homicide, with the United States highlighted."
+description: "Cross-country firearm ownership, gun mortality, suicide and all-method homicide, with the United States highlighted, plus US deaths by intent and a state method check."
 lang: "en"
 output:
   html_document:
@@ -304,6 +304,230 @@ Download the [US annual dataset](analysis/firearm-ownership-mortality/us_annual.
 and [source manifest](analysis/firearm-ownership-mortality/us_annual_sources.json).
 The full calendar year 2026 is not yet available in both series.
 
+## US firearm deaths by intent
+
+The totals above combine very different kinds of death. Most US firearm
+deaths are **suicides**, not homicides, and that has been true in every
+year since 1999. The chart splits the same annual CDC totals by intent.
+
+```{r us-intent-setup, include=FALSE}
+us_intent <- read.csv("analysis/firearm-ownership-mortality/us_firearm_intent.csv",
+                      stringsAsFactors = FALSE)
+stopifnot(identical(as.integer(us_intent$year), us_annual$year),
+          identical(as.numeric(us_intent$total), as.numeric(us_annual$firearm_deaths)),
+          all(us_intent$suicide + us_intent$homicide + us_intent$other ==
+                us_intent$total),
+          all(us_intent$other >= 0))
+intent_detail <- subset(us_intent, year <= 2019)
+stopifnot(all(intent_detail$unintentional + intent_detail$undetermined +
+                intent_detail$legal_intervention == intent_detail$other))
+share <- function(x, d) 100 * x / d$total
+first_intent <- us_intent[1, ]
+last_intent <- tail(us_intent, 1)
+homicide_peak <- us_intent[which.max(us_intent$homicide), ]
+intent_colors <- c("Suicide" = "#1D4E89", "Homicide" = "#B91C1C",
+                   "Unintentional, undetermined, legal intervention" = "#94A3B8")
+```
+
+```{r us-intent-stack, fig.alt="Stacked annual bars of US firearm deaths by intent, 1999 to 2025. Suicides are the largest share every year and rise steadily; homicides jump in 2020 and 2021, then fall; the remaining intents are a thin band."}
+intent_long <- rbind(
+  data.frame(year = us_intent$year, intent = "Suicide", deaths = us_intent$suicide),
+  data.frame(year = us_intent$year, intent = "Homicide", deaths = us_intent$homicide),
+  data.frame(year = us_intent$year,
+             intent = "Unintentional, undetermined, legal intervention",
+             deaths = us_intent$other)
+)
+intent_long$intent <- factor(intent_long$intent, levels = rev(names(intent_colors)))
+ggplot2::ggplot(intent_long, ggplot2::aes(year, deaths / 1000, fill = intent)) +
+  ggplot2::geom_col(width = 0.8) +
+  ggplot2::scale_fill_manual(values = intent_colors, breaks = names(intent_colors)) +
+  ggplot2::scale_x_continuous(breaks = us_year_breaks) +
+  ggplot2::scale_y_continuous(breaks = seq(0, 50, 10),
+                              expand = ggplot2::expansion(mult = c(0, 0.03))) +
+  ggplot2::labs(x = NULL, y = "Firearm deaths (thousands)", fill = NULL,
+                caption = paste(
+                  "Source: CDC/NCHS death certificates (see sources below).",
+                  "Bars sum to the annual totals in the previous chart."
+                )) +
+  ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme(legend.position = "top", panel.grid.minor = ggplot2::element_blank(),
+                 plot.caption = ggplot2::element_text(hjust = 0, size = 9))
+```
+
+Suicides were **`r sprintf("%.0f%%", share(first_intent$suicide, first_intent))`
+of firearm deaths in `r first_intent$year`** and
+**`r sprintf("%.0f%%", share(last_intent$suicide, last_intent))` in
+`r last_intent$year`**. Firearm suicides rose in most years, from
+`r format(first_intent$suicide, big.mark = ",")` to
+`r format(last_intent$suicide, big.mark = ",")`. Firearm homicides moved
+more sharply: they peaked at
+`r format(homicide_peak$homicide, big.mark = ",")` in
+`r homicide_peak$year` and fell to
+`r format(last_intent$homicide, big.mark = ",")` in `r last_intent$year`.
+Most of the 2019-2021 jump in total firearm deaths was homicide, and the
+decline since 2021 is all homicide; firearm suicides kept rising. Unintentional shootings,
+undetermined intent and legal intervention (police shootings recorded on
+death certificates) together are a small slice each year.
+
+This matters for the rest of the page. A gun-death total is mostly a
+suicide measure in the US, so a correlation with "firearm deaths" can be
+driven by suicide even when it gets talked about as if it were about crime.
+Counts are not population-adjusted here; the US population grew
+`r sprintf("%.0f%%", 100 * (latest_us$population / us_annual$population[1] - 1))`
+over the period.
+
+### Intent sources
+
+- **1999-2016:** [NCHS Injury Mortality: United States](https://data.cdc.gov/NCHS/NCHS-Injury-Mortality-United-States/nt65-c7a7)
+  (data.cdc.gov), firearm mechanism, both sexes, all ages, all races.
+- **2017-2019:** CDC/NCHS final death data, injury deaths by mechanism and
+  intent: [NVSR 68(9)](https://www.cdc.gov/nchs/data/nvsr/nvsr68/nvsr68_09-508.pdf)
+  Table 11 (2017), [NVSR 69(13)](https://www.cdc.gov/nchs/data/nvsr/nvsr69/nvsr69-13-508.pdf)
+  Table 11 (2018), and [NVSR 70(8) tables](https://www.cdc.gov/nchs/data/nvsr/nvsr70/nvsr70-08-tables-508.pdf)
+  Table I-14 (2019).
+- **2020-2025:** [CDC Mapping Injury, Overdose, and Violence national dataset](https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-National/t6u2-f84c),
+  annual FA_Deaths, FA_Suicide and FA_Homicide. The dashboard does not split
+  out the remaining intents, so the gray band for these years is total minus
+  suicide minus homicide. Its 2019 counts match NVSR Table I-14 exactly.
+
+Firearm homicide follows the NCHS definition (X93-X95 plus U01.4,
+terrorism by firearm); legal intervention (Y35.0) is counted separately, and
+undetermined intent (Y22-Y24) is not reassigned. Every year's total matches
+the series in the previous section. Download the
+[intent dataset](analysis/firearm-ownership-mortality/us_firearm_intent.csv)
+and [source manifest](analysis/firearm-ownership-mortality/intent_states_sources.json).
+
+## Do other methods make up the difference? A state check
+
+If people who would have died by firearm simply used another method
+instead, states with a lot of firearm suicide should have *less* suicide by
+other methods, and total suicide would look similar everywhere. The same
+logic applies to homicide. This section checks that across the 50 states
+and DC, pooling 2022-2024 to steady the small-state rates. It does not use
+an ownership measure (see the note at the end of this section).
+
+```{r state-setup, include=FALSE}
+states <- read.csv("analysis/firearm-ownership-mortality/state_suicide_homicide.csv",
+                   stringsAsFactors = FALSE, colClasses = c(fips = "character"))
+stopifnot(nrow(states) == 51L, !anyDuplicated(states$fips),
+          !anyNA(states[, -(1:2)]), all(states$person_years > 0))
+states$total_suicide_per_100k <- states$firearm_suicide_per_100k +
+  states$nonfirearm_suicide_per_100k
+states$total_homicide_per_100k <- states$firearm_homicide_per_100k +
+  states$nonfirearm_homicide_per_100k
+state_r <- function(x, y, method = "pearson", d = states) {
+  cor(d[[x]], d[[y]], method = method)
+}
+plot_states <- function(x, y, x_label, y_label, color) {
+  ends <- states[order(states[[x]]), "state"]
+  labels <- c(head(ends, 3), tail(ends, 4), states$state[which.max(states[[y]])])
+  ggplot2::ggplot(states, ggplot2::aes(.data[[x]], .data[[y]])) +
+    ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+                         color = "#64748b", linetype = "dashed", linewidth = 0.7) +
+    ggplot2::geom_point(color = color, alpha = 0.75, size = 2.4) +
+    ggrepel::geom_text_repel(
+      data = subset(states, state %in% labels), ggplot2::aes(label = state),
+      color = "#334155", size = 3.3, seed = 2024, min.segment.length = 0
+    ) +
+    ggplot2::scale_x_continuous(limits = c(0, NA)) +
+    ggplot2::scale_y_continuous(limits = c(0, NA)) +
+    ggplot2::labs(
+      x = x_label, y = y_label,
+      subtitle = sprintf("n = %d | Pearson r = %s | Spearman rho = %s", nrow(states),
+                         fmt(state_r(x, y)), fmt(state_r(x, y, "spearman"))),
+      caption = "Crude rates, 2022-2024 pooled. Dashed line: unadjusted linear fit."
+    ) +
+    ggplot2::theme_minimal(base_size = 12) +
+    ggplot2::theme(panel.grid.minor = ggplot2::element_blank(),
+                   plot.subtitle = ggplot2::element_text(color = "#475569"),
+                   plot.caption = ggplot2::element_text(hjust = 0, color = "#475569",
+                                                        size = 9))
+}
+```
+
+```{r state-suicide, fig.alt="State scatterplot of firearm suicide rate against suicide by all other methods, 2022 to 2024. States with more firearm suicide do not have less suicide by other methods; the fit slopes slightly upward."}
+plot_states("firearm_suicide_per_100k", "nonfirearm_suicide_per_100k",
+            "Firearm suicides per 100,000 residents",
+            "Suicides by other methods per 100,000", "#1D4E89")
+```
+
+```{r state-homicide, fig.alt="State scatterplot of firearm homicide rate against homicide by all other methods, 2022 to 2024. The two rise together; DC and the highest firearm homicide states also have more non-firearm homicide."}
+plot_states("firearm_homicide_per_100k", "nonfirearm_homicide_per_100k",
+            "Firearm homicides per 100,000 residents",
+            "Homicides by other methods per 100,000", "#B91C1C")
+```
+
+```{r state-correlations}
+state_summary <- data.frame(
+  Comparison = c("Firearm vs other-method suicide", "Firearm vs total suicide",
+                 "Firearm vs other-method homicide", "Firearm vs total homicide"),
+  x = c("firearm_suicide_per_100k", "firearm_suicide_per_100k",
+        "firearm_homicide_per_100k", "firearm_homicide_per_100k"),
+  y = c("nonfirearm_suicide_per_100k", "total_suicide_per_100k",
+        "nonfirearm_homicide_per_100k", "total_homicide_per_100k")
+)
+state_summary$Pearson <- mapply(state_r, state_summary$x, state_summary$y)
+state_summary$Spearman <- mapply(state_r, state_summary$x, state_summary$y,
+                                 MoreArgs = list(method = "spearman"))
+state_summary$no_dc <- mapply(state_r, state_summary$x, state_summary$y,
+                              MoreArgs = list(d = subset(states, fips != "11")))
+suicide_range <- range(states$firearm_suicide_per_100k)
+other_suicide_range <- range(states$nonfirearm_suicide_per_100k)
+knitr::kable(state_summary[, c("Comparison", "Pearson", "Spearman", "no_dc")],
+             digits = 2, row.names = FALSE,
+             col.names = c("Comparison (51 jurisdictions)", "Pearson r",
+                           "Spearman rho", "Pearson r without DC"))
+```
+
+The "total" rows are partly built in, since the firearm rate is a piece of
+the total. They are there to show how much of the state-to-state variation
+in total suicide and homicide comes along with the firearm part.
+
+**Suicide.** Firearm suicide rates vary a lot by state, from about
+`r sprintf("%.0f", suicide_range[1])` to
+`r sprintf("%.0f", suicide_range[2])` per 100,000. Suicide by other methods
+varies much less (about `r sprintf("%.0f", other_suicide_range[1])` to
+`r sprintf("%.0f", other_suicide_range[2])`), and it is *not* lower where
+firearm suicide is high. So states with more firearm suicide have more
+suicide overall, and the total tracks the firearm part closely. That is the
+pattern you would expect if firearm access changes how many suicide attempts
+end in death, and it lines up with the individual-level studies cited below.
+It is not proof: states also differ in rurality, age structure, access to
+care and other things that can affect suicide by any method, and none of
+that is adjusted for here.
+
+**Homicide.** Firearm and other-method homicide rise together across
+states. That looks less like substitution and more like a shared driver:
+places with more violence overall have more of both. DC is an extreme
+point on both axes, but the correlation stays clearly positive without it.
+Firearm homicide
+differences between states are therefore heavily confounded by everything
+else that drives violence, which is one reason ownership-homicide
+correlations are harder to interpret than ownership-suicide ones.
+
+### State data notes
+
+- **Deaths:** [CDC Mapping Injury, Overdose, and Violence state dataset](https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-State/fpsi-y8tj)
+  (by state of residence), annual All_Suicide, FA_Suicide, All_Homicide and
+  FA_Homicide counts for 2022, 2023 and 2024, analysis dated June 22, 2026.
+  Other-method deaths are the all-method count minus the firearm count. No
+  cell in these three years is suppressed, so the pooled counts are exact.
+- **Population:** [Census Bureau Vintage 2024 state estimates](https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv),
+  summed over the three years. CDC's own published rates use an earlier
+  population vintage and differ by up to about 4% in a few fast-growing
+  states, which does not change the picture.
+- Rates are crude, not age-adjusted, and each state counts once regardless
+  of size. This is ecological: it says nothing about any individual.
+- **Why no ownership axis:** the natural comparison is state household gun
+  ownership (RAND's state-level estimates), but the RAND site refused
+  automated downloads when this was built, so it is left out rather than
+  copied from a secondary source. Firearm suicide share is a common proxy
+  for ownership, but using it against suicide would be circular.
+
+Download the [state dataset](analysis/firearm-ownership-mortality/state_suicide_homicide.csv);
+sources and checksums are in the same
+[manifest](analysis/firearm-ownership-mortality/intent_states_sources.json).
+
 ## Same-year evidence: deaths by cause and all-method homicide
 
 The original GBD analysis pairs 2016 mortality with 2017 firearm
@@ -572,6 +796,10 @@ knitr::kable(gini_compare, row.names = FALSE,
   increase in all-method homicide, so retain the independent all-method
   outcome. The WHO "other/unknown-method" remainder includes unspecified
   mechanism, not a clean non-firearm homicide measure.
+- **US detail:** About two thirds of recent US firearm deaths are suicides.
+  Across states, more firearm suicide is not offset by less suicide by other
+  methods, while firearm and other-method homicide rise together. Both are
+  descriptive state-level patterns, not estimates of what ownership causes.
 - These are country-level, cross-sectional associations. Reverse causality,
   confounding (e.g. organized violence, alcohol, laws and enforcement),
   model specification, population coverage and reporting quality remain
