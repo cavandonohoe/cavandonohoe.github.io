@@ -59,6 +59,8 @@ extend-exclude = [
   "**/*.dotx",
   "**/*.xlsx",
   "**/*.csv",
+  # Raw source downloads (zip, JSON) for the firearm page.
+  "analysis/firearm-ownership-mortality/raw/**",
   "**/*.kml",
   "**/*.rds",
   "**/*.gif",
