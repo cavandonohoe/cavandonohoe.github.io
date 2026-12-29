@@ -74,6 +74,7 @@ Check out my website at <https://cavandonohoe.github.io>
   Words](https://cavandonohoe.github.io/qr-xray/index.html)
 - [When Were Confederate Statues
   Erected?](https://cavandonohoe.github.io/confederate_statues.html)
+- [Commit SHA Mosaic](https://cavandonohoe.github.io/commit_mosaic.html)
 - [Animated Procedural
   Maze](https://cavandonohoe.github.io/maze-art.html)
 - [Sierpinski
@@ -188,6 +189,8 @@ manual is a click away on the Actions tab.
 - `year-in-review.yml` – daily current-year developer review, plus a Jan
   1 snapshot of the year that just ended.
 - `activity-art.yml` – daily 30-day commit activity SVG.
+- `commit-mosaic.yml` – daily list of commits across public repos for
+  the Commit SHA Mosaic page.
 - `lately.yml` – daily summary of the last 30 days of my commits
   (`data/lately.json`).
 - `personal-changelog.yml` – daily changelog of PRs merged in the last

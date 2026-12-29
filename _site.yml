@@ -82,6 +82,8 @@ navbar:
         href: qr-xray/index.html
       - text: "When Were Confederate Statues Erected?"
         href: confederate_statues.html
+      - text: "Commit SHA Mosaic"
+        href: commit_mosaic.html
       - text: "Animated Procedural Maze"
         href: maze-art.html
       - text: "Sierpinski Triangle"
