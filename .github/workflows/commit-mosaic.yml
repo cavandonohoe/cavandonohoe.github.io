@@ -5,7 +5,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  actions: write # needed for the "gh workflow run" redeploy dispatch below
 
 # Per-workflow group: never cancels another workflow's pending run.
 # Cross-workflow push races are handled by push_generated_changes.sh.
@@ -20,24 +19,18 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: List commits across public repos
+      - name: Draw mosaic from commits across public repos
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: >-
           python3 scripts/build_commit_mosaic.py
           --repository-override "$GITHUB_REPOSITORY=$GITHUB_WORKSPACE"
-      - name: Commit and safely push commit list
+      - name: Commit and safely push mosaic
         id: push
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: >-
           scripts/push_generated_changes.sh
-          'Refresh commit SHA mosaic data'
+          'Refresh commit SHA mosaic'
           'python3 scripts/build_commit_mosaic.py --repository-override "$GITHUB_REPOSITORY=$GITHUB_WORKSPACE"'
-          data/commit-mosaic/commits.csv
-      # Pushes made with GITHUB_TOKEN do not trigger the push-based deploy.
-      - name: Trigger site redeploy
-        if: steps.push.outputs.pushed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages-branch-previews.yml --ref main -f deploy_root=true
+          images/readme/commit-mosaic.svg
