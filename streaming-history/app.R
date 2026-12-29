@@ -18,6 +18,8 @@ library(plotly)
 library(DT)
 library(scales)
 
+source("artist_streaks.R", local = TRUE)
+
 data_dir <- if (file.exists(file.path("data", "meta.json"))) "data" else "sample-data"
 
 meta <- jsonlite::fromJSON(file.path(data_dir, "meta.json"))
@@ -38,6 +40,12 @@ top_shows <- readr::read_csv(
   file.path(data_dir, "top_shows.csv"),
   show_col_types = FALSE
 )
+
+# Annual recap always uses the complete available import, not sidebar filters.
+annual_ranks <- annual_artist_ranks(plays)
+first_year <- lubridate::year(as.Date(meta$first_stream))
+last_year <- lubridate::year(as.Date(meta$last_stream))
+streaks <- artist_streak_summary(annual_ranks, last_year)
 
 accent <- "#1DB954" # Spotify green
 
@@ -109,6 +117,31 @@ ui <- page_sidebar(
       bslib::card_header("Top podcast shows by minutes"),
       plotlyOutput("bar_shows", height = "420px")
     )
+  ),
+  bslib::card(
+    bslib::card_header("Annual artist recap"),
+    tags$p(
+      sprintf(
+        "Calendar years %s-%s (UTC), ranked by total minutes listened.",
+        first_year, last_year
+      ),
+      "Uses the full import independently of the sidebar filters.",
+      "First and last years may be partial; rankings and streaks are provisional",
+      "where the history is incomplete."
+    ),
+    if (is_sample) {
+      tags$p("Import your real history to see your personal recap.")
+    } else if (!nrow(streaks)) {
+      tags$p("No eligible music listening history is available.")
+    } else {
+      tagList(
+        selectInput("recap_artist", "Artist", choices = streaks$artist),
+        tags$h4(textOutput("recap_headline")),
+        plotlyOutput("recap_rank", height = "320px"),
+        tags$h5("Top-20 artist streaks"),
+        DT::dataTableOutput("recap_streaks")
+      )
+    }
   ),
   bslib::card(
     bslib::card_header("Streams"),
@@ -183,6 +216,62 @@ server <- function(input, output, session) {
       orientation = "h", marker = list(color = "#4a90d9")
     ) |>
       layout(xaxis = list(title = "Minutes"), yaxis = list(title = ""))
+  })
+
+  output$recap_headline <- renderText({
+    req(input$recap_artist)
+    d <- streaks |> dplyr::filter(artist == input$recap_artist)
+    req(nrow(d) > 0)
+    if (d$latest > 0) {
+      sprintf(
+        "%s: %d consecutive top-20 year(s) through %d",
+        d$artist, d$latest, last_year
+      )
+    } else {
+      sprintf(
+        "%s: longest top-20 streak of %d year(s), %d-%d",
+        d$artist, d$longest, d$longest_start, d$longest_end
+      )
+    }
+  })
+
+  output$recap_rank <- renderPlotly({
+    req(input$recap_artist)
+    d <- data.frame(year = seq.int(first_year, last_year)) |>
+      dplyr::left_join(
+        annual_ranks |> dplyr::filter(artist == input$recap_artist),
+        by = "year"
+      ) |>
+      dplyr::mutate(
+        top_position = ifelse(position <= 20L, position, NA_integer_),
+        hover = sprintf("%d: #%d (%s minutes)", year, position, fmt_int(minutes))
+      )
+    plot_ly(
+      d, x = ~year, y = ~top_position, text = ~hover,
+      type = "scatter", mode = "lines+markers", connectgaps = FALSE,
+      hoverinfo = "text", marker = list(color = accent, size = 9),
+      line = list(color = accent)
+    ) |>
+      layout(
+        xaxis = list(title = "", dtick = 1),
+        yaxis = list(title = "Top-20 rank", range = c(20.5, 0.5),
+                     tickvals = c(1, 5, 10, 15, 20))
+      )
+  })
+
+  output$recap_streaks <- DT::renderDataTable({
+    d <- streaks |>
+      dplyr::transmute(
+        Artist = artist,
+        `Longest streak (years)` = longest,
+        `Longest streak period` = paste(longest_start, longest_end, sep = "-"),
+        `Latest streak (years)` = latest,
+        `Total top-20 years` = years_in_top
+      )
+    DT::datatable(
+      d, rownames = FALSE, options = list(pageLength = 15, order = list()),
+      class = "compact stripe hover"
+    )
   })
 
   output$tbl <- DT::renderDataTable({
