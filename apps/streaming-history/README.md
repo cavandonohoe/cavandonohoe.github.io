@@ -1,7 +1,8 @@
 # Spotify Streaming History (Shiny)
 
 A dashboard of my full Spotify listening history: minutes per month (music
-vs podcast), top artists, top podcast shows, and a searchable stream log.
+vs podcast), top artists, top podcast shows, annual top-20 artist streaks,
+and a searchable stream log.
 
 ## Data
 
@@ -40,6 +41,18 @@ Options and conventions:
 The committed `sample-data/` folder holds a tiny **synthetic** sample. When
 `data/` is absent the app falls back to it and shows a "Synthetic sample data"
 banner, so the public repo never contains real listening history.
+
+## Annual artist recap
+
+The recap ranks music artists by total minutes in each UTC calendar year,
+breaking exact ties by artist name. It uses all imported listening history
+rather than the sidebar filters. Each consecutive calendar year in the top
+20 adds to a streak; a missing year or a rank below the top 20 breaks it.
+The latest streak ends in the last imported calendar year. The first and
+last years may contain partial data, so interpret those ranks as provisional.
+The chart shows top-20 positions only, with gaps when an artist falls out of
+the top 20 or has no observed listening. The recap is hidden for synthetic
+sample data. No real recap or play log is committed to the public repo.
 
 ## Run locally
 
