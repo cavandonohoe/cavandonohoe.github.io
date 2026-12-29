@@ -29,28 +29,28 @@
     },
     {
       "project": "analysis",
-      "tracked_files": 44,
-      "commits_touching_project": 22,
+      "tracked_files": 63,
+      "commits_touching_project": 23,
       "top_extensions": [
         [
           ".csv",
-          21
-        ],
-        [
-          ".py",
-          12
+          28
         ],
         [
           ".json",
+          12
+        ],
+        [
+          ".py",
+          9
+        ],
+        [
+          ".pdf",
           5
         ],
         [
           ".md",
           3
-        ],
-        [
-          "[none]",
-          2
         ]
       ]
     },
@@ -174,7 +174,7 @@
     {
       "project": "images",
       "tracked_files": 21,
-      "commits_touching_project": 244,
+      "commits_touching_project": 245,
       "top_extensions": [
         [
           ".jpg",
