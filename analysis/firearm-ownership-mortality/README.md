@@ -1,115 +1,111 @@
 # Gun ownership vs. firearm mortality
 
-A fixed historical data snapshot pairing the Small Arms Survey's 2017
-civilian firearms per 100 residents with GBD 2016 age-standardized firearm
-deaths per 100,000 residents (homicide, suicide and unintentional injury,
-excluding conflict and terrorism). The 195 rows represent countries and
-territories; every GBD location is matched by code. The UK value aggregates
-SAS estimates for England and Wales, Scotland, and Northern Ireland using
-their reported firearms and population counts.
+Data for [`firearm_ownership_mortality.Rmd`](../../firearm_ownership_mortality.Rmd).
+There is no separate build step: the R code in the page fetches every input
+from its source URL, parses it, and writes the tidy CSVs in this folder.
+Click **Code** on the rendered page to see each step next to the chart it
+feeds.
 
-## Reproduce
+## How a build gets its data
 
-From the repository root, with Python 3 and Poppler (pdftotext):
+Each input goes through `from_source()` (the first code chunk on the page):
+
+1. Download the file from its source URL with httr2.
+2. Parse it (pdftools for PDFs, jsonlite for APIs, base R or readr for CSV
+   and zip files).
+3. If the download or the parse fails, use the copy of the same raw file in
+   `raw/` instead.
+
+The **Source log** at the bottom of the page lists every input, whether the
+build used the live source or the committed copy, and its SHA-256.
+`raw/manifest.csv` has the full checksum, URL and retrieval date of each
+committed copy.
 
 ```sh
-python analysis/firearm-ownership-mortality/prepare_data.py
+# Normal build (live sources, falls back to raw/):
+Rscript -e 'rmarkdown::render("firearm_ownership_mortality.Rmd")'
+# Use only the committed copies (no network):
+FIREARM_OFFLINE=1 Rscript -e 'rmarkdown::render("firearm_ownership_mortality.Rmd")'
+# Replace raw/ with fresh downloads and rewrite raw/manifest.csv:
+FIREARM_REFRESH_RAW=1 Rscript -e 'rmarkdown::render("firearm_ownership_mortality.Rmd")'
 ```
 
-The script extracts a small set of published numeric facts from these sources:
+Live sources can be revised (the CDC dashboards update monthly, NICS adds a
+month at a time), so a live build can differ slightly from the committed
+copies. The source log flags that as "changed since committed copy".
 
-- [Small Arms Survey 2017 annex](https://www.smallarmssurvey.org/sites/default/files/resources/SAS-BP-Civilian-held-firearms-annexe.pdf).
+## Generated outputs (written by the page, not inputs)
+
+| File | What it is |
+|---|---|
+| `data.csv` | Small Arms Survey 2017 guns per 100 paired with GBD 2016 firearm death rates (195 locations) |
+| `expanded_data.csv` | 2017 WHO registered deaths, UNODC homicide (via OWID) and World Bank covariates by country |
+| `us_annual.csv` | US NICS-based estimated sales and CDC firearm deaths, 1999-2025 |
+| `us_firearm_intent.csv` | US firearm deaths by intent, 1999-2025 |
+| `state_suicide_homicide.csv` | Firearm and other-method suicide and homicide by state, 2022-2024 pooled |
+
+Blank fields are missing values, not zeroes.
+
+## Sources (`raw/`)
+
+Cross-country:
+
+- [Small Arms Survey 2017 annex](https://www.smallarmssurvey.org/sites/default/files/resources/SAS-BP-Civilian-held-firearms-annexe.pdf)
+  (civilian firearms per 100 residents). The UK value aggregates England and
+  Wales, Scotland and Northern Ireland using their reported firearms and
+  population counts.
 - [GBD 2016 Injury Collaborators, JAMA 2018](https://doi.org/10.1001/jama.2018.10060),
-  Figures 1-8. [PDF copy](https://ntc-legacy-assets.s3.amazonaws.com/document_dev/2018/09/02/jama_Naghavi_2018_oi_180081_1535921122756_13028291_ver1.0.pdf).
-- [OECD membership accession dates](https://www.oecd.org/en/about/legal.html);
-  membership at the end of 2017 (35 members).
-
-The source data snapshot is checked in to make rendering repeatable and avoid
-network access during site builds. Gun holdings are not an ownership prevalence
-percentage. The death rate is age-standardized, unlike the ownership measure.
-The sources are separated by one year. OECD is a comparison group, not all
-high-income economies. Statistics are unweighted by population and do not
-adjust for confounding.
-
-Render the R Markdown page using the repository's R environment:
-
-```r
-rmarkdown::render("firearm_ownership_mortality.Rmd")
-```
-
-## Same-year expansion (2017)
-
-`extend_data.py` joins the original ownership estimates by country code to
-WHO Mortality Database registered deaths and UNODC homicide statistics from
-2017, plus World Bank WDI covariates. It uses only Python's standard library:
-
-```sh
-python analysis/firearm-ownership-mortality/extend_data.py
-# Optionally reuse/cache source downloads for reproducibility:
-python analysis/firearm-ownership-mortality/extend_data.py --cache /tmp/firearm-sources
-```
-
-The derived `expanded_data.csv` and a manifest of source URLs and SHA-256
-checksums (`expanded_sources.json`) are checked in. This snapshot was
-collected December 28, 2026; upstream revisions may change it. The WHO files
-are not redistributed. Blank fields are missing values, not zeroes.
-
-Sources:
+  Figures 1-8, 2016 age-standardized firearm deaths per 100,000.
+  [PDF copy](https://ntc-legacy-assets.s3.amazonaws.com/document_dev/2018/09/02/jama_Naghavi_2018_oi_180081_1535921122756_13028291_ver1.0.pdf).
+- [OECD membership accession dates](https://www.oecd.org/en/about/legal.html):
+  the 35 members at the end of 2017 are listed in the code.
 - [WHO Mortality Database](https://www.who.int/data/data-collection-tools/who-mortality-database):
-  detailed ICD-10 2017-2020 files, national reports, both sexes, all ages.
-  For 2017 use W32-W34 (unintentional firearms), X72-X74 (firearm suicide),
-  X93-X95 (firearm homicide), X85-Y09 (all homicide); total firearm deaths
-  sum the first three groups, omitting undetermined intent, legal
-  intervention and war. Other/unknown-method homicide is the remainder.
-  A cause absent from a detailed report counts as zero reported deaths.
-  Use World Bank population for all rates; exclude national reports with
-  a WHO reference population outside 80–120% of the WDI population when
-  available. National reports may still have incomplete registration.
+  ICD-10 detailed file part 5 (2017-2020), population and country code files.
+  National reports, lists 103/104, all ages, both sexes. W32-W34 unintentional,
+  X72-X74 suicide and X93-X95 homicide by firearm; X85-Y09 all homicide.
+  Rates use World Bank population; national reports whose WHO reference
+  population is outside 80-120% of it are dropped. A cause absent from a
+  detailed report counts as zero reported deaths.
 - UNODC via Our World in Data: [all homicide](https://ourworldindata.org/grapher/homicide-rate-unodc)
   and [firearm homicide](https://ourworldindata.org/grapher/homicide-rates-from-firearms).
-  Source reporting and definitions can differ from WHO.
-- [World Development Indicators](https://data.worldbank.org/):
-  2017 population, GDP per capita PPP (constant international dollars),
-  urban population share, share aged 15-64, Gini index.
+- [World Development Indicators](https://data.worldbank.org/) 2017: population,
+  GDP per capita PPP, urban share, share aged 15-64, Gini.
 
-The page compares Pearson and Spearman correlations by outcome and sample,
-including the OECD and excluding the USA. It also compares WHO/UNODC
-homicide outcomes in a common reporting sample, and fits complete-case
-OLS models with HC3 confidence intervals (log GDP per capita, urban share,
-working-age share; Gini as sensitivity). The new mortality rates are crude
-rather than age-standardized. The analysis remains ecological and
-cross-sectional; the estimates are not causal effects.
+US annual:
 
-## US annual estimated firearm sales and mortality (1999-2025)
-
-`prepare_us_annual.py` produces `us_annual.csv` and
-`us_annual_sources.json` (input URLs and SHA-256 checksums). Run:
-
-```sh
-python analysis/firearm-ownership-mortality/prepare_us_annual.py
-# Or reuse a directory containing the source downloads:
-python analysis/firearm-ownership-mortality/prepare_us_annual.py --cache /tmp/us-firearm-sources
-```
-
-Requires Python 3 and Poppler's pdftotext. Inputs:
-
-- FBI NICS state/month/type counts via the
+- FBI NICS checks via the
   [Data Liberation Project](https://github.com/data-liberation-project/nics-firearm-background-checks).
-  The 50 states and DC must have all 12 months for each year. The historical
-  Brauer/NYT formula documented in that repository approximates sales as
-  1.1 times handgun and long-gun checks plus 2 times multiple-gun checks
-  (excluding California multiple checks due to inconsistent reporting).
-  Exclude other categories, territories, and separate private-sale checks;
-  these are estimated transactions, not a census of firearm sales or holdings.
-- [CDC/NCHS NVSR 70(8), Table I-26](https://www.cdc.gov/nchs/data/nvsr/nvsr70/nvsr70-08-tables-508.pdf)
-  PDF page 88, total both-sexes firearm injury deaths (1999-2018).
-- [CDC national injury dashboard](https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-National/t6u2-f84c),
-  API annual FA_Deaths counts (2019-2025). Validate the common 2019 count
-  against Table I-26. The dashboard may be revised; the manifest and annual
-  data-as-of field document the source snapshot.
-- [World Bank US total population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US)
-  provides a consistent denominator for both crude rates.
+  Sales estimate is 1.1 x (handgun + long gun) + 2 x multiple (no California
+  multiple checks), 50 states and DC, every month present.
+- [NVSR 70(8) tables](https://www.cdc.gov/nchs/data/nvsr/nvsr70/nvsr70-08-tables-508.pdf):
+  Table I-26 (PDF page 88) for 1999-2019 firearm deaths, and Table I-14
+  (PDF page 54) for 2019 firearm deaths by intent.
+- [CDC Mapping Injury, Overdose, and Violence, national](https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-National/t6u2-f84c):
+  2019-2025 firearm total, suicide and homicide. The 2019 counts must match
+  NVSR.
+- [World Bank US population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US).
 
-Both the count overlay and the 1999-indexed per-capita plot use complete
-years only. Correlations compare counts, rates, and rate first differences;
-none establish causality. 2026 is excluded because it is incomplete.
+US by intent and by state:
+
+- [NCHS Injury Mortality: United States](https://data.cdc.gov/NCHS/NCHS-Injury-Mortality-United-States/nt65-c7a7),
+  firearm deaths by intent, 1999-2016.
+- [NVSR 68(9)](https://www.cdc.gov/nchs/data/nvsr/nvsr68/nvsr68_09-508.pdf)
+  Table 11 (PDF page 51, 2017) and
+  [NVSR 69(13)](https://www.cdc.gov/nchs/data/nvsr/nvsr69/nvsr69-13-508.pdf)
+  Table 11 (PDF page 57, 2018).
+- [CDC Mapping Injury, Overdose, and Violence, state](https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-State/fpsi-y8tj):
+  2022-2024 suicide and homicide counts, all methods and firearm, by state of
+  residence. No cell may be suppressed.
+- [Census Vintage 2024 state population estimates](https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv).
+
+RAND's state household firearm ownership estimates would be the natural
+exposure for the state comparison, but rand.org returned HTTP 403 to
+automated requests when this was built, so the state section uses no
+ownership measure.
+
+## Caveats
+
+Gun holdings are not an ownership prevalence. GBD rates are age-standardized;
+the WHO, UNODC, CDC and state rates are crude. Each country or state counts
+once regardless of size. Everything here is ecological and descriptive; none
+of the correlations or models are causal estimates.

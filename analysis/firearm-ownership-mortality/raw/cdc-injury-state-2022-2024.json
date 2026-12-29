@@ -1,0 +1,918 @@
+[{"geoid":"01","name":"Alabama","intent":"FA_Homicide","period":"2022","count_sup":"624","rate":"12.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"All_Homicide","period":"2022","count_sup":"706","rate":"13.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"All_Suicide","period":"2022","count_sup":"840","rate":"16.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"Drug_OD","period":"2022","count_sup":"1442","rate":"28.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"FA_Deaths","period":"2022","count_sup":"1278","rate":"25.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"FA_Suicide","period":"2022","count_sup":"614","rate":"12.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"All_Homicide","period":"2022","count_sup":"76","rate":"10.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"All_Suicide","period":"2022","count_sup":"200","rate":"27.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"Drug_OD","period":"2022","count_sup":"245","rate":"33.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"FA_Deaths","period":"2022","count_sup":"164","rate":"22.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"FA_Homicide","period":"2022","count_sup":"41","rate":"5.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"FA_Suicide","period":"2022","count_sup":"114","rate":"15.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"All_Homicide","period":"2022","count_sup":"629","rate":"8.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"All_Suicide","period":"2022","count_sup":"1603","rate":"21.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"Drug_OD","period":"2022","count_sup":"2486","rate":"33.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"FA_Deaths","period":"2022","count_sup":"1535","rate":"20.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"FA_Homicide","period":"2022","count_sup":"490","rate":"6.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"FA_Suicide","period":"2022","count_sup":"982","rate":"13.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"All_Homicide","period":"2022","count_sup":"345","rate":"11.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"All_Suicide","period":"2022","count_sup":"547","rate":"18.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"Drug_OD","period":"2022","count_sup":"576","rate":"18.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"FA_Deaths","period":"2022","count_sup":"666","rate":"21.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"FA_Homicide","period":"2022","count_sup":"290","rate":"9.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"FA_Suicide","period":"2022","count_sup":"341","rate":"11.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"All_Homicide","period":"2022","count_sup":"2304","rate":"5.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"All_Suicide","period":"2022","count_sup":"4312","rate":"11.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"Drug_OD","period":"2022","count_sup":"10442","rate":"26.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"FA_Deaths","period":"2022","count_sup":"3484","rate":"8.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"FA_Homicide","period":"2022","count_sup":"1676","rate":"4.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"FA_Suicide","period":"2022","count_sup":"1689","rate":"4.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"All_Homicide","period":"2022","count_sup":"417","rate":"7.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"All_Suicide","period":"2022","count_sup":"1293","rate":"22.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"Drug_OD","period":"2022","count_sup":"1641","rate":"28.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"FA_Deaths","period":"2022","count_sup":"1036","rate":"17.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"FA_Homicide","period":"2022","count_sup":"304","rate":"5.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"FA_Suicide","period":"2022","count_sup":"691","rate":"11.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"All_Homicide","period":"2022","count_sup":"147","rate":"4.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"All_Suicide","period":"2022","count_sup":"398","rate":"11.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"Drug_OD","period":"2022","count_sup":"1420","rate":"39.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"FA_Deaths","period":"2022","count_sup":"252","rate":"7.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"FA_Homicide","period":"2022","count_sup":"114","rate":"3.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"FA_Suicide","period":"2022","count_sup":"132","rate":"3.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"All_Homicide","period":"2022","count_sup":"64","rate":"6.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"All_Suicide","period":"2022","count_sup":"130","rate":"12.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"Drug_OD","period":"2022","count_sup":"535","rate":"52.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"FA_Deaths","period":"2022","count_sup":"124","rate":"12.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"FA_Homicide","period":"2022","count_sup":"48","rate":"4.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"FA_Suicide","period":"2022","count_sup":"74","rate":"7.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"All_Homicide","period":"2022","count_sup":"169","rate":"25.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"All_Suicide","period":"2022","count_sup":"44","rate":"6.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"Drug_OD","period":"2022","count_sup":"446","rate":"66.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"FA_Deaths","period":"2022","count_sup":"154","rate":"23.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"FA_Homicide","period":"2022","count_sup":"141","rate":"21.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"FA_Suicide","period":"2022","count_sup":"12","rate":"1.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"All_Homicide","period":"2022","count_sup":"1473","rate":"6.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"All_Suicide","period":"2022","count_sup":"3446","rate":"15.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"FA_Deaths","period":"2022","count_sup":"3232","rate":"14.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"Drug_OD","period":"2022","count_sup":"7157","rate":"32.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"FA_Homicide","period":"2022","count_sup":"1170","rate":"5.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"FA_Suicide","period":"2022","count_sup":"1988","rate":"8.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"All_Homicide","period":"2022","count_sup":"1223","rate":"11.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"All_Suicide","period":"2022","count_sup":"1624","rate":"14.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"Drug_OD","period":"2022","count_sup":"2568","rate":"23.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"FA_Deaths","period":"2022","count_sup":"2163","rate":"19.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"FA_Homicide","period":"2022","count_sup":"1033","rate":"9.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"FA_Suicide","period":"2022","count_sup":"1050","rate":"9.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"All_Homicide","period":"2022","count_sup":"42","rate":"2.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"All_Suicide","period":"2022","count_sup":"246","rate":"17.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"Drug_OD","period":"2022","count_sup":"260","rate":"18.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"FA_Deaths","period":"2022","count_sup":"66","rate":"4.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"FA_Homicide","period":"2022","count_sup":"18","rate":"1.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"FA_Suicide","period":"2022","count_sup":"45","rate":"3.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"All_Homicide","period":"2022","count_sup":"49","rate":"2.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"All_Suicide","period":"2022","count_sup":"444","rate":"22.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"Drug_OD","period":"2022","count_sup":"334","rate":"17.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"FA_Deaths","period":"2022","count_sup":"338","rate":"17.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"FA_Homicide","period":"2022","count_sup":"38","rate":"2.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"FA_Suicide","period":"2022","count_sup":"285","rate":"14.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"All_Homicide","period":"2022","count_sup":"1312","rate":"10.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"All_Suicide","period":"2022","count_sup":"1533","rate":"12.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"Drug_OD","period":"2022","count_sup":"3675","rate":"29.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"FA_Deaths","period":"2022","count_sup":"1798","rate":"14.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"FA_Homicide","period":"2022","count_sup":"1091","rate":"8.699999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"FA_Suicide","period":"2022","count_sup":"676","rate":"5.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"All_Homicide","period":"2022","count_sup":"553","rate":"8.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"All_Suicide","period":"2022","count_sup":"1152","rate":"16.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"Drug_OD","period":"2022","count_sup":"2580","rate":"37.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"FA_Deaths","period":"2022","count_sup":"1211","rate":"17.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"FA_Homicide","period":"2022","count_sup":"468","rate":"6.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"FA_Suicide","period":"2022","count_sup":"692","rate":"10.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"All_Homicide","period":"2022","count_sup":"90","rate":"2.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"All_Suicide","period":"2022","count_sup":"590","rate":"18.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"Drug_OD","period":"2022","count_sup":"394","rate":"12.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"FA_Deaths","period":"2022","count_sup":"367","rate":"11.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"FA_Homicide","period":"2022","count_sup":"65","rate":"2.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"FA_Suicide","period":"2022","count_sup":"288","rate":"9.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"All_Homicide","period":"2022","count_sup":"161","rate":"5.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"All_Suicide","period":"2022","count_sup":"596","rate":"20.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"Drug_OD","period":"2022","count_sup":"694","rate":"23.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"FA_Deaths","period":"2022","count_sup":"492","rate":"16.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"FA_Homicide","period":"2022","count_sup":"127","rate":"4.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"FA_Suicide","period":"2022","count_sup":"349","rate":"11.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"All_Homicide","period":"2022","count_sup":"348","rate":"7.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"All_Suicide","period":"2022","count_sup":"823","rate":"18.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"Drug_OD","period":"2022","count_sup":"2208","rate":"48.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"FA_Deaths","period":"2022","count_sup":"840","rate":"18.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"FA_Homicide","period":"2022","count_sup":"283","rate":"6.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"FA_Suicide","period":"2022","count_sup":"527","rate":"11.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"All_Homicide","period":"2022","count_sup":"862","rate":"18.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"All_Suicide","period":"2022","count_sup":"726","rate":"15.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"Drug_OD","period":"2022","count_sup":"2330","rate":"50.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"FA_Deaths","period":"2022","count_sup":"1266","rate":"27.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"FA_Homicide","period":"2022","count_sup":"740","rate":"16.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"FA_Suicide","period":"2022","count_sup":"488","rate":"10.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"All_Homicide","period":"2022","count_sup":"32","rate":"2.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"All_Suicide","period":"2022","count_sup":"268","rate":"19.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"Drug_OD","period":"2022","count_sup":"678","rate":"48.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"FA_Deaths","period":"2022","count_sup":"179","rate":"12.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"FA_Homicide","period":"2022","count_sup":"19","rate":"1.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"FA_Suicide","period":"2022","count_sup":"156","rate":"11.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"All_Homicide","period":"2022","count_sup":"658","rate":"10.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"All_Suicide","period":"2022","count_sup":"608","rate":"9.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"Drug_OD","period":"2022","count_sup":"2496","rate":"40.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"FA_Deaths","period":"2022","count_sup":"813","rate":"13.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"FA_Homicide","period":"2022","count_sup":"539","rate":"8.699999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"FA_Suicide","period":"2022","count_sup":"269","rate":"4.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"All_Homicide","period":"2022","count_sup":"171","rate":"2.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"All_Suicide","period":"2022","count_sup":"626","rate":"9.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"Drug_OD","period":"2022","count_sup":"2531","rate":"36.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"FA_Deaths","period":"2022","count_sup":"263","rate":"3.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"FA_Homicide","period":"2022","count_sup":"106","rate":"1.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"FA_Suicide","period":"2022","count_sup":"149","rate":"2.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"All_Homicide","period":"2022","count_sup":"801","rate":"8.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"All_Suicide","period":"2022","count_sup":"1503","rate":"15.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"Drug_OD","period":"2022","count_sup":"2849","rate":"28.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"FA_Deaths","period":"2022","count_sup":"1504","rate":"15.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"FA_Homicide","period":"2022","count_sup":"640","rate":"6.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"FA_Suicide","period":"2022","count_sup":"842","rate":"8.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"All_Homicide","period":"2022","count_sup":"207","rate":"3.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"All_Suicide","period":"2022","count_sup":"860","rate":"15.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"Drug_OD","period":"2022","count_sup":"1294","rate":"22.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"FA_Deaths","period":"2022","count_sup":"561","rate":"9.800000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"FA_Homicide","period":"2022","count_sup":"143","rate":"2.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"FA_Suicide","period":"2022","count_sup":"402","rate":"7.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"All_Homicide","period":"2022","count_sup":"576","rate":"19.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"All_Suicide","period":"2022","count_sup":"417","rate":"14.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"Drug_OD","period":"2022","count_sup":"729","rate":"24.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"FA_Deaths","period":"2022","count_sup":"848","rate":"28.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"FA_Homicide","period":"2022","count_sup":"511","rate":"17.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"FA_Suicide","period":"2022","count_sup":"300","rate":"10.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"All_Homicide","period":"2022","count_sup":"744","rate":"12.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"All_Suicide","period":"2022","count_sup":"1219","rate":"19.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"Drug_OD","period":"2022","count_sup":"2073","rate":"33.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"FA_Deaths","period":"2022","count_sup":"1489","rate":"24.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"FA_Homicide","period":"2022","count_sup":"629","rate":"10.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"FA_Suicide","period":"2022","count_sup":"806","rate":"13.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"All_Homicide","period":"2022","count_sup":"57","rate":"5.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"All_Suicide","period":"2022","count_sup":"329","rate":"29.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"Drug_OD","period":"2022","count_sup":"194","rate":"17.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"FA_Deaths","period":"2022","count_sup":"274","rate":"24.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"FA_Homicide","period":"2022","count_sup":"39","rate":"3.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"FA_Suicide","period":"2022","count_sup":"221","rate":"19.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"All_Homicide","period":"2022","count_sup":"73","rate":"3.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"All_Suicide","period":"2022","count_sup":"306","rate":"15.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"Drug_OD","period":"2022","count_sup":"201","rate":"10.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"FA_Deaths","period":"2022","count_sup":"244","rate":"12.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"FA_Homicide","period":"2022","count_sup":"48","rate":"2.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"FA_Suicide","period":"2022","count_sup":"185","rate":"9.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"All_Homicide","period":"2022","count_sup":"244","rate":"7.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"All_Suicide","period":"2022","count_sup":"698","rate":"22.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"Drug_OD","period":"2022","count_sup":"926","rate":"29.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"FA_Deaths","period":"2022","count_sup":"618","rate":"19.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"FA_Homicide","period":"2022","count_sup":"180","rate":"5.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"FA_Suicide","period":"2022","count_sup":"422","rate":"13.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"All_Homicide","period":"2022","count_sup":"25","rate":"1.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"All_Suicide","period":"2022","count_sup":"247","rate":"17.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"Drug_OD","period":"2022","count_sup":"462","rate":"33.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"FA_Deaths","period":"2022","count_sup":"156","rate":"11.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"FA_Homicide","period":"2022","count_sup":"18","rate":"1.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"FA_Suicide","period":"2022","count_sup":"134","rate":"9.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"All_Homicide","period":"2022","count_sup":"332","rate":"3.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"All_Suicide","period":"2022","count_sup":"769","rate":"8.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"Drug_OD","period":"2022","count_sup":"2888","rate":"31.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"FA_Deaths","period":"2022","count_sup":"468","rate":"5.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"FA_Homicide","period":"2022","count_sup":"235","rate":"2.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"FA_Suicide","period":"2022","count_sup":"229","rate":"2.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"All_Homicide","period":"2022","count_sup":"290","rate":"13.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"All_Suicide","period":"2022","count_sup":"525","rate":"24.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"Drug_OD","period":"2022","count_sup":"971","rate":"45.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"FA_Deaths","period":"2022","count_sup":"571","rate":"27.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"FA_Homicide","period":"2022","count_sup":"218","rate":"10.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"FA_Suicide","period":"2022","count_sup":"306","rate":"14.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"All_Homicide","period":"2022","count_sup":"853","rate":"4.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"All_Suicide","period":"2022","count_sup":"1765","rate":"9.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"Drug_OD","period":"2022","count_sup":"6112","rate":"31.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"FA_Deaths","period":"2022","count_sup":"1044","rate":"5.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"FA_Homicide","period":"2022","count_sup":"528","rate":"2.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"FA_Suicide","period":"2022","count_sup":"492","rate":"2.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"All_Homicide","period":"2022","count_sup":"954","rate":"8.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"All_Suicide","period":"2022","count_sup":"1614","rate":"15.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"Drug_OD","period":"2022","count_sup":"4151","rate":"38.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"FA_Deaths","period":"2022","count_sup":"1831","rate":"17.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"FA_Homicide","period":"2022","count_sup":"781","rate":"7.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"FA_Suicide","period":"2022","count_sup":"992","rate":"9.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"All_Homicide","period":"2022","count_sup":"28","rate":"3.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"All_Suicide","period":"2022","count_sup":"169","rate":"21.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"Drug_OD","period":"2022","count_sup":"132","rate":"16.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"FA_Deaths","period":"2022","count_sup":"125","rate":"16.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"FA_Homicide","period":"2022","count_sup":"17","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"FA_Suicide","period":"2022","count_sup":"104","rate":"13.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"All_Homicide","period":"2022","count_sup":"929","rate":"7.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"All_Suicide","period":"2022","count_sup":"1798","rate":"15.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"Drug_OD","period":"2022","count_sup":"4980","rate":"42.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"FA_Deaths","period":"2022","count_sup":"1831","rate":"15.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"FA_Homicide","period":"2022","count_sup":"738","rate":"6.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"FA_Suicide","period":"2022","count_sup":"1046","rate":"8.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"All_Homicide","period":"2022","count_sup":"317","rate":"7.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"All_Suicide","period":"2022","count_sup":"857","rate":"21.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"Drug_OD","period":"2022","count_sup":"1158","rate":"28.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"FA_Deaths","period":"2022","count_sup":"797","rate":"19.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"FA_Homicide","period":"2022","count_sup":"240","rate":"6.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"All_Homicide","period":"2022","count_sup":"212","rate":"5.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"FA_Suicide","period":"2022","count_sup":"539","rate":"13.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"All_Suicide","period":"2022","count_sup":"883","rate":"20.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"Drug_OD","period":"2022","count_sup":"1247","rate":"29.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"FA_Deaths","period":"2022","count_sup":"655","rate":"15.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"FA_Homicide","period":"2022","count_sup":"155","rate":"3.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"FA_Suicide","period":"2022","count_sup":"477","rate":"11.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"All_Homicide","period":"2022","count_sup":"1068","rate":"8.199999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"All_Suicide","period":"2022","count_sup":"1955","rate":"15.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"Drug_OD","period":"2022","count_sup":"4898","rate":"37.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"FA_Deaths","period":"2022","count_sup":"1941","rate":"15.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"FA_Homicide","period":"2022","count_sup":"834","rate":"6.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"FA_Suicide","period":"2022","count_sup":"1060","rate":"8.199999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"All_Homicide","period":"2022","count_sup":"22","rate":"2.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"All_Suicide","period":"2022","count_sup":"126","rate":"11.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"Drug_OD","period":"2022","count_sup":"397","rate":"36.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"FA_Deaths","period":"2022","count_sup":"37","rate":"3.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"FA_Homicide","period":"2022","count_sup":"14","rate":"1.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"FA_Suicide","period":"2022","count_sup":"23","rate":"2.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"All_Homicide","period":"2022","count_sup":"595","rate":"11.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"All_Suicide","period":"2022","count_sup":"853","rate":"16.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"Drug_OD","period":"2022","count_sup":"2195","rate":"41.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"FA_Deaths","period":"2022","count_sup":"1105","rate":"20.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"FA_Homicide","period":"2022","count_sup":"494","rate":"9.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"FA_Suicide","period":"2022","count_sup":"570","rate":"10.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"All_Homicide","period":"2022","count_sup":"56","rate":"6.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"All_Suicide","period":"2022","count_sup":"192","rate":"21.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"Drug_OD","period":"2022","count_sup":"86","rate":"9.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"FA_Deaths","period":"2022","count_sup":"141","rate":"15.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"FA_Homicide","period":"2022","count_sup":"27","rate":"3.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"FA_Suicide","period":"2022","count_sup":"99","rate":"10.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"All_Homicide","period":"2022","count_sup":"738","rate":"10.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"All_Suicide","period":"2022","count_sup":"1245","rate":"17.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"Drug_OD","period":"2022","count_sup":"3730","rate":"52.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"FA_Deaths","period":"2022","count_sup":"1480","rate":"21.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"FA_Homicide","period":"2022","count_sup":"609","rate":"8.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"FA_Suicide","period":"2022","count_sup":"833","rate":"11.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"All_Homicide","period":"2022","count_sup":"2281","rate":"7.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"All_Suicide","period":"2022","count_sup":"4368","rate":"14.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"Drug_OD","period":"2022","count_sup":"5175","rate":"17.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"FA_Deaths","period":"2022","count_sup":"4630","rate":"15.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"FA_Homicide","period":"2022","count_sup":"1826","rate":"6.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"FA_Suicide","period":"2022","count_sup":"2644","rate":"8.800000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"All_Homicide","period":"2022","count_sup":"72","rate":"2.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"All_Suicide","period":"2022","count_sup":"718","rate":"21.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"Drug_OD","period":"2022","count_sup":"535","rate":"15.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"FA_Deaths","period":"2022","count_sup":"446","rate":"13.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"FA_Homicide","period":"2022","count_sup":"48","rate":"1.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"FA_Suicide","period":"2022","count_sup":"382","rate":"11.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"All_Homicide","period":"2022","count_sup":"18","rate":"2.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"All_Suicide","period":"2022","count_sup":"128","rate":"19.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"Drug_OD","period":"2022","count_sup":"256","rate":"39.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"FA_Deaths","period":"2022","count_sup":"84","rate":"13.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"FA_Homicide","period":"2022","count_sup":"13","rate":"2.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"FA_Suicide","period":"2022","count_sup":"69","rate":"10.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"All_Homicide","period":"2022","count_sup":"653","rate":"7.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"All_Suicide","period":"2022","count_sup":"1208","rate":"13.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"Drug_OD","period":"2022","count_sup":"2389","rate":"27.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"FA_Deaths","period":"2022","count_sup":"1316","rate":"15.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"FA_Homicide","period":"2022","count_sup":"556","rate":"6.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"FA_Suicide","period":"2022","count_sup":"723","rate":"8.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"All_Homicide","period":"2022","count_sup":"424","rate":"5.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"All_Suicide","period":"2022","count_sup":"1243","rate":"16.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"Drug_OD","period":"2022","count_sup":"2580","rate":"33.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"FA_Deaths","period":"2022","count_sup":"1022","rate":"13.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"FA_Homicide","period":"2022","count_sup":"313","rate":"4.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"FA_Suicide","period":"2022","count_sup":"665","rate":"8.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"All_Homicide","period":"2022","count_sup":"105","rate":"5.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"All_Suicide","period":"2022","count_sup":"353","rate":"19.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"Drug_OD","period":"2022","count_sup":"1299","rate":"73.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"FA_Deaths","period":"2022","count_sup":"311","rate":"17.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"FA_Homicide","period":"2022","count_sup":"81","rate":"4.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"FA_Suicide","period":"2022","count_sup":"223","rate":"12.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"All_Homicide","period":"2022","count_sup":"327","rate":"5.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"All_Suicide","period":"2022","count_sup":"924","rate":"15.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"FA_Deaths","period":"2022","count_sup":"830","rate":"14.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"Drug_OD","period":"2022","count_sup":"1680","rate":"28.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"FA_Homicide","period":"2022","count_sup":"277","rate":"4.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"FA_Suicide","period":"2022","count_sup":"529","rate":"9.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"All_Homicide","period":"2022","count_sup":"17","rate":"2.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"All_Suicide","period":"2022","count_sup":"155","rate":"26.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"FA_Suicide","period":"2022","count_sup":"104","rate":"17.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"Drug_OD","period":"2022","count_sup":"115","rate":"19.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"FA_Deaths","period":"2022","count_sup":"124","rate":"21.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"FA_Homicide","period":"2022","count_sup":"14","rate":"2.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"FA_Homicide","period":"2023","count_sup":"633","rate":"12.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"All_Homicide","period":"2023","count_sup":"717","rate":"14.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"All_Suicide","period":"2023","count_sup":"869","rate":"17.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"Drug_OD","period":"2023","count_sup":"1553","rate":"30.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"FA_Deaths","period":"2023","count_sup":"1292","rate":"25.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"FA_Suicide","period":"2023","count_sup":"618","rate":"12.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"All_Homicide","period":"2023","count_sup":"61","rate":"8.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"All_Suicide","period":"2023","count_sup":"206","rate":"28.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"Drug_OD","period":"2023","count_sup":"346","rate":"47.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"FA_Deaths","period":"2023","count_sup":"176","rate":"24.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"FA_Homicide","period":"2023","count_sup":"47","rate":"6.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"FA_Suicide","period":"2023","count_sup":"120","rate":"16.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"All_Homicide","period":"2023","count_sup":"531","rate":"7.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"All_Suicide","period":"2023","count_sup":"1506","rate":"20.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"Drug_OD","period":"2023","count_sup":"2479","rate":"33.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"FA_Deaths","period":"2023","count_sup":"1419","rate":"19.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"FA_Homicide","period":"2023","count_sup":"410","rate":"5.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"FA_Suicide","period":"2023","count_sup":"951","rate":"12.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"All_Homicide","period":"2023","count_sup":"325","rate":"10.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"All_Suicide","period":"2023","count_sup":"626","rate":"20.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"Drug_OD","period":"2023","count_sup":"473","rate":"15.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"FA_Deaths","period":"2023","count_sup":"671","rate":"21.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"FA_Homicide","period":"2023","count_sup":"265","rate":"8.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"FA_Suicide","period":"2023","count_sup":"394","rate":"12.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"All_Homicide","period":"2023","count_sup":"1972","rate":"5.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"All_Suicide","period":"2023","count_sup":"4200","rate":"10.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"Drug_OD","period":"2023","count_sup":"10897","rate":"28.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"FA_Deaths","period":"2023","count_sup":"3209","rate":"8.199999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"FA_Homicide","period":"2023","count_sup":"1427","rate":"3.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"FA_Suicide","period":"2023","count_sup":"1647","rate":"4.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"All_Homicide","period":"2023","count_sup":"368","rate":"6.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"All_Suicide","period":"2023","count_sup":"1297","rate":"22.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"Drug_OD","period":"2023","count_sup":"1702","rate":"29.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"FA_Deaths","period":"2023","count_sup":"1019","rate":"17.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"FA_Homicide","period":"2023","count_sup":"261","rate":"4.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"FA_Suicide","period":"2023","count_sup":"721","rate":"12.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"All_Homicide","period":"2023","count_sup":"153","rate":"4.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"All_Suicide","period":"2023","count_sup":"356","rate":"9.800000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"Drug_OD","period":"2023","count_sup":"1256","rate":"34.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"FA_Deaths","period":"2023","count_sup":"225","rate":"6.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"FA_Homicide","period":"2023","count_sup":"104","rate":"2.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"FA_Suicide","period":"2023","count_sup":"112","rate":"3.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"All_Homicide","period":"2023","count_sup":"55","rate":"5.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"All_Suicide","period":"2023","count_sup":"144","rate":"14.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"Drug_OD","period":"2023","count_sup":"507","rate":"49.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"FA_Deaths","period":"2023","count_sup":"124","rate":"12.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"FA_Homicide","period":"2023","count_sup":"43","rate":"4.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"FA_Suicide","period":"2023","count_sup":"76","rate":"7.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"All_Homicide","period":"2023","count_sup":"244","rate":"35.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"All_Suicide","period":"2023","count_sup":"41","rate":"6.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"Drug_OD","period":"2023","count_sup":"420","rate":"61.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"FA_Deaths","period":"2023","count_sup":"225","rate":"33.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"FA_Homicide","period":"2023","count_sup":"211","rate":"31.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"FA_Suicide","period":"2023","count_sup":"10","rate":"1.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"All_Homicide","period":"2023","count_sup":"1361","rate":"6.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"All_Suicide","period":"2023","count_sup":"3620","rate":"16.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"Drug_OD","period":"2023","count_sup":"6636","rate":"29.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"FA_Deaths","period":"2023","count_sup":"3253","rate":"14.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"FA_Homicide","period":"2023","count_sup":"1064","rate":"4.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"FA_Suicide","period":"2023","count_sup":"2099","rate":"9.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"All_Homicide","period":"2023","count_sup":"1067","rate":"9.699999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"All_Suicide","period":"2023","count_sup":"1670","rate":"15.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"Drug_OD","period":"2023","count_sup":"2467","rate":"22.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"FA_Deaths","period":"2023","count_sup":"2070","rate":"18.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"FA_Homicide","period":"2023","count_sup":"892","rate":"8.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"FA_Suicide","period":"2023","count_sup":"1116","rate":"10.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"All_Homicide","period":"2023","count_sup":"42","rate":"2.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"All_Suicide","period":"2023","count_sup":"223","rate":"15.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"Drug_OD","period":"2023","count_sup":"302","rate":"21.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"FA_Deaths","period":"2023","count_sup":"73","rate":"5.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"FA_Homicide","period":"2023","count_sup":"20","rate":"1.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"FA_Suicide","period":"2023","count_sup":"50","rate":"3.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"All_Homicide","period":"2023","count_sup":"49","rate":"2.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"All_Suicide","period":"2023","count_sup":"460","rate":"23.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"Drug_OD","period":"2023","count_sup":"345","rate":"17.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"FA_Deaths","period":"2023","count_sup":"356","rate":"18.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"FA_Homicide","period":"2023","count_sup":"33","rate":"1.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"FA_Suicide","period":"2023","count_sup":"304","rate":"15.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"All_Homicide","period":"2023","count_sup":"1171","rate":"9.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"All_Suicide","period":"2023","count_sup":"1567","rate":"12.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"Drug_OD","period":"2023","count_sup":"3374","rate":"26.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"FA_Deaths","period":"2023","count_sup":"1691","rate":"13.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"FA_Homicide","period":"2023","count_sup":"962","rate":"7.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"FA_Suicide","period":"2023","count_sup":"688","rate":"5.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"All_Homicide","period":"2023","count_sup":"523","rate":"7.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"All_Suicide","period":"2023","count_sup":"1187","rate":"17.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"Drug_OD","period":"2023","count_sup":"2153","rate":"31.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"FA_Deaths","period":"2023","count_sup":"1258","rate":"18.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"FA_Homicide","period":"2023","count_sup":"436","rate":"6.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"FA_Suicide","period":"2023","count_sup":"757","rate":"11.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"All_Homicide","period":"2023","count_sup":"101","rate":"3.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"All_Suicide","period":"2023","count_sup":"504","rate":"15.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"Drug_OD","period":"2023","count_sup":"391","rate":"12.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"FA_Deaths","period":"2023","count_sup":"341","rate":"10.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"FA_Homicide","period":"2023","count_sup":"73","rate":"2.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"FA_Suicide","period":"2023","count_sup":"266","rate":"8.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"All_Homicide","period":"2023","count_sup":"186","rate":"6.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"All_Suicide","period":"2023","count_sup":"569","rate":"19.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"Drug_OD","period":"2023","count_sup":"587","rate":"20.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"FA_Deaths","period":"2023","count_sup":"475","rate":"16.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"FA_Homicide","period":"2023","count_sup":"139","rate":"4.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"FA_Suicide","period":"2023","count_sup":"320","rate":"10.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"All_Homicide","period":"2023","count_sup":"316","rate":"7.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"All_Suicide","period":"2023","count_sup":"813","rate":"18.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"Drug_OD","period":"2023","count_sup":"2017","rate":"44.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"FA_Deaths","period":"2023","count_sup":"841","rate":"18.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"FA_Homicide","period":"2023","count_sup":"260","rate":"5.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"FA_Suicide","period":"2023","count_sup":"542","rate":"12.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"All_Homicide","period":"2023","count_sup":"837","rate":"18.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"All_Suicide","period":"2023","count_sup":"719","rate":"15.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"Drug_OD","period":"2023","count_sup":"2167","rate":"47.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"FA_Deaths","period":"2023","count_sup":"1261","rate":"27.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"FA_Homicide","period":"2023","count_sup":"738","rate":"16.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"FA_Suicide","period":"2023","count_sup":"485","rate":"10.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"All_Homicide","period":"2023","count_sup":"48","rate":"3.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"All_Suicide","period":"2023","count_sup":"274","rate":"19.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"Drug_OD","period":"2023","count_sup":"564","rate":"40.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"FA_Deaths","period":"2023","count_sup":"200","rate":"14.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"FA_Homicide","period":"2023","count_sup":"36","rate":"2.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"FA_Suicide","period":"2023","count_sup":"158","rate":"11.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"All_Homicide","period":"2023","count_sup":"582","rate":"9.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"All_Suicide","period":"2023","count_sup":"599","rate":"9.699999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"Drug_OD","period":"2023","count_sup":"2476","rate":"40.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"FA_Deaths","period":"2023","count_sup":"737","rate":"11.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"FA_Suicide","period":"2023","count_sup":"267","rate":"4.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"FA_Homicide","period":"2023","count_sup":"461","rate":"7.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"All_Homicide","period":"2023","count_sup":"182","rate":"2.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"All_Suicide","period":"2023","count_sup":"658","rate":"9.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"Drug_OD","period":"2023","count_sup":"2293","rate":"32.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"FA_Deaths","period":"2023","count_sup":"270","rate":"3.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"FA_Homicide","period":"2023","count_sup":"121","rate":"1.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"FA_Suicide","period":"2023","count_sup":"147","rate":"2.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"All_Homicide","period":"2023","count_sup":"637","rate":"6.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"All_Suicide","period":"2023","count_sup":"1529","rate":"15.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"Drug_OD","period":"2023","count_sup":"2736","rate":"27.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"FA_Deaths","period":"2023","count_sup":"1384","rate":"13.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"FA_Homicide","period":"2023","count_sup":"518","rate":"5.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"FA_Suicide","period":"2023","count_sup":"836","rate":"8.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"All_Homicide","period":"2023","count_sup":"197","rate":"3.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"All_Suicide","period":"2023","count_sup":"812","rate":"14.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"Drug_OD","period":"2023","count_sup":"1246","rate":"21.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"FA_Deaths","period":"2023","count_sup":"525","rate":"9.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"FA_Homicide","period":"2023","count_sup":"128","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"FA_Suicide","period":"2023","count_sup":"379","rate":"6.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"All_Homicide","period":"2023","count_sup":"543","rate":"18.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"All_Suicide","period":"2023","count_sup":"457","rate":"15.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"Drug_OD","period":"2023","count_sup":"681","rate":"23.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"FA_Deaths","period":"2023","count_sup":"844","rate":"28.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"FA_Homicide","period":"2023","count_sup":"493","rate":"16.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"FA_Suicide","period":"2023","count_sup":"324","rate":"11.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"All_Homicide","period":"2023","count_sup":"612","rate":"9.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"All_Suicide","period":"2023","count_sup":"1143","rate":"18.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"Drug_OD","period":"2023","count_sup":"1893","rate":"30.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"FA_Deaths","period":"2023","count_sup":"1324","rate":"21.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"FA_Homicide","period":"2023","count_sup":"526","rate":"8.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"FA_Suicide","period":"2023","count_sup":"746","rate":"12.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"All_Homicide","period":"2023","count_sup":"50","rate":"4.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"All_Suicide","period":"2023","count_sup":"310","rate":"27.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"Drug_OD","period":"2023","count_sup":"170","rate":"15.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"FA_Deaths","period":"2023","count_sup":"247","rate":"21.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"FA_Homicide","period":"2023","count_sup":"30","rate":"2.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"FA_Suicide","period":"2023","count_sup":"206","rate":"18.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"All_Homicide","period":"2023","count_sup":"64","rate":"3.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"All_Suicide","period":"2023","count_sup":"284","rate":"14.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"Drug_OD","period":"2023","count_sup":"150","rate":"7.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"FA_Deaths","period":"2023","count_sup":"213","rate":"10.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"FA_Homicide","period":"2023","count_sup":"34","rate":"1.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"FA_Suicide","period":"2023","count_sup":"165","rate":"8.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"All_Homicide","period":"2023","count_sup":"258","rate":"8.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"All_Suicide","period":"2023","count_sup":"690","rate":"21.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"Drug_OD","period":"2023","count_sup":"1213","rate":"38.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"FA_Deaths","period":"2023","count_sup":"616","rate":"19.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"FA_Homicide","period":"2023","count_sup":"185","rate":"5.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"FA_Suicide","period":"2023","count_sup":"417","rate":"13.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"All_Homicide","period":"2023","count_sup":"29","rate":"2.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"All_Suicide","period":"2023","count_sup":"221","rate":"15.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"Drug_OD","period":"2023","count_sup":"423","rate":"30.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"FA_Deaths","period":"2023","count_sup":"143","rate":"10.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"FA_Homicide","period":"2023","count_sup":"14","rate":"1.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"FA_Suicide","period":"2023","count_sup":"122","rate":"8.699999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"All_Homicide","period":"2023","count_sup":"293","rate":"3.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"All_Suicide","period":"2023","count_sup":"709","rate":"7.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"Drug_OD","period":"2023","count_sup":"2608","rate":"28.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"FA_Deaths","period":"2023","count_sup":"430","rate":"4.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"FA_Homicide","period":"2023","count_sup":"203","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"FA_Suicide","period":"2023","count_sup":"214","rate":"2.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"All_Homicide","period":"2023","count_sup":"290","rate":"13.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"All_Suicide","period":"2023","count_sup":"489","rate":"23.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"Drug_OD","period":"2023","count_sup":"965","rate":"45.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"FA_Deaths","period":"2023","count_sup":"530","rate":"25.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"FA_Homicide","period":"2023","count_sup":"218","rate":"10.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"FA_Suicide","period":"2023","count_sup":"284","rate":"13.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"All_Homicide","period":"2023","count_sup":"745","rate":"3.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"All_Suicide","period":"2023","count_sup":"1717","rate":"8.800000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"Drug_OD","period":"2023","count_sup":"6098","rate":"31.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"FA_Deaths","period":"2023","count_sup":"943","rate":"4.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"FA_Homicide","period":"2023","count_sup":"430","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"FA_Suicide","period":"2023","count_sup":"491","rate":"2.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"All_Homicide","period":"2023","count_sup":"887","rate":"8.199999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"All_Suicide","period":"2023","count_sup":"1597","rate":"14.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"Drug_OD","period":"2023","count_sup":"3370","rate":"31.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"FA_Deaths","period":"2023","count_sup":"1803","rate":"16.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"FA_Homicide","period":"2023","count_sup":"727","rate":"6.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"FA_Suicide","period":"2023","count_sup":"1000","rate":"9.199999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"All_Homicide","period":"2023","count_sup":"24","rate":"3.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"All_Suicide","period":"2023","count_sup":"142","rate":"18.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"Drug_OD","period":"2023","count_sup":"111","rate":"14.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"FA_Deaths","period":"2023","count_sup":"103","rate":"13.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"FA_Homicide","period":"2023","count_sup":"17","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"FA_Suicide","period":"2023","count_sup":"85","rate":"10.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"All_Homicide","period":"2023","count_sup":"869","rate":"7.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"All_Suicide","period":"2023","count_sup":"1792","rate":"15.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"Drug_OD","period":"2023","count_sup":"4557","rate":"38.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"FA_Deaths","period":"2023","count_sup":"1768","rate":"15.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"FA_Homicide","period":"2023","count_sup":"690","rate":"5.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"FA_Suicide","period":"2023","count_sup":"1039","rate":"8.800000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"All_Homicide","period":"2023","count_sup":"293","rate":"7.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"All_Suicide","period":"2023","count_sup":"893","rate":"22.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"Drug_OD","period":"2023","count_sup":"1215","rate":"30.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"FA_Deaths","period":"2023","count_sup":"814","rate":"20.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"FA_Homicide","period":"2023","count_sup":"221","rate":"5.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"FA_Suicide","period":"2023","count_sup":"573","rate":"14.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"All_Homicide","period":"2023","count_sup":"188","rate":"4.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"All_Suicide","period":"2023","count_sup":"888","rate":"21.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"Drug_OD","period":"2023","count_sup":"1674","rate":"39.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"FA_Deaths","period":"2023","count_sup":"642","rate":"15.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"FA_Homicide","period":"2023","count_sup":"134","rate":"3.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"FA_Suicide","period":"2023","count_sup":"489","rate":"11.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"All_Homicide","period":"2023","count_sup":"914","rate":"7.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"All_Suicide","period":"2023","count_sup":"1976","rate":"15.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"Drug_OD","period":"2023","count_sup":"4479","rate":"34.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"FA_Deaths","period":"2023","count_sup":"1807","rate":"13.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"FA_Homicide","period":"2023","count_sup":"693","rate":"5.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"FA_Suicide","period":"2023","count_sup":"1077","rate":"8.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"All_Homicide","period":"2023","count_sup":"30","rate":"2.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"All_Suicide","period":"2023","count_sup":"112","rate":"10.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"Drug_OD","period":"2023","count_sup":"393","rate":"35.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"FA_Deaths","period":"2023","count_sup":"58","rate":"5.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"FA_Homicide","period":"2023","count_sup":"18","rate":"1.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"FA_Suicide","period":"2023","count_sup":"38","rate":"3.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"All_Homicide","period":"2023","count_sup":"565","rate":"10.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"All_Suicide","period":"2023","count_sup":"818","rate":"15.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"Drug_OD","period":"2023","count_sup":"2094","rate":"39.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"FA_Deaths","period":"2023","count_sup":"1019","rate":"19.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"FA_Homicide","period":"2023","count_sup":"453","rate":"8.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"FA_Suicide","period":"2023","count_sup":"533","rate":"9.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"All_Homicide","period":"2023","count_sup":"38","rate":"4.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"All_Suicide","period":"2023","count_sup":"181","rate":"19.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"Drug_OD","period":"2023","count_sup":"75","rate":"8.199999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"FA_Deaths","period":"2023","count_sup":"112","rate":"12.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"FA_Homicide","period":"2023","count_sup":"11","rate":"1.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"FA_Suicide","period":"2023","count_sup":"89","rate":"9.699999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"All_Homicide","period":"2023","count_sup":"777","rate":"10.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"All_Suicide","period":"2023","count_sup":"1279","rate":"17.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"Drug_OD","period":"2023","count_sup":"3528","rate":"49.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"FA_Deaths","period":"2023","count_sup":"1587","rate":"22.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"FA_Homicide","period":"2023","count_sup":"667","rate":"9.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"FA_Suicide","period":"2023","count_sup":"878","rate":"12.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"All_Homicide","period":"2023","count_sup":"2159","rate":"7.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"All_Suicide","period":"2023","count_sup":"4382","rate":"14.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"Drug_OD","period":"2023","count_sup":"5368","rate":"17.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"FA_Deaths","period":"2023","count_sup":"4561","rate":"15.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"FA_Homicide","period":"2023","count_sup":"1706","rate":"5.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"FA_Suicide","period":"2023","count_sup":"2697","rate":"8.800000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"All_Homicide","period":"2023","count_sup":"76","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"All_Suicide","period":"2023","count_sup":"706","rate":"20.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"Drug_OD","period":"2023","count_sup":"608","rate":"17.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"FA_Deaths","period":"2023","count_sup":"489","rate":"14.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"FA_Homicide","period":"2023","count_sup":"61","rate":"1.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"FA_Suicide","period":"2023","count_sup":"414","rate":"12.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"All_Homicide","period":"2023","count_sup":"21","rate":"3.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"All_Suicide","period":"2023","count_sup":"125","rate":"19.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"Drug_OD","period":"2023","count_sup":"247","rate":"38.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"FA_Deaths","period":"2023","count_sup":"83","rate":"12.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"FA_Homicide","period":"2023","count_sup":"14","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"FA_Suicide","period":"2023","count_sup":"68","rate":"10.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"All_Homicide","period":"2023","count_sup":"576","rate":"6.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"All_Suicide","period":"2023","count_sup":"1243","rate":"14.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"Drug_OD","period":"2023","count_sup":"2370","rate":"27.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"FA_Deaths","period":"2023","count_sup":"1237","rate":"14.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"FA_Homicide","period":"2023","count_sup":"475","rate":"5.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"FA_Suicide","period":"2023","count_sup":"730","rate":"8.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"All_Homicide","period":"2023","count_sup":"414","rate":"5.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"All_Suicide","period":"2023","count_sup":"1287","rate":"16.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"Drug_OD","period":"2023","count_sup":"3315","rate":"42.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"FA_Deaths","period":"2023","count_sup":"1053","rate":"13.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"FA_Homicide","period":"2023","count_sup":"317","rate":"4.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"FA_Suicide","period":"2023","count_sup":"696","rate":"8.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"All_Homicide","period":"2023","count_sup":"88","rate":"5.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"All_Suicide","period":"2023","count_sup":"349","rate":"19.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"Drug_OD","period":"2023","count_sup":"1357","rate":"76.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"FA_Deaths","period":"2023","count_sup":"315","rate":"17.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"FA_Homicide","period":"2023","count_sup":"62","rate":"3.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"FA_Suicide","period":"2023","count_sup":"244","rate":"13.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"All_Homicide","period":"2023","count_sup":"284","rate":"4.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"All_Suicide","period":"2023","count_sup":"920","rate":"15.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"FA_Deaths","period":"2023","count_sup":"762","rate":"12.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"Drug_OD","period":"2023","count_sup":"1663","rate":"28.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"FA_Homicide","period":"2023","count_sup":"236","rate":"4.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"FA_Suicide","period":"2023","count_sup":"502","rate":"8.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"All_Homicide","period":"2023","count_sup":"18","rate":"3.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"All_Suicide","period":"2023","count_sup":"157","rate":"26.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"FA_Suicide","period":"2023","count_sup":"116","rate":"19.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"Drug_OD","period":"2023","count_sup":"122","rate":"20.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"FA_Deaths","period":"2023","count_sup":"130","rate":"22.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"FA_Homicide","period":"2023","count_sup":"10","rate":"1.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"FA_Deaths","period":"2024","count_sup":"1212","rate":"23.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"FA_Homicide","period":"2024","count_sup":"562","rate":"11.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"All_Homicide","period":"2024","count_sup":"645","rate":"12.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"All_Suicide","period":"2024","count_sup":"837","rate":"16.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"Drug_OD","period":"2024","count_sup":"1179","rate":"23.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"01","name":"Alabama","intent":"FA_Suicide","period":"2024","count_sup":"622","rate":"12.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"All_Homicide","period":"2024","count_sup":"56","rate":"7.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"All_Suicide","period":"2024","count_sup":"222","rate":"30.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"Drug_OD","period":"2024","count_sup":"329","rate":"44.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"FA_Deaths","period":"2024","count_sup":"182","rate":"24.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"FA_Homicide","period":"2024","count_sup":"33","rate":"4.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"02","name":"Alaska","intent":"FA_Suicide","period":"2024","count_sup":"141","rate":"19.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"All_Homicide","period":"2024","count_sup":"467","rate":"6.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"All_Suicide","period":"2024","count_sup":"1516","rate":"20.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"Drug_OD","period":"2024","count_sup":"2324","rate":"31.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"FA_Deaths","period":"2024","count_sup":"1331","rate":"17.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"FA_Homicide","period":"2024","count_sup":"329","rate":"4.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"04","name":"Arizona","intent":"FA_Suicide","period":"2024","count_sup":"933","rate":"12.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"All_Homicide","period":"2024","count_sup":"247","rate":"8.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"All_Suicide","period":"2024","count_sup":"592","rate":"19.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"Drug_OD","period":"2024","count_sup":"382","rate":"12.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"FA_Deaths","period":"2024","count_sup":"638","rate":"20.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"FA_Homicide","period":"2024","count_sup":"211","rate":"6.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"05","name":"Arkansas","intent":"FA_Suicide","period":"2024","count_sup":"402","rate":"13.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"All_Homicide","period":"2024","count_sup":"1768","rate":"4.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"All_Suicide","period":"2024","count_sup":"4022","rate":"10.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"Drug_OD","period":"2024","count_sup":"8593","rate":"22.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"FA_Deaths","period":"2024","count_sup":"2853","rate":"7.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"FA_Homicide","period":"2024","count_sup":"1204","rate":"3.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"06","name":"California","intent":"FA_Suicide","period":"2024","count_sup":"1530","rate":"3.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"All_Homicide","period":"2024","count_sup":"305","rate":"5.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"All_Suicide","period":"2024","count_sup":"1313","rate":"22.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"Drug_OD","period":"2024","count_sup":"1445","rate":"24.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"FA_Deaths","period":"2024","count_sup":"961","rate":"16.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"FA_Homicide","period":"2024","count_sup":"209","rate":"3.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"08","name":"Colorado","intent":"FA_Suicide","period":"2024","count_sup":"712","rate":"12.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"All_Homicide","period":"2024","count_sup":"104","rate":"2.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"All_Suicide","period":"2024","count_sup":"394","rate":"10.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"Drug_OD","period":"2024","count_sup":"926","rate":"25.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"FA_Deaths","period":"2024","count_sup":"224","rate":"6.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"FA_Homicide","period":"2024","count_sup":"69","rate":"1.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"09","name":"Connecticut","intent":"FA_Suicide","period":"2024","count_sup":"149","rate":"4.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"All_Homicide","period":"2024","count_sup":"67","rate":"6.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"All_Suicide","period":"2024","count_sup":"125","rate":"12.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"Drug_OD","period":"2024","count_sup":"324","rate":"31.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"FA_Deaths","period":"2024","count_sup":"123","rate":"11.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"FA_Homicide","period":"2024","count_sup":"50","rate":"4.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"10","name":"Delaware","intent":"FA_Suicide","period":"2024","count_sup":"71","rate":"6.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"All_Homicide","period":"2024","count_sup":"172","rate":"25.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"All_Suicide","period":"2024","count_sup":"44","rate":"6.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"Drug_OD","period":"2024","count_sup":"312","rate":"46.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"FA_Deaths","period":"2024","count_sup":"148","rate":"21.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"FA_Homicide","period":"2024","count_sup":"134","rate":"19.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"11","name":"District of Columbia","intent":"FA_Suicide","period":"2024","count_sup":"13","rate":"1.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"All_Homicide","period":"2024","count_sup":"1183","rate":"5.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"All_Suicide","period":"2024","count_sup":"3633","rate":"16.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"Drug_OD","period":"2024","count_sup":"4620","rate":"20.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"FA_Deaths","period":"2024","count_sup":"3191","rate":"14.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"FA_Homicide","period":"2024","count_sup":"889","rate":"3.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"12","name":"Florida","intent":"FA_Suicide","period":"2024","count_sup":"2228","rate":"9.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"All_Homicide","period":"2024","count_sup":"1001","rate":"9.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"All_Suicide","period":"2024","count_sup":"1648","rate":"14.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"Drug_OD","period":"2024","count_sup":"1934","rate":"17.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"FA_Deaths","period":"2024","count_sup":"1985","rate":"18.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"FA_Homicide","period":"2024","count_sup":"815","rate":"7.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"13","name":"Georgia","intent":"FA_Suicide","period":"2024","count_sup":"1112","rate":"10.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"All_Homicide","period":"2024","count_sup":"39","rate":"2.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"All_Suicide","period":"2024","count_sup":"200","rate":"13.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"Drug_OD","period":"2024","count_sup":"313","rate":"21.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"FA_Deaths","period":"2024","count_sup":"56","rate":"3.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"FA_Homicide","period":"2024","count_sup":"20","rate":"1.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"15","name":"Hawaii","intent":"FA_Suicide","period":"2024","count_sup":"31","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"All_Homicide","period":"2024","count_sup":"36","rate":"1.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"All_Suicide","period":"2024","count_sup":"437","rate":"22.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"Drug_OD","period":"2024","count_sup":"293","rate":"14.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"FA_Deaths","period":"2024","count_sup":"331","rate":"16.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"FA_Homicide","period":"2024","count_sup":"26","rate":"1.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"16","name":"Idaho","intent":"FA_Suicide","period":"2024","count_sup":"286","rate":"14.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"All_Homicide","period":"2024","count_sup":"1058","rate":"8.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"All_Suicide","period":"2024","count_sup":"1426","rate":"11.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"Drug_OD","period":"2024","count_sup":"2374","rate":"18.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"FA_Deaths","period":"2024","count_sup":"1563","rate":"12.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"FA_Homicide","period":"2024","count_sup":"872","rate":"6.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"17","name":"Illinois","intent":"FA_Suicide","period":"2024","count_sup":"651","rate":"5.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"All_Homicide","period":"2024","count_sup":"482","rate":"7.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"All_Suicide","period":"2024","count_sup":"1175","rate":"17.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"Drug_OD","period":"2024","count_sup":"1627","rate":"23.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"FA_Deaths","period":"2024","count_sup":"1196","rate":"17.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"FA_Homicide","period":"2024","count_sup":"380","rate":"5.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"18","name":"Indiana","intent":"FA_Suicide","period":"2024","count_sup":"768","rate":"11.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"All_Homicide","period":"2024","count_sup":"105","rate":"3.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"All_Suicide","period":"2024","count_sup":"548","rate":"17.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"Drug_OD","period":"2024","count_sup":"373","rate":"11.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"FA_Deaths","period":"2024","count_sup":"389","rate":"12.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"FA_Homicide","period":"2024","count_sup":"67","rate":"2.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"19","name":"Iowa","intent":"FA_Suicide","period":"2024","count_sup":"318","rate":"9.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"All_Homicide","period":"2024","count_sup":"156","rate":"5.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"All_Suicide","period":"2024","count_sup":"527","rate":"17.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"Drug_OD","period":"2024","count_sup":"529","rate":"18.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"FA_Deaths","period":"2024","count_sup":"446","rate":"15.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"FA_Homicide","period":"2024","count_sup":"123","rate":"4.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"20","name":"Kansas","intent":"FA_Suicide","period":"2024","count_sup":"316","rate":"10.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"All_Homicide","period":"2024","count_sup":"314","rate":"6.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"All_Suicide","period":"2024","count_sup":"844","rate":"18.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"Drug_OD","period":"2024","count_sup":"1435","rate":"31.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"FA_Deaths","period":"2024","count_sup":"870","rate":"19.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"FA_Homicide","period":"2024","count_sup":"265","rate":"5.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"21","name":"Kentucky","intent":"FA_Suicide","period":"2024","count_sup":"572","rate":"12.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"All_Homicide","period":"2024","count_sup":"659","rate":"14.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"All_Suicide","period":"2024","count_sup":"654","rate":"14.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"Drug_OD","period":"2024","count_sup":"1428","rate":"31.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"FA_Deaths","period":"2024","count_sup":"1031","rate":"22.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"FA_Homicide","period":"2024","count_sup":"562","rate":"12.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"22","name":"Louisiana","intent":"FA_Suicide","period":"2024","count_sup":"443","rate":"9.699999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"All_Homicide","period":"2024","count_sup":"34","rate":"2.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"All_Suicide","period":"2024","count_sup":"285","rate":"20.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"Drug_OD","period":"2024","count_sup":"452","rate":"32.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"FA_Deaths","period":"2024","count_sup":"181","rate":"13.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"FA_Homicide","period":"2024","count_sup":"16","rate":"1.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"23","name":"Maine","intent":"FA_Suicide","period":"2024","count_sup":"157","rate":"11.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"All_Homicide","period":"2024","count_sup":"529","rate":"8.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"All_Suicide","period":"2024","count_sup":"630","rate":"10.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"Drug_OD","period":"2024","count_sup":"1707","rate":"27.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"FA_Deaths","period":"2024","count_sup":"716","rate":"11.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"FA_Homicide","period":"2024","count_sup":"404","rate":"6.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"24","name":"Maryland","intent":"FA_Suicide","period":"2024","count_sup":"302","rate":"4.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"All_Homicide","period":"2024","count_sup":"153","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"All_Suicide","period":"2024","count_sup":"648","rate":"9.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"Drug_OD","period":"2024","count_sup":"1503","rate":"21.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"FA_Deaths","period":"2024","count_sup":"287","rate":"4.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"FA_Homicide","period":"2024","count_sup":"96","rate":"1.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"25","name":"Massachusetts","intent":"FA_Suicide","period":"2024","count_sup":"184","rate":"2.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"All_Homicide","period":"2024","count_sup":"538","rate":"5.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"All_Suicide","period":"2024","count_sup":"1448","rate":"14.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"Drug_OD","period":"2024","count_sup":"1802","rate":"18.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"FA_Deaths","period":"2024","count_sup":"1228","rate":"12.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"FA_Homicide","period":"2024","count_sup":"405","rate":"4.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"26","name":"Michigan","intent":"FA_Suicide","period":"2024","count_sup":"801","rate":"8.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"All_Homicide","period":"2024","count_sup":"192","rate":"3.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"All_Suicide","period":"2024","count_sup":"818","rate":"14.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"Drug_OD","period":"2024","count_sup":"914","rate":"15.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"FA_Deaths","period":"2024","count_sup":"582","rate":"10.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"FA_Homicide","period":"2024","count_sup":"142","rate":"2.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"27","name":"Minnesota","intent":"FA_Suicide","period":"2024","count_sup":"417","rate":"7.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"All_Homicide","period":"2024","count_sup":"548","rate":"18.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"All_Suicide","period":"2024","count_sup":"450","rate":"15.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"Drug_OD","period":"2024","count_sup":"498","rate":"16.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"FA_Deaths","period":"2024","count_sup":"810","rate":"27.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"FA_Homicide","period":"2024","count_sup":"469","rate":"16.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"28","name":"Mississippi","intent":"FA_Suicide","period":"2024","count_sup":"313","rate":"10.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"All_Homicide","period":"2024","count_sup":"555","rate":"9.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"All_Suicide","period":"2024","count_sup":"1152","rate":"18.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"Drug_OD","period":"2024","count_sup":"1358","rate":"21.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"FA_Deaths","period":"2024","count_sup":"1234","rate":"19.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"FA_Homicide","period":"2024","count_sup":"460","rate":"7.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"29","name":"Missouri","intent":"FA_Suicide","period":"2024","count_sup":"730","rate":"11.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"All_Homicide","period":"2024","count_sup":"48","rate":"4.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"All_Suicide","period":"2024","count_sup":"320","rate":"28.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"Drug_OD","period":"2024","count_sup":"143","rate":"12.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"FA_Deaths","period":"2024","count_sup":"247","rate":"21.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"FA_Homicide","period":"2024","count_sup":"25","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"30","name":"Montana","intent":"FA_Suicide","period":"2024","count_sup":"212","rate":"18.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"All_Homicide","period":"2024","count_sup":"59","rate":"3.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"All_Suicide","period":"2024","count_sup":"297","rate":"15.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"Drug_OD","period":"2024","count_sup":"130","rate":"6.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"FA_Deaths","period":"2024","count_sup":"218","rate":"11.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"FA_Homicide","period":"2024","count_sup":"43","rate":"2.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"31","name":"Nebraska","intent":"FA_Suicide","period":"2024","count_sup":"170","rate":"8.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"All_Homicide","period":"2024","count_sup":"221","rate":"6.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"All_Suicide","period":"2024","count_sup":"676","rate":"21.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"Drug_OD","period":"2024","count_sup":"1161","rate":"36.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"FA_Deaths","period":"2024","count_sup":"582","rate":"18.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"FA_Homicide","period":"2024","count_sup":"170","rate":"5.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"32","name":"Nevada","intent":"FA_Suicide","period":"2024","count_sup":"402","rate":"12.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"All_Homicide","period":"2024","count_sup":"18","rate":"1.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"All_Suicide","period":"2024","count_sup":"248","rate":"17.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"Drug_OD","period":"2024","count_sup":"262","rate":"18.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"FA_Deaths","period":"2024","count_sup":"152","rate":"10.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"FA_Homicide","period":"2024","count_sup":"11","rate":"0.8000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"33","name":"New Hampshire","intent":"FA_Suicide","period":"2024","count_sup":"133","rate":"9.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"All_Homicide","period":"2024","count_sup":"264","rate":"2.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"All_Suicide","period":"2024","count_sup":"682","rate":"7.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"Drug_OD","period":"2024","count_sup":"1905","rate":"20.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"FA_Deaths","period":"2024","count_sup":"393","rate":"4.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"FA_Homicide","period":"2024","count_sup":"164","rate":"1.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"34","name":"New Jersey","intent":"FA_Suicide","period":"2024","count_sup":"222","rate":"2.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"All_Homicide","period":"2024","count_sup":"268","rate":"12.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"All_Suicide","period":"2024","count_sup":"532","rate":"25.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"Drug_OD","period":"2024","count_sup":"733","rate":"34.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"FA_Deaths","period":"2024","count_sup":"563","rate":"26.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"FA_Homicide","period":"2024","count_sup":"206","rate":"9.699999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"35","name":"New Mexico","intent":"FA_Suicide","period":"2024","count_sup":"317","rate":"15.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"All_Homicide","period":"2024","count_sup":"693","rate":"3.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"All_Suicide","period":"2024","count_sup":"1701","rate":"8.699999999999999","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"Drug_OD","period":"2024","count_sup":"4238","rate":"21.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"FA_Deaths","period":"2024","count_sup":"896","rate":"4.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"FA_Homicide","period":"2024","count_sup":"362","rate":"1.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"36","name":"New York","intent":"FA_Suicide","period":"2024","count_sup":"503","rate":"2.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"All_Homicide","period":"2024","count_sup":"834","rate":"7.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"All_Suicide","period":"2024","count_sup":"1620","rate":"15.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"Drug_OD","period":"2024","count_sup":"2661","rate":"24.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"FA_Deaths","period":"2024","count_sup":"1835","rate":"16.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"FA_Homicide","period":"2024","count_sup":"688","rate":"6.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"37","name":"North Carolina","intent":"FA_Suicide","period":"2024","count_sup":"1059","rate":"9.800000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"All_Homicide","period":"2024","count_sup":"20","rate":"2.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"All_Suicide","period":"2024","count_sup":"145","rate":"18.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"Drug_OD","period":"2024","count_sup":"93","rate":"11.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"FA_Deaths","period":"2024","count_sup":"95","rate":"12.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"FA_Homicide","period":"2024","count_sup":"11","rate":"1.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"38","name":"North Dakota","intent":"FA_Suicide","period":"2024","count_sup":"81","rate":"10.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"All_Homicide","period":"2024","count_sup":"744","rate":"6.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"All_Suicide","period":"2024","count_sup":"1856","rate":"15.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"Drug_OD","period":"2024","count_sup":"2994","rate":"25.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"FA_Deaths","period":"2024","count_sup":"1745","rate":"14.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"FA_Homicide","period":"2024","count_sup":"577","rate":"4.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"39","name":"Ohio","intent":"FA_Suicide","period":"2024","count_sup":"1115","rate":"9.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"All_Homicide","period":"2024","count_sup":"283","rate":"7.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"All_Suicide","period":"2024","count_sup":"868","rate":"21.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"Drug_OD","period":"2024","count_sup":"967","rate":"23.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"FA_Deaths","period":"2024","count_sup":"794","rate":"19.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"FA_Homicide","period":"2024","count_sup":"204","rate":"5.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"40","name":"Oklahoma","intent":"FA_Suicide","period":"2024","count_sup":"560","rate":"13.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"All_Homicide","period":"2024","count_sup":"171","rate":"4.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"All_Suicide","period":"2024","count_sup":"941","rate":"22.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"Drug_OD","period":"2024","count_sup":"1392","rate":"32.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"FA_Deaths","period":"2024","count_sup":"663","rate":"15.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"FA_Homicide","period":"2024","count_sup":"120","rate":"2.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"41","name":"Oregon","intent":"FA_Suicide","period":"2024","count_sup":"524","rate":"12.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"All_Homicide","period":"2024","count_sup":"684","rate":"5.300000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"All_Suicide","period":"2024","count_sup":"1845","rate":"14.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"Drug_OD","period":"2024","count_sup":"3149","rate":"24.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"FA_Deaths","period":"2024","count_sup":"1624","rate":"12.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"FA_Homicide","period":"2024","count_sup":"503","rate":"3.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"42","name":"Pennsylvania","intent":"FA_Suicide","period":"2024","count_sup":"1079","rate":"8.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"All_Homicide","period":"2024","count_sup":"20","rate":"1.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"All_Suicide","period":"2024","count_sup":"105","rate":"9.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"Drug_OD","period":"2024","count_sup":"311","rate":"28.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"FA_Deaths","period":"2024","count_sup":"55","rate":"5.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"FA_Homicide","period":"2024","count_sup":"12","rate":"1.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"44","name":"Rhode Island","intent":"FA_Suicide","period":"2024","count_sup":"42","rate":"3.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"All_Homicide","period":"2024","count_sup":"505","rate":"9.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"All_Suicide","period":"2024","count_sup":"904","rate":"16.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"Drug_OD","period":"2024","count_sup":"1399","rate":"26.00000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"FA_Deaths","period":"2024","count_sup":"1064","rate":"19.80000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"FA_Homicide","period":"2024","count_sup":"417","rate":"7.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"45","name":"South Carolina","intent":"FA_Suicide","period":"2024","count_sup":"612","rate":"11.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"All_Homicide","period":"2024","count_sup":"55","rate":"6.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"All_Suicide","period":"2024","count_sup":"198","rate":"21.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"Drug_OD","period":"2024","count_sup":"81","rate":"8.800000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"FA_Deaths","period":"2024","count_sup":"159","rate":"17.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"FA_Homicide","period":"2024","count_sup":"29","rate":"3.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"46","name":"South Dakota","intent":"FA_Suicide","period":"2024","count_sup":"117","rate":"12.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"All_Homicide","period":"2024","count_sup":"697","rate":"9.800000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"All_Suicide","period":"2024","count_sup":"1229","rate":"17.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"Drug_OD","period":"2024","count_sup":"2402","rate":"33.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"FA_Deaths","period":"2024","count_sup":"1448","rate":"20.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"FA_Homicide","period":"2024","count_sup":"578","rate":"8.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"47","name":"Tennessee","intent":"FA_Suicide","period":"2024","count_sup":"816","rate":"11.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"All_Homicide","period":"2024","count_sup":"1851","rate":"6.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"All_Suicide","period":"2024","count_sup":"4490","rate":"14.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"Drug_OD","period":"2024","count_sup":"4637","rate":"15.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"FA_Deaths","period":"2024","count_sup":"4389","rate":"14.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"FA_Homicide","period":"2024","count_sup":"1450","rate":"4.800000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"48","name":"Texas","intent":"FA_Suicide","period":"2024","count_sup":"2779","rate":"9.100000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"All_Homicide","period":"2024","count_sup":"82","rate":"2.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"All_Suicide","period":"2024","count_sup":"665","rate":"19.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"Drug_OD","period":"2024","count_sup":"589","rate":"17.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"FA_Deaths","period":"2024","count_sup":"454","rate":"13.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"FA_Homicide","period":"2024","count_sup":"58","rate":"1.700000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"49","name":"Utah","intent":"FA_Suicide","period":"2024","count_sup":"378","rate":"11.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"All_Homicide","period":"2024","count_sup":"21","rate":"3.200000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"All_Suicide","period":"2024","count_sup":"105","rate":"16.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"Drug_OD","period":"2024","count_sup":"198","rate":"30.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"FA_Deaths","period":"2024","count_sup":"76","rate":"11.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"FA_Homicide","period":"2024","count_sup":"12","rate":"1.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"50","name":"Vermont","intent":"FA_Suicide","period":"2024","count_sup":"61","rate":"9.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"All_Homicide","period":"2024","count_sup":"477","rate":"5.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"All_Suicide","period":"2024","count_sup":"1196","rate":"13.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"Drug_OD","period":"2024","count_sup":"1440","rate":"16.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"FA_Deaths","period":"2024","count_sup":"1153","rate":"13.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"FA_Homicide","period":"2024","count_sup":"395","rate":"4.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"51","name":"Virginia","intent":"FA_Suicide","period":"2024","count_sup":"729","rate":"8.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"All_Homicide","period":"2024","count_sup":"344","rate":"4.400000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"All_Suicide","period":"2024","count_sup":"1221","rate":"15.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"Drug_OD","period":"2024","count_sup":"2987","rate":"38.20000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"FA_Deaths","period":"2024","count_sup":"915","rate":"11.70000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"FA_Homicide","period":"2024","count_sup":"235","rate":"3.000000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"53","name":"Washington","intent":"FA_Suicide","period":"2024","count_sup":"647","rate":"8.300000000000001","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"All_Homicide","period":"2024","count_sup":"97","rate":"5.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"All_Suicide","period":"2024","count_sup":"303","rate":"17.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"Drug_OD","period":"2024","count_sup":"808","rate":"45.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"FA_Deaths","period":"2024","count_sup":"281","rate":"15.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"FA_Homicide","period":"2024","count_sup":"64","rate":"3.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"54","name":"West Virginia","intent":"FA_Suicide","period":"2024","count_sup":"203","rate":"11.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"All_Homicide","period":"2024","count_sup":"266","rate":"4.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"All_Suicide","period":"2024","count_sup":"920","rate":"15.60000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"FA_Deaths","period":"2024","count_sup":"735","rate":"12.40000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"Drug_OD","period":"2024","count_sup":"1070","rate":"18.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"FA_Homicide","period":"2024","count_sup":"207","rate":"3.500000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"55","name":"Wisconsin","intent":"FA_Suicide","period":"2024","count_sup":"507","rate":"8.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"All_Homicide","period":"2024","count_sup":"27","rate":"4.600000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"All_Suicide","period":"2024","count_sup":"169","rate":"28.90000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"FA_Suicide","period":"2024","count_sup":"123","rate":"21.10000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"Drug_OD","period":"2024","count_sup":"107","rate":"18.30000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"FA_Deaths","period":"2024","count_sup":"143","rate":"24.50000000000000","data_as_of":"2026-06-22T00:00:00.000"}
+,{"geoid":"56","name":"Wyoming","intent":"FA_Homicide","period":"2024","count_sup":"11","rate":"1.900000000000000","data_as_of":"2026-06-22T00:00:00.000"}]
