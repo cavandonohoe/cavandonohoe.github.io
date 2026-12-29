@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-12-27T20:40:09.044524+00:00",
+  "period_start": "2026-12-20T20:40:09.044524+00:00",
+  "commits": 139,
+  "prs_merged": 33,
+  "merged_prs": [
+    {
+      "number": 402,
+      "title": "deps: bump the npm-minor-patch group in /movie-ranker with 5 updates"
+    },
+    {
+      "number": 403,
+      "title": "Add QR X-ray: animated step-by-step QR code decoder"
+    },
+    {
+      "number": 405,
+      "title": "List changed files in the PR preview comment"
+    },
+    {
+      "number": 406,
+      "title": "Temp: test the changed-files preview comment (do not merge)"
+    },
+    {
+      "number": 404,
+      "title": "Generate IMDb exceptional episodes README tables from results"
+    },
+    {
+      "number": 407,
+      "title": "Skip the site build on PRs that change no site files, cache apt libs"
+    },
+    {
+      "number": 409,
+      "title": "Audit only changed pages in PR Lighthouse, wait for the current preview"
+    },
+    {
+      "number": 411,
+      "title": "List each show's exceptional episodes on chart hover"
+    },
+    {
+      "number": 412,
+      "title": "Show episode air dates in IMDb heatmap hover"
+    },
+    {
+      "number": 414,
+      "title": "Show exceptional episodes in a tap card on phones"
+    },
+    {
+      "number": 415,
+      "title": "Advance Spotify podcast cutoff to December 3, 2026"
+    },
+    {
+      "number": 413,
+      "title": "Add Star Wars: Visions to the weekly IMDb ratings scraper"
+    },
+    {
+      "number": 417,
+      "title": "deps: bump hono from 4.13.18 to 4.13.28 in /tools/tohs-apps-script"
+    },
+    {
+      "number": 418,
+      "title": "Move Detour Finder to Archive"
+    },
+    {
+      "number": 419,
+      "title": "Advance podcast cutoff to December 8 and reconcile saved queue"
+    },
+    {
+      "number": 420,
+      "title": "Show traffic heat dots on Projects menu and Top 5 card badges"
+    },
+    {
+      "number": 421,
+      "title": "Add Site Traffic page"
+    },
+    {
+      "number": 422,
+      "title": "Give the maze art page the standard site navbar"
+    },
+    {
+      "number": 423,
+      "title": "Date the Agent Experiments chart captions"
+    },
+    {
+      "number": 424,
+      "title": "Track CV page views in Google Analytics"
+    },
+    {
+      "number": 425,
+      "title": "Update personal IMDb ratings (December export)"
+    },
+    {
+      "number": 427,
+      "title": "Advance podcast cutoff to December 25 and reconcile saved queue"
+    },
+    {
+      "number": 428,
+      "title": "Add 30-year S&P 500 annual winner rotation and buy-and-hold backtests"
+    },
+    {
+      "number": 429,
+      "title": "Fix annual-winner rendering, add company names, and review desktop/mobile previews"
+    },
+    {
+      "number": 430,
+      "title": "Show percentage growth and annualized return in backtest summary cards"
+    },
+    {
+      "number": 431,
+      "title": "Freeze stock table headers while scrolling"
+    },
+    {
+      "number": 432,
+      "title": "Fix PATHFINDER 2 publication link"
+    },
+    {
+      "number": 433,
+      "title": "Fix NHS-Galleri publication link"
+    },
+    {
+      "number": 435,
+      "title": "Validate PubMed publications without browser-challenge false positives"
+    },
+    {
+      "number": 434,
+      "title": "Define calendar-close and next-close at the top of the S&P 500 backtest"
+    },
+    {
+      "number": 436,
+      "title": "Add a brief 100-year compounding note to the annual winner analysis"
+    },
+    {
+      "number": 426,
+      "title": "Daily movie-ranker matchup email to break rating ties"
+    },
+    {
+      "number": 437,
+      "title": "Prevent daily movie-ranker emails from sending broken voting links"
+    }
+  ]
+}
