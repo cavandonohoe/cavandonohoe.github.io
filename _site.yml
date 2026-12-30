@@ -78,6 +78,8 @@ navbar:
         href: firearm_ownership_mortality.html
       - text: "Saved Podcast Episodes"
         href: https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/
+      - text: "Spotify Listening History"
+        href: spotify_history.html
       - text: "QR X-ray: How a QR Code Becomes Words"
         href: qr-xray/index.html
       - text: "When Were Confederate Statues Erected?"

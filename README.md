@@ -70,6 +70,8 @@ Check out my website at <https://cavandonohoe.github.io>
 - [Saved Podcast
   Episodes](https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/)
   (Shiny)
+- [Spotify Listening
+  History](https://cavandonohoe.github.io/spotify_history.html)
 - [QR X-ray: How a QR Code Becomes
   Words](https://cavandonohoe.github.io/qr-xray/index.html)
 - [When Were Confederate Statues
@@ -275,7 +277,7 @@ above. Regenerated each time `README.Rmd` is knit.
 <img src="images/readme/commit-activity-cumulative-1.png" alt="Two cumulative line charts showing total commits and total lines changed (insertions + deletions) over time, split by Cavan's own commits vs. scheduled-bot commits."  />
 
 *1,876 commits from Dec 2020 to Dec 2026 (763 by me, 1,113 by scheduled
-bots), touching 4,172,579 lines in total.*
+bots), touching 4,171,876 lines in total.*
 
 ## Setup and Local Development
 
@@ -389,6 +391,9 @@ Rscript tests/test_chase_parser.R
   AVCA pages
 - `apps/`: Self-contained Shiny apps (`podcast-dashboard/`,
   `streaming-history/`)
+- `data/spotify/`: Public aggregates behind the Spotify Listening
+  History page, written by `scripts/spotify_page_data.R` from the
+  private streaming-history ingest
 - `movie-ranker/`, `detour-finder/`, `qr-xray/`: side apps kept at the
   top level (detour-finder and qr-xray are served at `/detour-finder/`
   and `/qr-xray/`; movie-ranker deploys from its own root)
