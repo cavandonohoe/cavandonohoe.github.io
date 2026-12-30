@@ -1,6 +1,24 @@
 {
-  "generated_at": "2026-12-29T22:20:28.296225+00:00",
+  "generated_at": "2026-12-30T22:20:44.227713+00:00",
   "events": [
+    {
+      "date": "2026-12-30",
+      "type": "merged_pr",
+      "title": "deps: bump minimatch from 11.0.10 to 11.0.31 in /movie-ranker",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/457"
+    },
+    {
+      "date": "2026-12-30",
+      "type": "merged_pr",
+      "title": "Rebuild CV from latest Google Sheet",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/453"
+    },
+    {
+      "date": "2026-12-30",
+      "type": "merged_pr",
+      "title": "Add static Spotify listening history page",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/455"
+    },
     {
       "date": "2026-12-29",
       "type": "merged_pr",
@@ -18,6 +36,12 @@
       "type": "merged_pr",
       "title": "Remove the commit SHA mosaic",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/452"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "merged_pr",
+      "title": "Google Tasks bridge: repeating tasks, lists, subtasks, moves",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/454"
     },
     {
       "date": "2026-12-29",
@@ -414,15 +438,28 @@
       "type": "merged_pr",
       "title": "Bump body-parser and ip-address in tohs-apps-script lockfile",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/378"
-    },
-    {
-      "date": "2026-11-30",
-      "type": "merged_pr",
-      "title": "deps: bump the npm-minor-patch group in /movie-ranker with 3 updates",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/374"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2026-12-30",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "1 podcast episode added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/a87094cd640e354891d3adfef77b941c48c084ab"
+        },
+        {
+          "emoji": "\ud83d\udcbb",
+          "text": "3 PRs merged"
+        },
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "Podcast + Spotify experience improved",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/455"
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "items": [
@@ -433,7 +470,7 @@
         },
         {
           "emoji": "\ud83d\udcbb",
-          "text": "6 PRs merged"
+          "text": "7 PRs merged"
         },
         {
           "emoji": "\ud83c\udfa7",
@@ -635,16 +672,6 @@
           "emoji": "\ud83c\udfa7",
           "text": "Podcast + Spotify experience improved",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/398"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-16",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "4 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/288d218ad022fe6dc4a70ab37b829f442fcf8973"
         }
       ]
     }
