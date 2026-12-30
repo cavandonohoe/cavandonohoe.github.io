@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-11-29T22:40:46.749853+00:00",
+  "period_start": "2026-11-22T22:40:46.749853+00:00",
+  "commits": 43,
+  "prs_merged": 4,
+  "merged_prs": [
+    {
+      "number": 368,
+      "title": "deps: bump @supabase/supabase-js from 2.119.0 to 2.119.2 in /movie-ranker in the npm-minor-patch group"
+    },
+    {
+      "number": 371,
+      "title": "Read IMDb episode data from official datasets instead of GraphQL"
+    },
+    {
+      "number": 372,
+      "title": "Read IMDb dataset dumps with readr instead of fread"
+    },
+    {
+      "number": 373,
+      "title": "Advance Spotify podcast cutoff to October 21, 2026"
+    }
+  ]
+}

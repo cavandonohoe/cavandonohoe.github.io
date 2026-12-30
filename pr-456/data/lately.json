@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-29T22:26:11.438166+00:00",
+  "window_days": 30,
+  "commits": 56,
+  "excludes_bot_commits": true,
+  "active_areas": [
+    {
+      "name": "site",
+      "file_touches": 80
+    },
+    {
+      "name": "data",
+      "file_touches": 79
+    },
+    {
+      "name": "analysis",
+      "file_touches": 69
+    },
+    {
+      "name": "scripts",
+      "file_touches": 58
+    },
+    {
+      "name": ".github",
+      "file_touches": 37
+    }
+  ]
+}
