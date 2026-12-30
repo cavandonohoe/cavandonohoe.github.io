@@ -54,27 +54,6 @@ The chart shows top-20 positions only, with gaps when an artist falls out of
 the top 20 or has no observed listening. The recap is hidden for synthetic
 sample data. No real recap or play log is committed to the public repo.
 
-## Static site page
-
-The public site shows the same summaries as a static page,
-`spotify_history.Rmd`, so it doesn't need a running Shiny app. After each
-ingest, write the public aggregates and commit them:
-
-```bash
-Rscript scripts/spotify_page_data.R apps/streaming-history/data data/spotify
-git add data/spotify
-```
-
-`data/spotify/` holds only monthly minutes by kind, the top 25 artists and
-shows, annual top-20 artist ranks, and streaks. No per-stream rows,
-timestamps, track titles, platforms, or countries are written. Until
-`data/spotify/` exists the page builds the same tables from `sample-data/`
-and shows the synthetic banner. The site rebuilds the page on its normal
-deploy; there is no separate workflow.
-
-This Shiny app stays for local use against the full play log (date and kind
-filters, searchable stream log).
-
 ## Run locally
 
 ```r
