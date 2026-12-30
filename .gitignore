@@ -103,10 +103,6 @@ apps/podcast-dashboard/rsconnect/
 # Bytecode from running scripts/*.py locally.
 __pycache__/
 
-# Real Spotify streaming-history ingest output (full personal play log). The
-# committed synthetic sample lives in apps/streaming-history/sample-data/.
-apps/streaming-history/data/
-apps/streaming-history/rsconnect/
 
 # Apps Script authentication, local linking, and private comparison snapshots
 **/.clasprc*.json

@@ -387,8 +387,7 @@ Rscript tests/test_chase_parser.R
 - `scripts/`: Build, refresh, and utility scripts
 - `scripts/web_scraping/`: Scrapers behind the IMDb, box office, and
   AVCA pages
-- `apps/`: Self-contained Shiny apps (`podcast-dashboard/`,
-  `streaming-history/`)
+- `apps/`: Self-contained Shiny apps (`podcast-dashboard/`)
 - `movie-ranker/`, `detour-finder/`, `qr-xray/`: side apps kept at the
   top level (detour-finder and qr-xray are served at `/detour-finder/`
   and `/qr-xray/`; movie-ranker deploys from its own root)
