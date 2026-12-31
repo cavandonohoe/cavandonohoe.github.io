@@ -1,31 +1,25 @@
 {
   "source": "Google Analytics 4",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "note": "Through yesterday. PR-preview pages excluded.",
   "totals": {
     "d7": {
-      "activeUsers": 168,
-      "sessions": 232,
-      "screenPageViews": 295
+      "activeUsers": 250,
+      "sessions": 402,
+      "screenPageViews": 473
     },
     "d30": {
-      "activeUsers": 321,
-      "sessions": 428,
-      "screenPageViews": 548
+      "activeUsers": 402,
+      "sessions": 598,
+      "screenPageViews": 727
     },
     "d365": {
-      "activeUsers": 1677,
-      "sessions": 2169,
-      "screenPageViews": 2690
+      "activeUsers": 1762,
+      "sessions": 2342,
+      "screenPageViews": 2870
     }
   },
   "daily": [
-    {
-      "date": "2025-12-29",
-      "activeUsers": 1,
-      "sessions": 2,
-      "screenPageViews": 3
-    },
     {
       "date": "2025-12-30",
       "activeUsers": 1,
@@ -1987,43 +1981,45 @@
       "activeUsers": 117,
       "sessions": 148,
       "screenPageViews": 166
+    },
+    {
+      "date": "2026-12-29",
+      "activeUsers": 91,
+      "sessions": 174,
+      "screenPageViews": 183
     }
   ],
   "top_pages_30d": [
     {
       "page": "annual_sp500_winner",
-      "views": 183
+      "views": 357
     },
     {
       "page": "",
-      "views": 97
+      "views": 98
+    },
+    {
+      "page": "imdb_exceptional_episodes",
+      "views": 26
     },
     {
       "page": "imdb_rating_plot",
       "views": 26
     },
     {
-      "page": "imdb_exceptional_episodes",
-      "views": 25
-    },
-    {
       "page": "movie_ranker_vote",
-      "views": 16
+      "views": 17
     },
     {
       "page": "la_times_101",
-      "views": 15
-    },
-    {
-      "page": "director_box_office_trajectory",
-      "views": 13
-    },
-    {
-      "page": "imdb_top_250_tv_series",
-      "views": 13
+      "views": 14
     },
     {
       "page": "sdtm_with_r",
+      "views": 14
+    },
+    {
+      "page": "director_box_office_trajectory",
       "views": 13
     },
     {
@@ -2031,11 +2027,15 @@
       "views": 12
     },
     {
-      "page": "services",
-      "views": 10
+      "page": "imdb_top_250_tv_series",
+      "views": 12
     },
     {
       "page": "top_250_imdb_with_rt",
+      "views": 11
+    },
+    {
+      "page": "services",
       "views": 10
     },
     {
@@ -2074,15 +2074,15 @@
   "channels_30d": [
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 329
+      "sessions": 457
     },
     {
       "sessionDefaultChannelGroup": "AI Assistant",
-      "sessions": 60
+      "sessions": 101
     },
     {
       "sessionDefaultChannelGroup": "Referral",
-      "sessions": 19
+      "sessions": 20
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
@@ -2090,63 +2090,67 @@
     },
     {
       "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 7
+      "sessions": 8
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 2
+      "sessions": 5
     }
   ],
   "countries_30d": [
     {
       "country": "United States",
-      "activeUsers": 156
+      "activeUsers": 179
     },
     {
       "country": "Singapore",
-      "activeUsers": 56
+      "activeUsers": 58
     },
     {
       "country": "United Kingdom",
-      "activeUsers": 22
+      "activeUsers": 27
     },
     {
       "country": "Germany",
-      "activeUsers": 13
+      "activeUsers": 21
     },
     {
       "country": "Canada",
-      "activeUsers": 9
+      "activeUsers": 14
     },
     {
       "country": "China",
-      "activeUsers": 9
+      "activeUsers": 13
+    },
+    {
+      "country": "Poland",
+      "activeUsers": 6
+    },
+    {
+      "country": "Spain",
+      "activeUsers": 6
     },
     {
       "country": "(not set)",
-      "activeUsers": 4
+      "activeUsers": 5
     },
     {
-      "country": "Australia",
-      "activeUsers": 3
-    },
-    {
-      "country": "Brazil",
-      "activeUsers": 3
-    },
-    {
-      "country": "India",
-      "activeUsers": 3
+      "country": "Austria",
+      "activeUsers": 5
     }
   ],
   "devices_30d": [
     {
       "deviceCategory": "desktop",
-      "activeUsers": 251
+      "activeUsers": 302
     },
     {
       "deviceCategory": "mobile",
-      "activeUsers": 73
+      "activeUsers": 102
+    },
+    {
+      "deviceCategory": "tablet",
+      "activeUsers": 1
     }
   ]
 }
