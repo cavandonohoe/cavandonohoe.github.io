@@ -1,31 +1,25 @@
 {
   "source": "Google Analytics 4",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "note": "Through yesterday. PR-preview pages excluded.",
   "totals": {
     "d7": {
-      "activeUsers": 250,
-      "sessions": 402,
-      "screenPageViews": 473
+      "activeUsers": 337,
+      "sessions": 537,
+      "screenPageViews": 603
     },
     "d30": {
-      "activeUsers": 402,
-      "sessions": 598,
-      "screenPageViews": 727
+      "activeUsers": 476,
+      "sessions": 725,
+      "screenPageViews": 854
     },
     "d365": {
-      "activeUsers": 1762,
-      "sessions": 2342,
-      "screenPageViews": 2870
+      "activeUsers": 1853,
+      "sessions": 2487,
+      "screenPageViews": 3024
     }
   },
   "daily": [
-    {
-      "date": "2025-12-30",
-      "activeUsers": 1,
-      "sessions": 2,
-      "screenPageViews": 2
-    },
     {
       "date": "2025-12-31",
       "activeUsers": 1,
@@ -1985,22 +1979,28 @@
     {
       "date": "2026-12-29",
       "activeUsers": 91,
-      "sessions": 174,
+      "sessions": 175,
       "screenPageViews": 183
+    },
+    {
+      "date": "2026-12-30",
+      "activeUsers": 97,
+      "sessions": 148,
+      "screenPageViews": 156
     }
   ],
   "top_pages_30d": [
     {
       "page": "annual_sp500_winner",
-      "views": 357
+      "views": 503
     },
     {
       "page": "",
-      "views": 98
+      "views": 94
     },
     {
       "page": "imdb_exceptional_episodes",
-      "views": 26
+      "views": 27
     },
     {
       "page": "imdb_rating_plot",
@@ -2008,46 +2008,38 @@
     },
     {
       "page": "movie_ranker_vote",
-      "views": 17
+      "views": 18
     },
     {
       "page": "la_times_101",
       "views": 14
     },
     {
-      "page": "sdtm_with_r",
-      "views": 14
-    },
-    {
-      "page": "director_box_office_trajectory",
+      "page": "top_250_imdb_with_rt",
       "views": 13
     },
     {
-      "page": "about",
+      "page": "director_box_office_trajectory",
+      "views": 12
+    },
+    {
+      "page": "sdtm_with_r",
       "views": 12
     },
     {
       "page": "imdb_top_250_tv_series",
-      "views": 12
-    },
-    {
-      "page": "top_250_imdb_with_rt",
       "views": 11
     },
     {
-      "page": "services",
-      "views": 10
-    },
-    {
-      "page": "sp500",
-      "views": 9
-    },
-    {
-      "page": "publications",
+      "page": "about",
       "views": 8
     },
     {
-      "page": "us_rental_markets",
+      "page": "la_housing_heatmap",
+      "views": 8
+    },
+    {
+      "page": "publications",
       "views": 8
     },
     {
@@ -2055,11 +2047,15 @@
       "views": 7
     },
     {
-      "page": "la_housing_heatmap",
+      "page": "services",
       "views": 7
     },
     {
-      "page": "learn_r",
+      "page": "sp500",
+      "views": 7
+    },
+    {
+      "page": "us_rental_markets",
       "views": 7
     },
     {
@@ -2067,18 +2063,22 @@
       "views": 6
     },
     {
+      "page": "airplane_boarding",
+      "views": 5
+    },
+    {
       "page": "best_picture_nominees",
-      "views": 6
+      "views": 5
     }
   ],
   "channels_30d": [
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 457
+      "sessions": 520
     },
     {
       "sessionDefaultChannelGroup": "AI Assistant",
-      "sessions": 101
+      "sessions": 168
     },
     {
       "sessionDefaultChannelGroup": "Referral",
@@ -2089,64 +2089,64 @@
       "sessions": 11
     },
     {
-      "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 8
+      "sessionDefaultChannelGroup": "Unassigned",
+      "sessions": 6
     },
     {
-      "sessionDefaultChannelGroup": "Unassigned",
+      "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 5
     }
   ],
   "countries_30d": [
     {
       "country": "United States",
-      "activeUsers": 179
+      "activeUsers": 191
     },
     {
       "country": "Singapore",
-      "activeUsers": 58
+      "activeUsers": 57
     },
     {
       "country": "United Kingdom",
-      "activeUsers": 27
+      "activeUsers": 33
     },
     {
       "country": "Germany",
-      "activeUsers": 21
+      "activeUsers": 29
     },
     {
       "country": "Canada",
-      "activeUsers": 14
+      "activeUsers": 20
     },
     {
       "country": "China",
-      "activeUsers": 13
+      "activeUsers": 15
+    },
+    {
+      "country": "Spain",
+      "activeUsers": 10
+    },
+    {
+      "country": "Austria",
+      "activeUsers": 9
+    },
+    {
+      "country": "Japan",
+      "activeUsers": 6
     },
     {
       "country": "Poland",
       "activeUsers": 6
-    },
-    {
-      "country": "Spain",
-      "activeUsers": 6
-    },
-    {
-      "country": "(not set)",
-      "activeUsers": 5
-    },
-    {
-      "country": "Austria",
-      "activeUsers": 5
     }
   ],
   "devices_30d": [
     {
       "deviceCategory": "desktop",
-      "activeUsers": 302
+      "activeUsers": 334
     },
     {
       "deviceCategory": "mobile",
-      "activeUsers": 102
+      "activeUsers": 144
     },
     {
       "deviceCategory": "tablet",
