@@ -1,12 +1,12 @@
 {
   "year": 2026,
-  "commits": 433,
-  "pull_requests": 349,
+  "commits": 434,
+  "pull_requests": 350,
   "repositories_touched": 4,
-  "lines_added": 576452,
+  "lines_added": 576454,
   "most_used_language": "R",
   "language_lines_added": {
-    "R": 32200,
+    "R": 32201,
     "Python": 6977,
     "HTML": 3773,
     "JavaScript": 3474,
@@ -1705,8 +1705,13 @@
       {
         "repository": "cavandonohoe/cavandonohoe.github.io",
         "path": "README.Rmd",
-        "lines_added": 685,
+        "lines_added": 686,
         "commits": [
+          {
+            "sha": "956b615a8de6e7e3e9e52401313c9dcf8aace5e3",
+            "date": "2026-12-31",
+            "lines_added": 1
+          },
           {
             "sha": "bd25eb934e8d2cd423adaef3df61fb22da0fcfc6",
             "date": "2026-12-30",
@@ -5514,7 +5519,7 @@
   "language_basis": "Lines added in recognized first-party source files during this year; Linguist-generated, vendored, dependency, build, docs, minified, and raw HTML input files are excluded.",
   "most_active_month": "October",
   "longest_streak_days": 16,
-  "active_days": 119,
+  "active_days": 120,
   "monthly_commits": [
     11,
     27,
@@ -5527,7 +5532,7 @@
     23,
     108,
     37,
-    68
+    69
   ],
   "daily_activity": [
     {
@@ -6124,10 +6129,15 @@
       "date": "2026-12-30",
       "commits": 2,
       "lines_added": 404
+    },
+    {
+      "date": "2026-12-31",
+      "commits": 1,
+      "lines_added": 2
     }
   ],
   "biggest_project": "cavandonohoe.github.io",
-  "biggest_project_commits": 365,
+  "biggest_project_commits": 366,
   "repositories": [
     "cavandonohoe/cavandonohoe",
     "cavandonohoe/cavandonohoe.github.io",
@@ -6135,12 +6145,12 @@
     "cavandonohoe/rent-vs-buy"
   ],
   "repository_commits": {
-    "cavandonohoe/cavandonohoe.github.io": 365,
+    "cavandonohoe/cavandonohoe.github.io": 366,
     "cavandonohoe/rent-vs-buy": 32,
     "cavandonohoe/confederate_statues": 21,
     "cavandonohoe/cavandonohoe": 15
   },
   "scope": "Author-matched commits on the default branch of public, non-fork repositories owned by the user, including archived projects. Dates use UTC; bot-authored or bot-committed commits, deploy commits, and other authors are excluded. Moved files count only changed lines. Language totals use .gitattributes Linguist overrides plus built-in generated, vendored, dependency, build, docs, minified, and raw HTML input patterns. Overall lines added still include all files. PRs count public pull requests the user authored and merged into their own repositories during the year, when available.",
   "is_partial_year": true,
-  "generated_at": "2026-12-30T16:27:14.632079+00:00"
+  "generated_at": "2026-12-31T16:41:17.186681+00:00"
 }
