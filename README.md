@@ -70,8 +70,6 @@ Check out my website at <https://cavandonohoe.github.io>
 - [Saved Podcast
   Episodes](https://cavandonohoe-podcast-dashboard.share.connect.posit.cloud/)
   (Shiny)
-- [Spotify Listening
-  History](https://cavandonohoe.github.io/spotify_history.html)
 - [QR X-ray: How a QR Code Becomes
   Words](https://cavandonohoe.github.io/qr-xray/index.html)
 - [When Were Confederate Statues
@@ -389,11 +387,7 @@ Rscript tests/test_chase_parser.R
 - `scripts/`: Build, refresh, and utility scripts
 - `scripts/web_scraping/`: Scrapers behind the IMDb, box office, and
   AVCA pages
-- `apps/`: Self-contained Shiny apps (`podcast-dashboard/`,
-  `streaming-history/`)
-- `data/spotify/`: Public aggregates behind the Spotify Listening
-  History page, written by `scripts/spotify_page_data.R` from the
-  private streaming-history ingest
+- `apps/`: Self-contained Shiny apps (`podcast-dashboard/`)
 - `movie-ranker/`, `detour-finder/`, `qr-xray/`: side apps kept at the
   top level (detour-finder and qr-xray are served at `/detour-finder/`
   and `/qr-xray/`; movie-ranker deploys from its own root)
