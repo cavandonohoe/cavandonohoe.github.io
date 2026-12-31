@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-12-30T22:20:44.227713+00:00",
+  "generated_at": "2026-12-31T22:04:05.262471+00:00",
   "events": [
+    {
+      "date": "2026-12-31",
+      "type": "merged_pr",
+      "title": "Remove Spotify listening history page and app",
+      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/456"
+    },
     {
       "date": "2026-12-30",
       "type": "merged_pr",
@@ -442,6 +448,21 @@
   ],
   "daily_summaries": [
     {
+      "date": "2026-12-31",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "3 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/b6d124cf8aee74d73a828f4bb31f79cb24b10704"
+        },
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "Podcast + Spotify experience improved",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/456"
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "items": [
         {
@@ -653,25 +674,6 @@
           "emoji": "\u2728",
           "text": "Shiny app experience improved",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/400"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-17",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "5 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/75697b698d64718a88c1f1b5665119f7a930b342"
-        },
-        {
-          "emoji": "\ud83d\udcbb",
-          "text": "2 PRs merged"
-        },
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "Podcast + Spotify experience improved",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/398"
         }
       ]
     }
