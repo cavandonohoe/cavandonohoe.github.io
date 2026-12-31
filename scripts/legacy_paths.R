@@ -11,7 +11,6 @@ if (!dir.exists(site_dir)) stop("No _site directory; run render_site() first.")
 # new path in _site -> old path in _site
 aliases <- c(
   "apps/podcast-dashboard" = "podcast-dashboard",
-  "apps/streaming-history" = "streaming-history",
   "scripts/web_scraping" = "web_scraping",
   "css/cv.css" = "cv_stuff/cv_css.css"
 )
