@@ -1,31 +1,25 @@
 {
   "source": "Google Analytics 4",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "Through yesterday. PR-preview pages excluded.",
   "totals": {
     "d7": {
-      "activeUsers": 337,
-      "sessions": 537,
-      "screenPageViews": 603
+      "activeUsers": 388,
+      "sessions": 621,
+      "screenPageViews": 678
     },
     "d30": {
-      "activeUsers": 476,
-      "sessions": 725,
-      "screenPageViews": 854
+      "activeUsers": 523,
+      "sessions": 804,
+      "screenPageViews": 927
     },
     "d365": {
-      "activeUsers": 1853,
-      "sessions": 2487,
-      "screenPageViews": 3024
+      "activeUsers": 1906,
+      "sessions": 2569,
+      "screenPageViews": 3106
     }
   },
   "daily": [
-    {
-      "date": "2025-12-31",
-      "activeUsers": 1,
-      "sessions": 1,
-      "screenPageViews": 1
-    },
     {
       "date": "2026-01-01",
       "activeUsers": 6,
@@ -1985,30 +1979,36 @@
     {
       "date": "2026-12-30",
       "activeUsers": 97,
-      "sessions": 148,
+      "sessions": 149,
       "screenPageViews": 156
+    },
+    {
+      "date": "2026-12-31",
+      "activeUsers": 57,
+      "sessions": 86,
+      "screenPageViews": 83
     }
   ],
   "top_pages_30d": [
     {
       "page": "annual_sp500_winner",
-      "views": 503
+      "views": 580
     },
     {
       "page": "",
-      "views": 94
+      "views": 92
     },
     {
       "page": "imdb_exceptional_episodes",
-      "views": 27
+      "views": 28
     },
     {
       "page": "imdb_rating_plot",
-      "views": 26
+      "views": 25
     },
     {
       "page": "movie_ranker_vote",
-      "views": 18
+      "views": 20
     },
     {
       "page": "la_times_101",
@@ -2023,12 +2023,12 @@
       "views": 12
     },
     {
-      "page": "sdtm_with_r",
-      "views": 12
-    },
-    {
       "page": "imdb_top_250_tv_series",
       "views": 11
+    },
+    {
+      "page": "sdtm_with_r",
+      "views": 10
     },
     {
       "page": "about",
@@ -2041,6 +2041,10 @@
     {
       "page": "publications",
       "views": 8
+    },
+    {
+      "page": "agent_experiments",
+      "views": 7
     },
     {
       "page": "firefighter_schedule",
@@ -2056,10 +2060,6 @@
     },
     {
       "page": "us_rental_markets",
-      "views": 7
-    },
-    {
-      "page": "agent_experiments",
       "views": 6
     },
     {
@@ -2074,33 +2074,33 @@
   "channels_30d": [
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 520
+      "sessions": 574
     },
     {
       "sessionDefaultChannelGroup": "AI Assistant",
-      "sessions": 168
+      "sessions": 194
     },
     {
       "sessionDefaultChannelGroup": "Referral",
-      "sessions": 20
+      "sessions": 19
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
       "sessions": 11
     },
     {
-      "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 6
+      "sessionDefaultChannelGroup": "Organic Search",
+      "sessions": 4
     },
     {
-      "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 5
+      "sessionDefaultChannelGroup": "Unassigned",
+      "sessions": 2
     }
   ],
   "countries_30d": [
     {
       "country": "United States",
-      "activeUsers": 191
+      "activeUsers": 207
     },
     {
       "country": "Singapore",
@@ -2108,45 +2108,45 @@
     },
     {
       "country": "United Kingdom",
-      "activeUsers": 33
+      "activeUsers": 37
     },
     {
       "country": "Germany",
-      "activeUsers": 29
+      "activeUsers": 31
     },
     {
       "country": "Canada",
-      "activeUsers": 20
+      "activeUsers": 23
     },
     {
       "country": "China",
-      "activeUsers": 15
+      "activeUsers": 16
     },
     {
       "country": "Spain",
-      "activeUsers": 10
+      "activeUsers": 15
     },
     {
       "country": "Austria",
       "activeUsers": 9
     },
     {
-      "country": "Japan",
-      "activeUsers": 6
+      "country": "Australia",
+      "activeUsers": 7
     },
     {
-      "country": "Poland",
-      "activeUsers": 6
+      "country": "Netherlands",
+      "activeUsers": 7
     }
   ],
   "devices_30d": [
     {
       "deviceCategory": "desktop",
-      "activeUsers": 334
+      "activeUsers": 365
     },
     {
       "deviceCategory": "mobile",
-      "activeUsers": 144
+      "activeUsers": 160
     },
     {
       "deviceCategory": "tablet",
