@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T22:04:05.262471+00:00",
+  "generated_at": "2027-01-01T22:24:50.220728+00:00",
   "events": [
     {
       "date": "2026-12-31",
@@ -420,33 +420,19 @@
       "type": "merged_pr",
       "title": "Animate mobile hamburger menu",
       "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/380"
-    },
-    {
-      "date": "2026-12-01",
-      "type": "merged_pr",
-      "title": "deps: bump cross-spawn from 7.0.6 to 7.1.2 in /tools/tohs-apps-script",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/377"
-    },
-    {
-      "date": "2026-12-01",
-      "type": "merged_pr",
-      "title": "deps: bump cross-spawn from 7.0.6 to 7.1.2 in /movie-ranker",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/376"
-    },
-    {
-      "date": "2026-12-01",
-      "type": "merged_pr",
-      "title": "Reorganize top-level folders",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/375"
-    },
-    {
-      "date": "2026-12-01",
-      "type": "merged_pr",
-      "title": "Bump body-parser and ip-address in tohs-apps-script lockfile",
-      "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/378"
     }
   ],
   "daily_summaries": [
+    {
+      "date": "2027-01-01",
+      "items": [
+        {
+          "emoji": "\ud83c\udfa7",
+          "text": "5 podcast episodes added",
+          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/bca4da50c32785bcdc8ef2a6a406664bc2df2cbc"
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "items": [
@@ -655,25 +641,6 @@
           "emoji": "\ud83c\udfa7",
           "text": "5 podcast episodes added",
           "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/360ff061047652084f76de4ae05bf4f80c62cad3"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "items": [
-        {
-          "emoji": "\ud83c\udfa7",
-          "text": "4 podcast episodes added",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/commit/806dbd9d7e6fc4a038b525c8add82e768921f2eb"
-        },
-        {
-          "emoji": "\ud83d\udcbb",
-          "text": "3 PRs merged"
-        },
-        {
-          "emoji": "\u2728",
-          "text": "Shiny app experience improved",
-          "url": "https://github.com/cavandonohoe/cavandonohoe.github.io/pull/400"
         }
       ]
     }
