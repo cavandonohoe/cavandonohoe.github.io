@@ -6151,6 +6151,6 @@
     "cavandonohoe/cavandonohoe": 15
   },
   "scope": "Author-matched commits on the default branch of public, non-fork repositories owned by the user, including archived projects. Dates use UTC; bot-authored or bot-committed commits, deploy commits, and other authors are excluded. Moved files count only changed lines. Language totals use .gitattributes Linguist overrides plus built-in generated, vendored, dependency, build, docs, minified, and raw HTML input patterns. Overall lines added still include all files. PRs count public pull requests the user authored and merged into their own repositories during the year, when available.",
-  "is_partial_year": true,
-  "generated_at": "2026-12-31T16:41:17.186681+00:00"
+  "is_partial_year": false,
+  "generated_at": "2027-01-01T16:53:31.972315+00:00"
 }
