@@ -1,0 +1,31 @@
+{
+  "source": "Kenneth R. French Data Library",
+  "source_urls": {
+    "12_Industry_Portfolios_CSV.zip": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/12_Industry_Portfolios_CSV.zip",
+    "49_Industry_Portfolios_CSV.zip": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_CSV.zip",
+    "F-F_Research_Data_Factors_CSV.zip": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip"
+  },
+  "source_sha256": {
+    "12_Industry_Portfolios_CSV.zip": "3b8d703f4835e549c044dc94e404d1270fcfb712a6cbffef95bd5ae3ca2e2e7c",
+    "49_Industry_Portfolios_CSV.zip": "13935b0f6e099f8c37561e111a9c4c4e8658b9be53e52db540f96ff3c8c1522e",
+    "F-F_Research_Data_Factors_CSV.zip": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba"
+  },
+  "through": "2026-10",
+  "first_holding_year": 1997,
+  "last_holding_year": 2025,
+  "years": 29,
+  "beat_market_frequency": 0.5172413793103449,
+  "repeat_winner_frequency": 0.20689655172413793,
+  "positive_frequency": 0.7586206896551724,
+  "winner_cagr": 0.12569996887313173,
+  "market_cagr": 0.10072581526572089,
+  "crash_threshold": 0.2,
+  "crash_counts": {
+    "BusEq": 2,
+    "Chips": 4
+  },
+  "healthcare_outperformance_by_trigger": {
+    "BusEq": 1.0,
+    "Chips": 1.0
+  }
+}

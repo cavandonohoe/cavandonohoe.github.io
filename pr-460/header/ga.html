@@ -1,0 +1,14 @@
+<!-- Google tag (gtag.js), tracking only. Loads on the live site so local
+     renders and the CI PDF print are not counted as visits. -->
+<script>
+  if (location.hostname === "cavandonohoe.github.io") {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-P51TN2DWZM";
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-P51TN2DWZM", { "anonymize_ip": true });
+  }
+</script>

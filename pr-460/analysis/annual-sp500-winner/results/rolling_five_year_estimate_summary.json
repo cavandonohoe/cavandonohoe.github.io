@@ -1,0 +1,39 @@
+{
+  "windows": 300,
+  "best": {
+    "start": "2021-06-30",
+    "as_of": "2026-06-30",
+    "contribution_count": 131,
+    "contributions": 131000.0,
+    "ending_value": 5162515.757655143,
+    "spy_ending_value": 205140.2595355866,
+    "roi": 38.40851723400873,
+    "spy_roi": 0.5659561796609665,
+    "xirr": 1.9084098316588132,
+    "spy_xirr": 0.18198016019913543,
+    "unit_max_drawdown": -0.2721072280970246,
+    "spy_unit_max_drawdown": -0.2392804000791371
+  },
+  "worst": {
+    "start": "1997-09-30",
+    "as_of": "2002-09-30",
+    "contribution_count": 131,
+    "contributions": 131000.0,
+    "ending_value": 21179.984117178512,
+    "spy_ending_value": 93713.97360874148,
+    "roi": -0.8383207319299351,
+    "spy_roi": -0.28462615565846194,
+    "xirr": -0.7086672744879714,
+    "spy_xirr": -0.1323467348315262,
+    "unit_max_drawdown": -0.9478687644401981,
+    "spy_unit_max_drawdown": -0.4471416755202977
+  },
+  "median_ending_value": 159714.63644359115,
+  "median_roi": 0.2191956980426807,
+  "median_xirr": 0.07958025223689735,
+  "loss_frequency": 0.4066666666666667,
+  "underperform_frequency": 0.5033333333333333,
+  "outperform_frequency": 0.49666666666666665,
+  "method": "monthly_log_interpolation_estimate",
+  "source_sha256": "9967bc4cb19df29165144adf0efd2533ff3a2e055bd147f941c95a541a4e7508"
+}
