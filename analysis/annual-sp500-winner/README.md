@@ -10,7 +10,7 @@ Python 3.11+ with `pip install -r requirements.txt`. Run this directory:
 
 ```sh
 python fetch_data.py
-python -m unittest -v test_backtest test_buy_hold
+python -m unittest -v test_backtest test_buy_hold test_biweekly
 python backtest.py --data-dir data --as-of 2026-12-24
 python buy_hold.py --data-dir data
 ```
@@ -90,3 +90,39 @@ The derived `hold_*_lots.csv` files reconcile the ending balance by vintage,
 growth chart, and `hold_summary.json` reports summary metrics for both timing
 modes. Fractional shares are permitted; taxes, fees, cash interest, and
 slippage are excluded.
+
+
+## Biweekly-funded annual rotation (Strategy 3)
+
+The third strategy starts with zero and contributes $1,000 at the first market
+close (January 2, 1997) and every 14 calendar days thereafter. A non-session
+payday executes at the next available SPY trading close, with no deposit after
+the cutoff. Contributions on a rotation date buy the new winner, and the
+entire existing balance is rotated using the existing next-close engine.
+No fees, taxes or slippage; SPY gets identical flows. XIRR measures the
+money-weighted return; total ROI is gain divided by cumulative deposits.
+Cash-flow-adjusted drawdown uses the underlying unit value, not a balance
+inflated by new contributions. An untradable contribution fails explicitly.
+
+```sh
+# Reproduce the labeled preliminary estimate from the tracked source:
+python biweekly.py --approximate
+
+# Exact daily simulation when the original hash-matched inputs are available:
+python biweekly.py
+```
+
+At the time of adding this strategy, the recorded upstream release's
+`prices.parquet` URL returned HTTP 404 and its asset was not listed in the
+release manifest. The exact 1997–2026 result could not be regenerated. The
+tracked `biweekly_estimate_*` artifacts use geometric interpolation between
+the existing monthly unit value samples (no trading-calendar adjustment).
+This is a retrospective approximation of intramonth values, not executable
+daily prices; the drawdown estimate can miss intramonth losses. It reproduces
+the preliminary calculation of 783 deposits ($783,000), roughly $165.0M
+strategy value versus $5.06M SPY, before taxes/fees. The exact runner verifies
+the original input hashes and reproduces the baseline winners and final unit
+values before emitting separately named `biweekly_*` artifacts. It never
+silently changes inputs or labels an estimate exact. The R Markdown report
+uses the exact outputs when available and otherwise prominently labels the
+estimate. No original scenario results are overwritten.

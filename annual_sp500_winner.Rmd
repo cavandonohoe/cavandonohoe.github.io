@@ -1,6 +1,6 @@
 ---
 title: "The S&P 500 Annual Winner Strategy"
-description: "Two 30-year backtests of buying the previous year's best S&P 500 stock: annual rotation and buy-and-hold."
+description: "Three approaches to buying the previous year's best S&P 500 stock: annual rotation, buy-and-hold, and biweekly-funded rotation."
 lang: "en"
 output:
   html_document:
@@ -571,6 +571,118 @@ DT::datatable(
   in `r money(hold_snapshot$calendar$ending_value)` (total ROI
   `r pct(hold_snapshot$calendar$roi)`), but that closing ranking is not known
   until after the close.
+
+## Strategy 3: Biweekly contributions with annual rotation
+
+Start with zero, then invest **$1,000 every 14 calendar days** into the prior
+year's winning stock. At the first trading close each January, rotate the
+entire existing balance into the new winner (no trade if the winner is
+unchanged). The first deposit is January 2, 1997, and the schedule continues
+across New Year without restarting. The SPY benchmark receives the same cash
+flows. No fees, tax or slippage are deducted; dividends are reinvested.
+
+```{r biweekly-setup, include=FALSE}
+biweekly_exact <- file.exists(file.path(result_dir, "biweekly_summary.json"))
+biweekly_prefix <- if (biweekly_exact) "biweekly" else "biweekly_estimate"
+biweekly <- jsonlite::fromJSON(file.path(result_dir, paste0(biweekly_prefix, "_summary.json")))
+biweekly_monthly <- read_result(biweekly_prefix, "monthly")
+biweekly_annual <- read_result(biweekly_prefix, "annual")
+stopifnot(identical(biweekly$method,
+                   if (biweekly_exact) "daily_next_close" else "monthly_log_interpolation_estimate"),
+          identical(biweekly$cutoff, snapshot$cutoff),
+          isTRUE(all.equal(biweekly$contributions,
+                           biweekly$contribution_amount * biweekly$contribution_count)),
+          isTRUE(all.equal(tail(biweekly_monthly$strategy_value, 1), biweekly$ending_value)),
+          isTRUE(all.equal(tail(biweekly_monthly$spy_value, 1), biweekly$spy_ending_value)),
+          isTRUE(all.equal(tail(biweekly_annual$contributions, 1), biweekly$contributions)))
+```
+
+```{r biweekly-data-status, results='asis'}
+if (biweekly_exact) {
+  cat("**Daily-price backtest:** each payday executes at the first available trading close on or after that date.\n")
+} else {
+  cat("**Preliminary estimate, not an exact daily-price backtest.** The original upstream daily adjusted-price file is no longer available from its recorded release (HTTP 404). These results use log-linear interpolation between the existing published monthly next-close unit valuations. Calendar-day paydays are not shifted to market sessions in this estimate; intramonth prices, rotation-day details and drawdowns are not observed. The exact daily engine requires the original hash-verified inputs.\n")
+}
+```
+
+```{r biweekly-headline, results='asis'}
+metric_cards(
+  "biweekly-summary",
+  c(biweekly$ending_value, biweekly$spy_ending_value, biweekly$contributions),
+  c("Winner portfolio", "SPY portfolio", "Total contributed"),
+  c(paste(card_pct(c(biweekly$roi, biweekly$spy_roi)), "total ROI"),
+    sprintf("%d deposits of %s", biweekly$contribution_count,
+            money(biweekly$contribution_amount))),
+  c(paste(card_pct(c(biweekly$xirr, biweekly$spy_xirr)), "annualized (XIRR)"), "")
+)
+```
+
+```{r biweekly-stats}
+biweekly_stats <- data.frame(
+  Metric = c("Contributions", "Ending value", "Net gain", "Total ROI",
+             "Annualized money-weighted return (XIRR)", "Cash-flow-adjusted max drawdown"),
+  "Winner rotation" = c(money(biweekly$contributions), money(biweekly$ending_value),
+                       money(biweekly$ending_value - biweekly$contributions),
+                       pct(biweekly$roi), pct(biweekly$xirr),
+                       pct(biweekly$unit_max_drawdown)),
+  "SPY" = c(money(biweekly$contributions), money(biweekly$spy_ending_value),
+            money(biweekly$spy_ending_value - biweekly$contributions),
+            pct(biweekly$spy_roi), pct(biweekly$spy_xirr),
+            pct(biweekly$spy_unit_max_drawdown)),
+  check.names = FALSE
+)
+knitr::kable(biweekly_stats, align = "lrr")
+```
+
+The cash-flow-adjusted drawdown measures the underlying strategy rather than
+the growing dollar balance. The original daily next-close rotation in Strategy
+1 suffered a drawdown of `r pct(next_close$max_drawdown)`, so large historical
+ending values should not be taken as evidence that this strategy is safe or
+predictive. The backtest excludes tax on annual sales.
+
+```{r biweekly-chart}
+plotly::plot_ly(
+  biweekly_monthly, x = ~date, y = ~strategy_value, type = "scatter",
+  mode = "lines", name = "Winner rotation",
+  line = list(color = "#147d73", width = 3),
+  hovertemplate = "%{x|%b %Y}: $%{y:,.0f}<extra></extra>"
+) |>
+  plotly::add_trace(y = ~spy_value, name = "SPY",
+    line = list(color = "#65768a", width = 2)) |>
+  plotly::add_trace(y = ~contributions, name = "Total contributed",
+    line = list(color = "#b97736", width = 2, dash = "dot")) |>
+  plotly::layout(
+    yaxis = list(title = "Portfolio value (USD, log)", type = "log", tickprefix = "$"),
+    xaxis = list(title = ""),
+    legend = list(orientation = "h", x = 0, y = 1.15),
+    margin = list(t = 65), hovermode = "x unified"
+  ) |>
+  plotly::config(scrollZoom = FALSE, displaylogo = FALSE)
+```
+
+### Year-by-year funded rotation
+
+```{r biweekly-annual-table}
+funded_table <- data.frame(
+  Year = biweekly_annual$year,
+  Company = company_name(annual$ticker[match(biweekly_annual$year, annual$holding_year)]),
+  Ticker = annual$ticker[match(biweekly_annual$year, annual$holding_year)],
+  Contributed = biweekly_annual$contributions,
+  "Winner portfolio" = biweekly_annual$strategy_value,
+  "Winner ROI" = biweekly_annual$roi,
+  "SPY portfolio" = biweekly_annual$spy_value,
+  "SPY ROI" = biweekly_annual$spy_roi,
+  check.names = FALSE
+)
+DT::datatable(funded_table, rownames = FALSE, extensions = "Buttons",
+  class = "display nowrap", width = "100%",
+  options = list(paging = FALSE, responsive = FALSE, scrollX = TRUE,
+                 order = list(list(0, "asc")),
+                 columnDefs = list(list(className = "sp500-company-col", targets = 1)),
+                 dom = "Bfrti", buttons = c("copy", "csv"))) |>
+  DT::formatCurrency(c("Contributed", "Winner portfolio", "SPY portfolio"), digits = 0) |>
+  DT::formatPercentage(c("Winner ROI", "SPY ROI"), 2)
+```
 
 ## Methodology and reproducibility
 

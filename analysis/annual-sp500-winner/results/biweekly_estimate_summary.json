@@ -1,0 +1,23 @@
+{
+  "method": "monthly_log_interpolation_estimate",
+  "start": "1997-01-02",
+  "as_of": "2026-12-24",
+  "contribution_amount": 1000.0,
+  "interval_days": 14,
+  "contribution_count": 783,
+  "contributions": 783000.0,
+  "ending_value": 164965738.59474903,
+  "spy_ending_value": 5059534.032295594,
+  "roi": 209.68421276468587,
+  "spy_roi": 5.461729287733837,
+  "xirr": 0.2775061386801242,
+  "spy_xirr": 0.1060194625225076,
+  "unit_max_drawdown": -0.9736626093405448,
+  "spy_unit_max_drawdown": -0.5079798268921223,
+  "balance_max_drawdown": -0.9015436103382906,
+  "spy_balance_max_drawdown": -0.45444921363410307,
+  "source_hashes": {
+    "next_close_monthly.csv": "9967bc4cb19df29165144adf0efd2533ff3a2e055bd147f941c95a541a4e7508"
+  },
+  "cutoff": "2026-12-24"
+}
