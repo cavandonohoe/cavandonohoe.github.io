@@ -801,8 +801,10 @@ sector_table <- data.frame(Year = industry$year,
   "Prior-year return" = industry$signal_return, "Winner return" = industry$winner_return,
   Market = industry$market_return, Healthcare = industry$healthcare_return,
   Technology = industry$technology_return, check.names = FALSE)
-DT::datatable(sector_table, rownames = FALSE, extensions = "Buttons", width = "100%",
-  options = list(paging = FALSE, scrollX = TRUE, dom = "Bfrti", buttons = c("copy", "csv"))) |>
+DT::datatable(sector_table, rownames = FALSE, extensions = "Buttons",
+  class = "display nowrap", width = "100%",
+  options = list(paging = FALSE, responsive = FALSE, scrollX = TRUE,
+                 order = list(list(0, "asc")), dom = "Bfrti", buttons = c("copy", "csv"))) |>
   DT::formatPercentage(names(sector_table)[3:7], 2)
 ```
 
@@ -826,8 +828,8 @@ crash_table <- data.frame(Trigger = ifelse(tech_crashes$trigger == "BusEq",
   Technology = tech_crashes$BusEq_return, Chips = tech_crashes$Chips_return,
   Healthcare = tech_crashes$Hlth_return, Market = tech_crashes$market_return,
   check.names = FALSE)
-DT::datatable(crash_table, rownames = FALSE, width = "100%",
-  options = list(paging = FALSE, scrollX = TRUE, dom = "t")) |>
+DT::datatable(crash_table, rownames = FALSE, class = "display nowrap", width = "100%",
+  options = list(paging = FALSE, responsive = FALSE, scrollX = TRUE, dom = "t")) |>
   DT::formatPercentage(names(crash_table)[5:8], 2)
 ```
 
