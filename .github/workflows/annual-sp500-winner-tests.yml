@@ -20,4 +20,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: python -m unittest -v test_backtest test_buy_hold test_biweekly
+      - run: python -m unittest -v test_backtest test_buy_hold test_biweekly test_extensions

@@ -10,7 +10,7 @@ Python 3.11+ with `pip install -r requirements.txt`. Run this directory:
 
 ```sh
 python fetch_data.py
-python -m unittest -v test_backtest test_buy_hold test_biweekly
+python -m unittest -v test_backtest test_buy_hold test_biweekly test_extensions
 python backtest.py --data-dir data --as-of 2026-12-24
 python buy_hold.py --data-dir data
 ```
@@ -126,3 +126,36 @@ values before emitting separately named `biweekly_*` artifacts. It never
 silently changes inputs or labels an estimate exact. The R Markdown report
 uses the exact outputs when available and otherwise prominently labels the
 estimate. No original scenario results are overwritten.
+
+## Rolling five-year windows and industry research
+
+```sh
+python extensions.py --rolling-only  # reproduce from tracked monthly NAVs
+python extensions.py --download      # refresh independent French monthly inputs
+python extensions.py                 # reproduce from locally saved source ZIPs
+```
+
+Rolling five-year Scenario 3 windows restart at each observed monthly NAV
+anchor, with identical $1,000 every-14-day deposits into the winner and SPY.
+They use the same **retrospective monthly log interpolation** method as the
+preliminary biweekly estimate; windows overlap and are not independent.
+Report best/worst, median ROI/XIRR, loss and benchmark-outperformance rates.
+
+Industry research uses the [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html)
+12- and 49-industry monthly value-weighted research portfolios and the
+Fama/French market return (Mkt-RF + RF). These are US research industry
+portfolios, not GICS sectors, ETF prices, or the S&P 500 universe. The source
+ZIPs are not committed; hashes and exact download URLs are recorded in
+industry_research_summary.json. The source may revise history in later
+releases, so retain the original ZIPs to reproduce the snapshot exactly.
+Snapshot coverage is through October 2026; incomplete calendar years are
+excluded from the annual industry rotation. The 12-industry winner rotates
+using the preceding full calendar year's compounded returns. It is an
+idealized year-end comparison, not an execution-lag or vintage-data study.
+
+Technology and chip crashes are separately defined as month-end drawdowns
+of at least 20% from a high-water mark to the lowest month before recovery.
+Broad healthcare and market performance use the same peak-to-trough dates.
+An unrecovered qualifying event is explicitly identified; overlapping events
+from the two trigger series are not independent. Historical drawdowns are
+descriptive, not crash predictions or advice.
