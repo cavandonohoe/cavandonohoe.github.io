@@ -1,0 +1,23 @@
+name: Annual S&P 500 winner backtest tests
+on:
+  pull_request:
+    paths:
+      - 'analysis/annual-sp500-winner/**'
+      - 'annual_sp500_winner.Rmd'
+      - '.github/workflows/annual-sp500-winner-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: analysis/annual-sp500-winner
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v test_backtest test_buy_hold test_biweekly test_extensions

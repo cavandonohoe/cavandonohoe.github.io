@@ -1,6 +1,6 @@
 ---
 title: "The S&P 500 Annual Winner Strategy"
-description: "Two 30-year backtests of buying the previous year's best S&P 500 stock: annual rotation and buy-and-hold."
+description: "Three approaches to buying the previous year's best S&P 500 stock: annual rotation, buy-and-hold, and biweekly-funded rotation."
 lang: "en"
 output:
   html_document:
@@ -571,6 +571,277 @@ DT::datatable(
   in `r money(hold_snapshot$calendar$ending_value)` (total ROI
   `r pct(hold_snapshot$calendar$roi)`), but that closing ranking is not known
   until after the close.
+
+## Strategy 3: Biweekly contributions with annual rotation
+
+Start with zero, then invest **$1,000 every 14 calendar days** into the prior
+year's winning stock. At the first trading close each January, rotate the
+entire existing balance into the new winner (no trade if the winner is
+unchanged). The first deposit is January 2, 1997, and the schedule continues
+across New Year without restarting. The SPY benchmark receives the same cash
+flows. No fees, tax or slippage are deducted; dividends are reinvested.
+
+```{r biweekly-setup, include=FALSE}
+biweekly_exact <- file.exists(file.path(result_dir, "biweekly_summary.json"))
+biweekly_prefix <- if (biweekly_exact) "biweekly" else "biweekly_estimate"
+biweekly <- jsonlite::fromJSON(file.path(result_dir, paste0(biweekly_prefix, "_summary.json")))
+biweekly_monthly <- read_result(biweekly_prefix, "monthly")
+biweekly_annual <- read_result(biweekly_prefix, "annual")
+stopifnot(identical(biweekly$method,
+                   if (biweekly_exact) "daily_next_close" else "monthly_log_interpolation_estimate"),
+          identical(biweekly$cutoff, snapshot$cutoff),
+          isTRUE(all.equal(biweekly$contributions,
+                           biweekly$contribution_amount * biweekly$contribution_count)),
+          isTRUE(all.equal(tail(biweekly_monthly$strategy_value, 1), biweekly$ending_value)),
+          isTRUE(all.equal(tail(biweekly_monthly$spy_value, 1), biweekly$spy_ending_value)),
+          isTRUE(all.equal(tail(biweekly_annual$contributions, 1), biweekly$contributions)))
+```
+
+```{r biweekly-data-status, results='asis'}
+if (biweekly_exact) {
+  cat("**Daily-price backtest:** each payday executes at the first available trading close on or after that date.\n")
+} else {
+  cat("**Preliminary estimate, not an exact daily-price backtest.** The original upstream daily adjusted-price file is no longer available from its recorded release (HTTP 404). These results use log-linear interpolation between the existing published monthly next-close unit valuations. Calendar-day paydays are not shifted to market sessions in this estimate; intramonth prices, rotation-day details and drawdowns are not observed. The exact daily engine requires the original hash-verified inputs.\n")
+}
+```
+
+```{r biweekly-headline, results='asis'}
+metric_cards(
+  "biweekly-summary",
+  c(biweekly$ending_value, biweekly$spy_ending_value, biweekly$contributions),
+  c("Winner portfolio", "SPY portfolio", "Total contributed"),
+  c(paste(card_pct(c(biweekly$roi, biweekly$spy_roi)), "total ROI"),
+    sprintf("%d deposits of %s", biweekly$contribution_count,
+            money(biweekly$contribution_amount))),
+  c(paste(card_pct(c(biweekly$xirr, biweekly$spy_xirr)), "annualized (XIRR)"), "")
+)
+```
+
+```{r biweekly-stats}
+biweekly_stats <- data.frame(
+  Metric = c("Contributions", "Ending value", "Net gain", "Total ROI",
+             "Annualized money-weighted return (XIRR)", "Cash-flow-adjusted max drawdown"),
+  "Winner rotation" = c(money(biweekly$contributions), money(biweekly$ending_value),
+                       money(biweekly$ending_value - biweekly$contributions),
+                       pct(biweekly$roi), pct(biweekly$xirr),
+                       pct(biweekly$unit_max_drawdown)),
+  "SPY" = c(money(biweekly$contributions), money(biweekly$spy_ending_value),
+            money(biweekly$spy_ending_value - biweekly$contributions),
+            pct(biweekly$spy_roi), pct(biweekly$spy_xirr),
+            pct(biweekly$spy_unit_max_drawdown)),
+  check.names = FALSE
+)
+knitr::kable(biweekly_stats, align = "lrr")
+```
+
+The cash-flow-adjusted drawdown measures the underlying strategy rather than
+the growing dollar balance. The original daily next-close rotation in Strategy
+1 suffered a drawdown of `r pct(next_close$max_drawdown)`, so large historical
+ending values should not be taken as evidence that this strategy is safe or
+predictive. The backtest excludes tax on annual sales.
+
+```{r biweekly-chart}
+plotly::plot_ly(
+  biweekly_monthly, x = ~date, y = ~strategy_value, type = "scatter",
+  mode = "lines", name = "Winner rotation",
+  line = list(color = "#147d73", width = 3),
+  hovertemplate = "%{x|%b %Y}: $%{y:,.0f}<extra></extra>"
+) |>
+  plotly::add_trace(y = ~spy_value, name = "SPY",
+    line = list(color = "#65768a", width = 2)) |>
+  plotly::add_trace(y = ~contributions, name = "Total contributed",
+    line = list(color = "#b97736", width = 2, dash = "dot")) |>
+  plotly::layout(
+    yaxis = list(title = "Portfolio value (USD, log)", type = "log", tickprefix = "$"),
+    xaxis = list(title = ""),
+    legend = list(orientation = "h", x = 0, y = 1.15),
+    margin = list(t = 65), hovermode = "x unified"
+  ) |>
+  plotly::config(scrollZoom = FALSE, displaylogo = FALSE)
+```
+
+### Year-by-year funded rotation
+
+```{r biweekly-annual-table}
+funded_table <- data.frame(
+  Year = biweekly_annual$year,
+  Company = company_name(annual$ticker[match(biweekly_annual$year, annual$holding_year)]),
+  Ticker = annual$ticker[match(biweekly_annual$year, annual$holding_year)],
+  Contributed = biweekly_annual$contributions,
+  "Winner portfolio" = biweekly_annual$strategy_value,
+  "Winner ROI" = biweekly_annual$roi,
+  "SPY portfolio" = biweekly_annual$spy_value,
+  "SPY ROI" = biweekly_annual$spy_roi,
+  check.names = FALSE
+)
+DT::datatable(funded_table, rownames = FALSE, extensions = "Buttons",
+  class = "display nowrap", width = "100%",
+  options = list(paging = FALSE, responsive = FALSE, scrollX = TRUE,
+                 order = list(list(0, "asc")),
+                 columnDefs = list(list(className = "sp500-company-col", targets = 1)),
+                 dom = "Bfrti", buttons = c("copy", "csv"))) |>
+  DT::formatCurrency(c("Contributed", "Winner portfolio", "SPY portfolio"), digits = 0) |>
+  DT::formatPercentage(c("Winner ROI", "SPY ROI"), 2)
+```
+
+## Rolling five-year funded returns
+
+The full-history ending balance is sensitive to the start and end dates.
+Restart Strategy 3 from zero at each observed monthly next-close valuation
+date (including the initial observation), contribute $1,000 every 14 days,
+and stop exactly five calendar years later. The SPY benchmark receives
+identical deposits. Incomplete windows are excluded.
+
+**Preliminary estimates only:** as with the biweekly estimate above, these
+windows interpolate monthly valuations, not executable daily prices. The
+windows overlap, so their frequencies are descriptive, not independent
+probability estimates. No taxes, fees or slippage are included.
+
+```{r rolling-setup, include=FALSE}
+rolling <- readr::read_csv(file.path(result_dir, "rolling_five_year_estimate.csv"),
+                           show_col_types = FALSE)
+roll_summary <- jsonlite::fromJSON(file.path(result_dir, "rolling_five_year_estimate_summary.json"))
+stopifnot(nrow(rolling) == roll_summary$windows,
+          isTRUE(all.equal(max(rolling$roi), roll_summary$best$roi)),
+          isTRUE(all.equal(min(rolling$roi), roll_summary$worst$roi)),
+          isTRUE(all.equal(mean(rolling$roi < 0), roll_summary$loss_frequency)))
+```
+
+Across **`r roll_summary$windows`** overlapping windows, the winner strategy
+lost money in **`r pct(roll_summary$loss_frequency)`**, beat SPY in
+**`r pct(roll_summary$outperform_frequency)`**, and had a median annualized
+money-weighted return of **`r pct(roll_summary$median_xirr)`**. Its median
+ending balance was `r money(roll_summary$median_ending_value)`.
+
+```{r rolling-table}
+extremes <- rbind(as.data.frame(roll_summary$best), as.data.frame(roll_summary$worst))
+extreme_table <- data.frame(
+  Window = c("Best ROI", "Worst ROI"), Start = extremes$start, End = extremes$as_of,
+  Contributed = money(extremes$contributions),
+  Winner = money(extremes$ending_value), SPY = money(extremes$spy_ending_value),
+  "Winner ROI" = pct(extremes$roi), "SPY ROI" = pct(extremes$spy_roi),
+  "Winner XIRR" = pct(extremes$xirr), "SPY XIRR" = pct(extremes$spy_xirr),
+  check.names = FALSE
+)
+knitr::kable(extreme_table)
+```
+
+```{r rolling-chart}
+plotly::plot_ly(rolling, x = ~start, y = ~xirr, type = "scatter", mode = "lines",
+  name = "Winner rotation", line = list(color = "#147d73", width = 3),
+  hovertemplate = "%{x}: %{y:.2%}<extra></extra>") |>
+  plotly::add_trace(y = ~spy_xirr, name = "SPY", line = list(color = "#65768a", width = 2)) |>
+  plotly::layout(yaxis = list(title = "Annualized XIRR", tickformat = ".0%"),
+    xaxis = list(title = "Five-year window start"),
+    legend = list(orientation = "h", y = 1.15), margin = list(t = 65),
+    hovermode = "x unified") |>
+  plotly::config(scrollZoom = FALSE, displaylogo = FALSE)
+```
+
+## Industry rotation and technology sell-offs
+
+These are separate historical research comparisons, not additional results
+from the S&P 500 single-stock dataset. They use monthly value-weighted
+industry portfolios from the [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html),
+including broad healthcare (Hlth), business equipment (BusEq, a broad technology
+proxy), and the more specific electronic chips industry (Chips, from the
+49-industry dataset). The portfolios cover US listed stocks more broadly than
+the S&P 500 and are not GICS sectors, ETF prices or pure AI exposures.
+The market benchmark is the French market excess return plus the risk-free
+return, not SPY. Dividends are included. The downloaded snapshot ends in
+October 2026; the sector rotation excludes the incomplete 2026 calendar year.
+
+```{r industry-setup, include=FALSE}
+industry <- readr::read_csv(file.path(result_dir, "industry_rotation_annual.csv"),
+                             show_col_types = FALSE)
+industry_summary <- jsonlite::fromJSON(file.path(result_dir, "industry_research_summary.json"))
+tech_crashes <- readr::read_csv(file.path(result_dir, "technology_crashes.csv"),
+                               show_col_types = FALSE)
+industry_names <- c(NoDur = "Consumer nondurables", Durbl = "Consumer durables",
+  Manuf = "Manufacturing", Enrgy = "Energy", Chems = "Chemicals",
+  BusEq = "Business equipment", Telcm = "Telecom", Utils = "Utilities",
+  Shops = "Retail", Hlth = "Healthcare", Money = "Finance", Other = "Other")
+stopifnot(nrow(industry) == industry_summary$years)
+```
+
+### Does the prior-year winning industry outperform?
+
+Rank the 12 industries by compounded January–December total return.
+Hold the prior calendar year's winner over the following full calendar year.
+This is an idealized month-end research comparison: it assumes the signal
+can be acted on immediately after year-end, without implementation delay,
+taxes, or trading costs. The source reconstructs historical returns when
+CRSP data are revised, so it is not a vintage-by-vintage signal archive.
+
+During `r industry_summary$first_holding_year`–`r industry_summary$last_holding_year`,
+the prior winner beat the broad market in **`r pct(industry_summary$beat_market_frequency)`**
+of complete years and repeated as the best industry in
+**`r pct(industry_summary$repeat_winner_frequency)`** of years (ties count as repeats).
+The compounded annual return was `r pct(industry_summary$winner_cagr)` versus
+`r pct(industry_summary$market_cagr)` for the broad market.
+
+```{r industry-rotation-chart}
+plotly::plot_ly(industry, x = ~year, y = ~winner_return, type = "bar",
+  name = "Prior-year winner", customdata = ~unname(industry_names[winner]),
+  hovertemplate = "%{customdata}: %{y:.2%}<extra></extra>",
+  marker = list(color = "#147d73")) |>
+  plotly::add_trace(y = ~market_return, type = "scatter", mode = "lines+markers",
+    name = "Broad market", marker = list(color = "#65768a"),
+    hovertemplate = "%{y:.2%}<extra></extra>") |>
+  plotly::layout(yaxis = list(title = "Calendar-year return", tickformat = ".0%"),
+    xaxis = list(title = "Holding year", dtick = 5), barmode = "group",
+    legend = list(orientation = "h", y = 1.15), margin = list(t = 65),
+    hovermode = "x unified") |>
+  plotly::config(scrollZoom = FALSE, displaylogo = FALSE)
+```
+
+```{r industry-rotation-table}
+sector_table <- data.frame(Year = industry$year,
+  Industry = unname(industry_names[industry$winner]),
+  "Prior-year return" = industry$signal_return, "Winner return" = industry$winner_return,
+  Market = industry$market_return, Healthcare = industry$healthcare_return,
+  Technology = industry$technology_return, check.names = FALSE)
+DT::datatable(sector_table, rownames = FALSE, extensions = "Buttons",
+  class = "display nowrap", width = "100%",
+  options = list(paging = FALSE, responsive = FALSE, scrollX = TRUE,
+                 order = list(list(0, "asc")), dom = "Bfrti", buttons = c("copy", "csv"))) |>
+  DT::formatPercentage(names(sector_table)[3:7], 2)
+```
+
+### Healthcare during technology drawdowns
+
+Define a sell-off as a month-end drawdown of at least 20% in either the
+business-equipment or electronic-chips portfolio. Each trigger has one
+episode per peak-to-recovery cycle, measured from its previous high-water
+mark to its deepest subsequent trough. Healthcare and market returns are
+measured over the **same dates**. Overlapping trigger episodes are shown
+separately and must not be counted as independent events. A still-unrecovered
+episode is shown if it crosses the threshold; monthly sampling can miss
+intramonth declines. Peak and trough dates are selected retrospectively,
+not a trading signal.
+
+```{r crash-table}
+crash_table <- data.frame(Trigger = ifelse(tech_crashes$trigger == "BusEq",
+  "Business equipment", "Electronic chips"), Peak = tech_crashes$peak,
+  Trough = tech_crashes$trough,
+  Recovery = ifelse(is.na(tech_crashes$recovery), "Not recovered", tech_crashes$recovery),
+  Technology = tech_crashes$BusEq_return, Chips = tech_crashes$Chips_return,
+  Healthcare = tech_crashes$Hlth_return, Market = tech_crashes$market_return,
+  check.names = FALSE)
+DT::datatable(crash_table, rownames = FALSE, class = "display nowrap", width = "100%",
+  options = list(paging = FALSE, responsive = FALSE, scrollX = TRUE, dom = "t")) |>
+  DT::formatPercentage(names(crash_table)[5:8], 2)
+```
+
+Healthcare beat the triggering portfolio in
+`r pct(industry_summary$healthcare_outperformance_by_trigger$BusEq)` of the
+`r industry_summary$crash_counts$BusEq` broad-technology episodes and
+`r pct(industry_summary$healthcare_outperformance_by_trigger$Chips)` of the
+`r industry_summary$crash_counts$Chips` chip episodes in this snapshot.
+Relative outperformance does not mean healthcare avoided losses. This small
+historical sample does not establish that a chip or AI crash is imminent,
+nor that a single healthcare stock will behave like the broad portfolio.
+
 
 ## Methodology and reproducibility
 

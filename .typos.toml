@@ -16,6 +16,10 @@ extend-ignore-re = [
   "\\b\\w*_?[0-9]+(st|nd|rd|th)\\b",
 ]
 
+[default.extend-identifiers]
+# Exact industry code published by the Kenneth R. French Data Library.
+Enrgy = "Enrgy"
+
 [default.extend-words]
 oscar = "oscar"
 imdb = "imdb"
